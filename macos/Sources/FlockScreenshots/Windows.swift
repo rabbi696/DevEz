@@ -7,7 +7,7 @@ import SwiftUI
 @MainActor
 enum Windows {
     static func settings(_ model: AppModel) -> NSWindow {
-        window(SettingsWindow(), model, title: "Flock Settings", size: NSSize(width: 860, height: 560), hiddenTitleBar: true)
+        window(SettingsWindow(), model, title: "DevEz", size: NSSize(width: 1120, height: 760), hiddenTitleBar: true)
     }
 
     static func mail(_ model: AppModel) -> NSWindow {

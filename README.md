@@ -24,6 +24,8 @@
 
 **DevEz** is an all-in-one local development suite for PHP and Laravel developers inspired by Laravel Herd. Unlike heavy Docker setups or virtual machines, DevEz runs PHP, Node.js, databases, and proxy servers as **native system processes**, offering near-zero memory footprint and blazing-fast response times.
 
+On macOS, DevEz runs local sites and services through a launchd daemon. **Quit DevEz** stops the daemon and its managed services; opening the app starts them again. **Open at login** controls whether the menu bar app opens automatically when you log in.
+
 > **Note:** DevEz is based on and forked from the open-source [Flock](https://github.com/flock-php/flock) project, enhanced with Herd Pro-equivalent background workers, database integrations, Cloudflare tunnel toggles, custom rootless ports, and AI coding agent support.
 
 ---

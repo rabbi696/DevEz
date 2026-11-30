@@ -236,6 +236,39 @@ func (d *daemon) runBackground(cfg *config.Config, p config.Proxy, command strin
 }
 
 func (d *daemon) runCommand(cfg *config.Config, p config.Proxy, command string) error {
+	ctx, cancel := context.WithTimeout(context.Background(), backgroundTimeout)
+	defer cancel()
+	return d.runCommandContext(ctx, cfg, p, command)
+}
+
+// A background command can leave its server running after the daemon exits. Stop only the
+// commands this daemon started, while its PHP, Node and database processes are still available.
+func (d *daemon) stopBackgroundProxies() {
+	d.mu.Lock()
+	cfg := d.cfg
+	d.mu.Unlock()
+	if cfg == nil {
+		return
+	}
+	r := &d.runs
+	r.mu.Lock()
+	started := make(map[string]bool, len(r.started))
+	for name := range r.started {
+		started[name] = true
+	}
+	r.mu.Unlock()
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	for _, p := range cfg.Proxies {
+		if p.Background() && started[p.Name] {
+			if err := d.runCommandContext(ctx, cfg, p, p.StopCommand); err != nil {
+				fmt.Fprintf(os.Stderr, "stop background proxy %s: %v\n", p.Name, err)
+			}
+		}
+	}
+}
+
+func (d *daemon) runCommandContext(ctx context.Context, cfg *config.Config, p config.Proxy, command string) error {
 	logPath := filepath.Join(d.root, "log", proxyProcess(p.Name)+".log")
 	if err := os.MkdirAll(filepath.Dir(logPath), 0o700); err != nil {
 		return err
@@ -246,8 +279,6 @@ func (d *daemon) runCommand(cfg *config.Config, p config.Proxy, command string) 
 	}
 	defer log.Close()
 
-	ctx, cancel := context.WithTimeout(context.Background(), backgroundTimeout)
-	defer cancel()
 	cmd := supervisor.ShellCommand(command)
 	cmd.Dir, cmd.Stdout, cmd.Stderr = p.Dir, log, log
 	cmd.Env = envutil.Merge(os.Environ(), d.commandEnv([]string{cfg.ProxyDomain(p)}, p.Upstream))
@@ -266,7 +297,7 @@ func (d *daemon) runCommand(cfg *config.Config, p config.Proxy, command string) 
 		// The shell and what it started: a command that never finished doesn't leave a server.
 		supervisor.KillTree(cmd)
 		<-done
-		err = fmt.Errorf("it didn't finish in %s", backgroundTimeout)
+		err = fmt.Errorf("it didn't finish before the command deadline: %w", ctx.Err())
 	}
 	if err != nil {
 		fmt.Fprintf(log, "[flock] failed: %v\n", err)

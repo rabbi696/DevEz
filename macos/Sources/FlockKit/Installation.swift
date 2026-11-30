@@ -12,11 +12,17 @@ public struct Installation: Sendable {
     public var installedFlock: URL
     /// The daemon's LaunchAgent, written by `flock install`.
     public var launchAgent: URL
+    /// Older installations put their agent in macOS's auto-loaded login directory.
+    public var legacyLaunchAgents: [URL]
+    /// launchctl is injectable so the app's launch and quit lifecycle can be exercised in tests.
+    public var launchctl: URL
 
-    public init(bundledFlock: URL?, installedFlock: URL = FlockPaths.flockBinary, launchAgent: URL = Installation.defaultLaunchAgent) {
+    public init(bundledFlock: URL?, installedFlock: URL = FlockPaths.flockBinary, launchAgent: URL = Installation.defaultLaunchAgent, legacyLaunchAgents: [URL] = [], launchctl: URL = URL(fileURLWithPath: "/bin/launchctl")) {
         self.bundledFlock = bundledFlock
         self.installedFlock = installedFlock
         self.launchAgent = launchAgent
+        self.legacyLaunchAgents = legacyLaunchAgents
+        self.launchctl = launchctl
     }
 
     /// The installation of the running app.
@@ -24,29 +30,81 @@ public struct Installation: Sendable {
         let binDir = Bundle.main.executableURL?.deletingLastPathComponent()
         let bundledDevez = binDir?.appendingPathComponent("devez")
         if let bundledDevez, FileManager.default.isExecutableFile(atPath: bundledDevez.path) {
-            return Installation(bundledFlock: bundledDevez)
+            return Installation(bundledFlock: bundledDevez, legacyLaunchAgents: legacyLaunchAgents)
         }
         let bundledFlock = binDir?.appendingPathComponent("flock")
-        return Installation(bundledFlock: bundledFlock.flatMap { FileManager.default.isExecutableFile(atPath: $0.path) ? $0 : nil })
+        return Installation(bundledFlock: bundledFlock.flatMap { FileManager.default.isExecutableFile(atPath: $0.path) ? $0 : nil }, legacyLaunchAgents: legacyLaunchAgents)
     }
 
     public static var defaultLaunchAgent: URL {
-        let agents = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/LaunchAgents")
-        let devezPlist = agents.appendingPathComponent("dev.devez.daemon.plist")
-        let flockPlist = agents.appendingPathComponent("dev.flock.daemon.plist")
-        if FileManager.default.fileExists(atPath: devezPlist.path) || !FileManager.default.fileExists(atPath: flockPlist.path) {
-            return devezPlist
-        }
-        return flockPlist
+        FlockPaths.root.appendingPathComponent("launchd/dev.devez.daemon.plist")
     }
 
-    /// The CLI is installed and the daemon is registered to start at login.
+    public static var legacyLaunchAgents: [URL] {
+        let agents = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/LaunchAgents")
+        return [agents.appendingPathComponent("dev.devez.daemon.plist"),
+                agents.appendingPathComponent("dev.flock.daemon.plist")]
+    }
+
+    private var existingLaunchAgent: URL? {
+        ([launchAgent] + legacyLaunchAgents).first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
+    /// The CLI and an agent plist are installed; the daemon starts when DevEz opens.
     public var isSetUp: Bool {
-        FileManager.default.fileExists(atPath: installedFlock.path) && FileManager.default.fileExists(atPath: launchAgent.path)
+        FileManager.default.fileExists(atPath: installedFlock.path) && existingLaunchAgent != nil
     }
 
     /// Flock isn't set up for this user yet, and this app can do it.
     public var needsSetup: Bool { bundledFlock != nil && !isSetUp }
+
+    private var launchDomain: String { "gui/\(getuid())" }
+    private var launchTarget: String { launchDomain + "/" + (existingLaunchAgent ?? launchAgent).deletingPathExtension().lastPathComponent }
+    private func isUnloaded(_ state: Result) -> Bool {
+        !state.ok && (state.output.isEmpty || state.output.contains("Could not find service"))
+    }
+
+    /// Reopening the app starts its already installed daemon without repeating privileged setup.
+    public func startDaemon() async -> Result {
+        if let bundledFlock,
+           !FileManager.default.fileExists(atPath: launchAgent.path),
+           legacyLaunchAgents.contains(where: { FileManager.default.fileExists(atPath: $0.path) }) {
+            let migration = await Self.run(bundledFlock, ["install", "--migrate-agent-only"])
+            guard migration.ok else { return migration }
+        }
+        guard isSetUp else { return Result(ok: false, output: "DevEz is not set up yet — run `devez install`.") }
+        if (await Self.run(launchctl, ["print", launchTarget])).ok {
+            return Result(ok: true, output: "", status: 0)
+        }
+        let agent = existingLaunchAgent ?? launchAgent
+        var result = await Self.run(launchctl, ["bootstrap", launchDomain, agent.path])
+        // bootout can release a job shortly after returning; launchd reports EIO until then.
+        for _ in 0..<20 where !result.ok && result.output.contains("Input/output error") {
+            try? await Task.sleep(for: .milliseconds(250))
+            result = await Self.run(launchctl, ["bootstrap", launchDomain, agent.path])
+        }
+        return result
+    }
+
+    /// Unloading launchd's KeepAlive job lets the daemon shut down its managed services.
+    public func stopDaemon() async -> Result {
+        let state = await Self.run(launchctl, ["print", launchTarget])
+        if !state.ok {
+            return isUnloaded(state) ? Result(ok: true, output: "", status: 0) : state
+        }
+        let result = await Self.run(launchctl, ["bootout", launchTarget])
+        guard result.ok else { return result }
+        // launchctl may return before the job has actually left the domain.
+        for _ in 0..<40 {
+            let state = await Self.run(launchctl, ["print", launchTarget])
+            if isUnloaded(state) {
+                return result
+            }
+            if !state.ok { return state }
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+        return Result(ok: false, output: "DevEz's background service did not stop within 10 seconds.")
+    }
 
     /// The installed CLI should be replaced by the bundled one: it differs, and the installed one is
     /// what this app installed last time (`recorded`, or nothing is recorded yet). A CLI installed
@@ -86,7 +144,7 @@ public struct Installation: Sendable {
     /// Runs `flock install` from the bundled CLI, passing each output line to onLine.
     public func install(onLine: (@Sendable (String) -> Void)? = nil) async -> Result {
         guard let bundledFlock else {
-            return Result(ok: false, output: "This build of Flock has no bundled CLI — run `flock install` in a terminal.")
+            return Result(ok: false, output: "This build of DevEz has no bundled CLI — run `devez install` in a terminal.")
         }
         return await Self.run(bundledFlock, ["install"], onLine: onLine)
     }

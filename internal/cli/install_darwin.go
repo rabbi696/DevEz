@@ -16,17 +16,20 @@ import (
 	"flock/internal/certs"
 	"flock/internal/dns"
 	"flock/internal/node"
+	"flock/internal/paths"
 )
 
-// serviceStarts says when the LaunchAgent starts the daemon.
-const serviceStarts = "at login"
+// serviceStarts says when the manually registered LaunchAgent starts the daemon.
+const serviceStarts = "when DevEz opens"
 
 const (
-	launchLabel   = "dev.flock.daemon"
-	profileMarker = "# Flock (added by `flock install`)"
+	launchLabel         = "dev.devez.daemon"
+	legacyLaunchLabel   = "dev.flock.daemon"
+	profileMarker       = "# DevEz (added by `devez install`)"
+	legacyProfileMarker = "# Flock (added by `flock install`)"
 	// appBundleID and appExecutable identify the menu bar app (macos/build-app.sh).
-	appBundleID   = "dev.flock.bar"
-	appExecutable = "FlockBar"
+	appBundleID   = "com.devez.app"
+	appExecutable = "DevEzBar"
 )
 
 // shellProfiles are the profiles addToShellPath writes to (~/.zshrc always, ~/.bash_profile if present).
@@ -52,8 +55,17 @@ func addToShellPath(dirs ...string) error {
 			continue
 		}
 		lines := strings.Split(string(data), "\n")
-		if i := slices.Index(lines, profileMarker); i >= 0 {
-			if i+1 < len(lines) && lines[i+1] == export {
+		i := slices.Index(lines, profileMarker)
+		migrated := false
+		if i < 0 {
+			i = slices.Index(lines, legacyProfileMarker)
+			if i >= 0 {
+				lines[i] = profileMarker
+				migrated = true
+			}
+		}
+		if i >= 0 {
+			if i+1 < len(lines) && lines[i+1] == export && !migrated {
 				continue
 			}
 			if i+1 < len(lines) && strings.HasPrefix(lines[i+1], "export PATH=") {
@@ -61,7 +73,11 @@ func addToShellPath(dirs ...string) error {
 			} else {
 				lines = slices.Insert(lines, i+1, export)
 			}
-			if err := os.WriteFile(path, []byte(strings.Join(lines, "\n")), 0o644); err != nil {
+			mode := os.FileMode(0o644)
+			if info, err := os.Stat(path); err == nil {
+				mode = info.Mode().Perm()
+			}
+			if err := os.WriteFile(path, []byte(strings.Join(lines, "\n")), mode); err != nil {
 				return err
 			}
 			continue
@@ -96,6 +112,9 @@ func removeFromShellProfiles() (bool, error) {
 		lines := strings.Split(string(data), "\n")
 		i := slices.Index(lines, profileMarker)
 		if i < 0 {
+			i = slices.Index(lines, legacyProfileMarker)
+		}
+		if i < 0 {
 			continue
 		}
 		end := i + 1
@@ -119,14 +138,46 @@ func removeFromShellProfiles() (bool, error) {
 }
 
 func plistPath() (string, error) {
-	home, err := os.UserHomeDir()
+	root, err := paths.Root()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(home, "Library", "LaunchAgents", launchLabel+".plist"), nil
+	return filepath.Join(root, "launchd", launchLabel+".plist"), nil
 }
 
-// installService registers a LaunchAgent that keeps `flock daemon` running for this user.
+func autoLoadedPlistPaths() ([]string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return nil, err
+	}
+	agents := filepath.Join(home, "Library", "LaunchAgents")
+	return []string{
+		filepath.Join(agents, launchLabel+".plist"),
+		filepath.Join(agents, legacyLaunchLabel+".plist"),
+	}, nil
+}
+
+func installedPlistPath() (string, error) {
+	path, err := plistPath()
+	if err != nil {
+		return "", err
+	}
+	if _, err := os.Stat(path); err == nil {
+		return path, nil
+	}
+	old, err := autoLoadedPlistPaths()
+	if err != nil {
+		return "", err
+	}
+	for _, path := range old {
+		if _, err := os.Stat(path); err == nil {
+			return path, nil
+		}
+	}
+	return "", os.ErrNotExist
+}
+
+// installService registers a LaunchAgent only for this session, so Quit and login do not restart it.
 func installService(root, bin string) error {
 	path, err := plistPath()
 	if err != nil {
@@ -166,6 +217,16 @@ func installService(root, bin string) error {
 
 	domain := "gui/" + strconv.Itoa(os.Getuid())
 	stopService(domain)
+	stopServiceLabel(domain, legacyLaunchLabel)
+	oldPaths, err := autoLoadedPlistPaths()
+	if err != nil {
+		return err
+	}
+	for _, old := range oldPaths {
+		if err := os.Remove(old); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
 
 	// bootout returns before launchd has fully released the job, so bootstrap can briefly fail with EIO.
 	var lastErr error
@@ -190,19 +251,19 @@ func launchdPath(root string) string {
 
 // serviceInstalled reports whether the daemon's LaunchAgent is registered.
 func serviceInstalled() bool {
-	path, err := plistPath()
-	if err != nil {
-		return false
-	}
-	_, err = os.Stat(path)
+	_, err := installedPlistPath()
 	return err == nil
 }
 
 // stopService unloads the agent and waits until launchd forgets it.
 func stopService(domain string) {
-	_ = exec.Command("launchctl", "bootout", domain+"/"+launchLabel).Run()
+	stopServiceLabel(domain, launchLabel)
+}
+
+func stopServiceLabel(domain, label string) {
+	_ = exec.Command("launchctl", "bootout", domain+"/"+label).Run()
 	for range 40 {
-		if exec.Command("launchctl", "print", domain+"/"+launchLabel).Run() != nil {
+		if exec.Command("launchctl", "print", domain+"/"+label).Run() != nil {
 			return
 		}
 		time.Sleep(250 * time.Millisecond)
@@ -215,8 +276,18 @@ func uninstallService() error {
 		return err
 	}
 	stopService("gui/" + strconv.Itoa(os.Getuid()))
+	stopServiceLabel("gui/"+strconv.Itoa(os.Getuid()), legacyLaunchLabel)
 	if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
 		return err
+	}
+	oldPaths, err := autoLoadedPlistPaths()
+	if err != nil {
+		return err
+	}
+	for _, old := range oldPaths {
+		if err := os.Remove(old); err != nil && !os.IsNotExist(err) {
+			return err
+		}
 	}
 	return nil
 }
@@ -230,12 +301,12 @@ func ensurePrivileged(cmd *cobra.Command, s *state, bin string, ca *certs.CA) er
 	current, _ := os.ReadFile(dns.ResolverFile(s.cfg.TLD))
 	if string(current) != dns.ResolverContent(s.cfg.Ports.DNS) {
 		cmd.Printf("→ configuring *.%s DNS (needs your password)…\n", s.cfg.TLD)
-		if err := runPrivileged(cmd, "Flock wants to set up *."+s.cfg.TLD+" DNS.", bin, "privileged-setup",
+		if err := runPrivileged(cmd, "DevEz wants to set up *."+s.cfg.TLD+" DNS.", bin, "privileged-setup",
 			"--tld", s.cfg.TLD, "--dns-port", strconv.Itoa(s.cfg.Ports.DNS)); err != nil {
 			return fmt.Errorf("privileged setup: %w", err)
 		}
 	}
-	cmd.Printf("✓ *.%s resolves via Flock\n", s.cfg.TLD)
+	cmd.Printf("✓ *.%s resolves via DevEz\n", s.cfg.TLD)
 
 	if exec.Command("security", "verify-cert", "-c", ca.CertPath(), "-p", "ssl").Run() != nil {
 		cmd.Println("→ trusting the local CA (macOS asks for your password)…")
@@ -243,7 +314,7 @@ func ensurePrivileged(cmd *cobra.Command, s *state, bin string, ca *certs.CA) er
 			return fmt.Errorf("trust CA: %w", err)
 		}
 	}
-	cmd.Println("✓ Flock CA is trusted")
+	cmd.Println("✓ DevEz CA is trusted")
 	return nil
 }
 
@@ -382,7 +453,7 @@ func newUninstallCommand() *cobra.Command {
 	var purge, keepApp bool
 	cmd := &cobra.Command{
 		Use:   "uninstall",
-		Short: "Remove Flock: daemon, PATH entry, DNS/CA trust, the menu bar app and downloaded files (keeps your sites' settings and databases unless --purge)",
+		Short: "Remove DevEz: daemon, PATH entry, DNS/CA trust, the menu bar app and downloaded files (keeps your sites' settings and databases unless --purge)",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			s, err := load()
@@ -403,11 +474,11 @@ func newUninstallCommand() *cobra.Command {
 			case err != nil:
 				cmd.Printf("! could not update your shell profile (%v) — remove the PATH line marked %q\n", err, profileMarker)
 			case removed:
-				cmd.Println("✓ removed Flock from your PATH (open a new terminal)")
+				cmd.Println("✓ removed DevEz from your PATH (open a new terminal)")
 			}
 
 			self, _ := os.Executable()
-			if err := runPrivileged(cmd, "Flock wants to remove its *."+s.cfg.TLD+" DNS setup.", self, "privileged-setup", "--remove",
+			if err := runPrivileged(cmd, "DevEz wants to remove its *."+s.cfg.TLD+" DNS setup.", self, "privileged-setup", "--remove",
 				"--tld", s.cfg.TLD); err != nil {
 				return err
 			}
@@ -415,7 +486,7 @@ func newUninstallCommand() *cobra.Command {
 			if err := untrustCA(filepath.Join(s.root, "certs", "ca.crt")); err != nil {
 				return fmt.Errorf("remove CA trust: %w", err)
 			}
-			cmd.Println("✓ removed the Flock CA's trust")
+			cmd.Println("✓ removed the DevEz CA's trust")
 
 			// The app runs this command with --keep-app, shows the result and then removes itself.
 			if !keepApp {
@@ -439,7 +510,7 @@ func newUninstallCommand() *cobra.Command {
 		},
 	}
 	uninstallFlags(cmd, &purge)
-	cmd.Flags().BoolVar(&keepApp, "keep-app", false, "leave the Flock app installed (used by the app, which removes itself)")
+	cmd.Flags().BoolVar(&keepApp, "keep-app", false, "leave the DevEz app installed (used by the app, which removes itself)")
 	_ = cmd.Flags().MarkHidden("keep-app")
 	return cmd
 }
@@ -447,19 +518,20 @@ func newUninstallCommand() *cobra.Command {
 // stopApp quits the menu bar app (it can't work without Flock anyway).
 func stopApp() {
 	_ = exec.Command("pkill", "-x", appExecutable).Run()
+	_ = exec.Command("pkill", "-x", "FlockBar").Run() // older installed builds
 }
 
 // appLocations are where the app is installed from the DMG.
 var appLocations = func() []string {
-	locations := []string{"/Applications/Flock.app"}
+	locations := []string{"/Applications/DevEz.app", "/Applications/Flock.app"}
 	if home, err := os.UserHomeDir(); err == nil {
-		locations = append(locations, filepath.Join(home, "Applications", "Flock.app"))
+		locations = append(locations, filepath.Join(home, "Applications", "DevEz.app"), filepath.Join(home, "Applications", "Flock.app"))
 	}
 	return locations
 }
 
 // installedApps are the copies of the menu bar app in the Applications folders; a bundle with
-// another identifier that happens to be called Flock.app is left alone.
+// another identifier that happens to be called DevEz.app or Flock.app is left alone.
 func installedApps() []string {
 	var apps []string
 	for _, app := range appLocations() {
@@ -489,9 +561,29 @@ func appDirs() []string {
 
 // restartService makes launchd kill and relaunch the daemon.
 func restartService() error {
-	target := "gui/" + strconv.Itoa(os.Getuid()) + "/" + launchLabel
+	domain := "gui/" + strconv.Itoa(os.Getuid())
+	target := domain + "/" + launchLabel
 	if err := exec.Command("launchctl", "print", target).Run(); err != nil {
-		return fmt.Errorf("the background daemon is not installed — run `flock install`")
+		legacyTarget := domain + "/" + legacyLaunchLabel
+		if exec.Command("launchctl", "print", legacyTarget).Run() != nil {
+			path, err := installedPlistPath()
+			if err != nil {
+				return fmt.Errorf("the background daemon is not installed — run `devez install`")
+			}
+			var out []byte
+			for range 20 {
+				out, err = exec.Command("launchctl", "bootstrap", domain, path).CombinedOutput()
+				if err == nil {
+					return nil
+				}
+				if !strings.Contains(string(out), "Input/output error") {
+					break
+				}
+				time.Sleep(250 * time.Millisecond)
+			}
+			return fmt.Errorf("launchctl bootstrap: %v: %s", err, out)
+		}
+		target = legacyTarget
 	}
 	if out, err := exec.Command("launchctl", "kickstart", "-k", target).CombinedOutput(); err != nil {
 		return fmt.Errorf("launchctl kickstart: %v: %s", err, out)

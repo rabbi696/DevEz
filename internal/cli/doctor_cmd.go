@@ -8,15 +8,47 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"runtime"
 	"time"
 
 	"github.com/spf13/cobra"
 
-	"flock/internal/paths"
 	"flock/internal/php"
 	"flock/internal/ports"
 )
+
+func doctorCAPath(root string) string { return filepath.Join(root, "certs", "ca.crt") }
+
+func doctorShimsOnPath(root, path string) bool {
+	bin := filepath.Join(root, "bin")
+	for _, dir := range filepath.SplitList(path) {
+		if dir != "" && filepath.Clean(dir) == bin {
+			return true
+		}
+	}
+	return false
+}
+
+// Probe the loopback listener using a local hostname: the web server only issues TLS
+// certificates for names under the configured TLD, so an IP-only handshake fails.
+func doctorWebResponse(ctx context.Context, port int, tld string) error {
+	addr := net.JoinHostPort("127.0.0.1", fmt.Sprint(port))
+	transport := &http.Transport{
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true}, // Reachability only; the CA is checked separately.
+		DialContext: func(ctx context.Context, network, _ string) (net.Conn, error) {
+			return (&net.Dialer{}).DialContext(ctx, network, addr)
+		},
+	}
+	defer transport.CloseIdleConnections()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, fmt.Sprintf("https://doctor.%s:%d/", tld, port), nil)
+	if err != nil {
+		return err
+	}
+	response, err := (&http.Client{Transport: transport}).Do(request)
+	if err != nil {
+		return err
+	}
+	return response.Body.Close()
+}
 
 func newDoctorCommand() *cobra.Command {
 	var fix bool
@@ -78,7 +110,7 @@ func newDoctorCommand() *cobra.Command {
 			check("HTTPS Port (:"+fmt.Sprint(httpsPort)+")", ports.Free("127.0.0.1", httpsPort) || st.HTTPSPort == httpsPort, "Port available")
 
 			// 4. SSL Root CA
-			caCert := filepath.Join(s.root, "certs", "ca.pem")
+			caCert := doctorCAPath(s.root)
 			if _, err := os.Stat(caCert); err == nil {
 				check("SSL Root Certificate", true, "Present at "+caCert)
 			} else {
@@ -95,24 +127,22 @@ func newDoctorCommand() *cobra.Command {
 
 			// 6. Web Server Response
 			if st.PID != 0 {
-				tr := &http.Transport{
-					TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-				}
-				client := &http.Client{Transport: tr, Timeout: 2 * time.Second}
-				resp, err := client.Get(fmt.Sprintf("https://127.0.0.1:%d", httpsPort))
+				webCtx, webCancel := context.WithTimeout(cmd.Context(), 2*time.Second)
+				err := doctorWebResponse(webCtx, httpsPort, s.cfg.TLD)
+				webCancel()
 				if err == nil {
-					resp.Body.Close()
 					check("Web Engine (Caddy)", true, "Responding on HTTPS :"+fmt.Sprint(httpsPort))
 				} else {
-					check("Web Engine (Caddy)", false, "No response on HTTPS :"+fmt.Sprint(httpsPort))
+					check("Web Engine (Caddy)", false, "No response on HTTPS :"+fmt.Sprint(httpsPort)+" ("+err.Error()+")")
 				}
 			}
 
 			// 7. Shims on PATH
 			binDir := filepath.Join(s.root, "bin")
-			pathEnv := os.Getenv("PATH")
-			if pathEnv != "" && filepath.Clean(binDir) != "" {
+			if doctorShimsOnPath(s.root, os.Getenv("PATH")) {
 				check("DevEz Shims PATH", true, "DevEz bin directory configured")
+			} else {
+				check("DevEz Shims PATH", false, "Missing "+binDir+" from PATH")
 			}
 
 			cmd.Println()
@@ -131,8 +161,6 @@ func newDoctorCommand() *cobra.Command {
 				}
 			}
 
-			_ = runtime.GOOS
-			_ = paths.Root
 			return nil
 		},
 	}

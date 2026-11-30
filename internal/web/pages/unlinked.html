@@ -227,7 +227,7 @@ h1 {
 .code-block:hover button, .code-block button:focus-visible { opacity: 1; }
 .code-block button:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
 
-/* Opens the app (flock://secure); the page reloads once the site answers over HTTPS. */
+/* Opens the app (devez://secure); the page reloads once the site answers over HTTPS. */
 .action {
     align-self: flex-start; margin-top: auto; padding: 0.5rem 0.875rem; border-radius: 0.5rem;
     background: var(--signal); color: var(--paper); font-size: 0.875rem; font-weight: 600; text-decoration: none;
@@ -311,7 +311,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             </svg>
             <span>flock</span>
         </span>
-        <span class="status"><i></i><span>Flock is running</span></span>
+        <span class="status"><i></i><span>DevEz is running</span></span>
     </div>
 </header>
 
@@ -338,8 +338,8 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <h1>The dev server stopped.</h1>
             <div class="host"><span class="scheme">{{if .Req.TLS}}https{{else}}http{{end}}://</span><span class="name">{{html .Host}}</span><span class="code">503</span></div>
             <p class="lead">
-                Flock runs <code>npm run dev</code> for <strong>{{html $nodeSite}}</strong>, but it exited{{if $nodeProblem}}: {{html $nodeProblem}}{{end}}.
-                Its output is in Flock, or <code>flock logs {{html $nodeSite}}</code>. Flock tries again in a moment.
+                DevEz runs <code>npm run dev</code> for <strong>{{html $nodeSite}}</strong>, but it exited{{if $nodeProblem}}: {{html $nodeProblem}}{{end}}.
+                Its output is in DevEz, or <code>devez logs {{html $nodeSite}}</code>. DevEz tries again in a moment.
             </p>
             <p class="waiting" data-wait data-page="node-{{html $nodeState}}">Your app shows here as soon as it answers&hellip;</p>
 {{else if $nodeSite}}
@@ -347,7 +347,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <h1>Starting the dev server&hellip;</h1>
             <div class="host"><span class="scheme">{{if .Req.TLS}}https{{else}}http{{end}}://</span><span class="name">{{html .Host}}</span><span class="code">503</span></div>
             <p class="lead">
-                <strong>{{html $nodeSite}}</strong> is a Node.js app. Flock starts its dev server when it&rsquo;s visited,
+                <strong>{{html $nodeSite}}</strong> is a Node.js app. DevEz starts its dev server when it&rsquo;s visited,
                 and this page shows the app as soon as it answers.
             </p>
             <p class="waiting" data-wait data-page="node-{{html $nodeState}}">Waiting for the dev server&hellip;</p>
@@ -357,7 +357,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <div class="host"><span class="scheme">{{if .Req.TLS}}https{{else}}http{{end}}://</span><span class="name">{{html .Host}}</span><span class="code">502</span></div>
             <p class="lead">
                 <strong>{{html $downSite}}</strong> is a proxy to <code>{{html $downUpstream}}</code>, but no server answers there.
-                Start it the way you usually do, or give the proxy its start command in Flock to start it from there.
+                Start it the way you usually do, or give the proxy its start command in DevEz to start it from there.
             </p>
             <p class="waiting" data-wait>Your app shows here as soon as it answers&hellip;</p>
 {{else if eq $phpState "installing"}}
@@ -365,7 +365,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <h1>PHP is on its way.</h1>
             <div class="host"><span class="scheme">{{if .Req.TLS}}https{{else}}http{{end}}://</span><span class="name">{{html .Host}}</span><span class="code">404</span></div>
             <p class="lead">
-                <strong>{{html $phpSite}}</strong> is linked. Flock is installing PHP{{if $php}} {{html $php}}{{end}} for it right now,
+                <strong>{{html $phpSite}}</strong> is linked. DevEz is installing PHP{{if $php}} {{html $php}}{{end}} for it right now,
                 and this page shows the site as soon as it&rsquo;s ready.
             </p>
             <p class="waiting" data-wait>Waiting for PHP&hellip;</p>
@@ -376,14 +376,14 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <p class="lead">
                 <strong>{{html $phpSite}}</strong> is linked and runs on PHP {{html $php}}{{if $phpFile}}, pinned in <code>{{html $phpFile}}</code>{{end}}.
 {{if eq $phpState "unavailable"}}
-                Flock has no build of PHP {{html $php}} for this computer, so pick a version it offers.
+                DevEz has no build of PHP {{html $php}} for this computer, so pick a version it offers.
 {{else}}
                 Install it and the site is served here right away.
 {{end}}
             </p>
 {{else if $rootSite}}
             <div class="eyebrow">No document root</div>
-            <h1>{{if eq $rootState "missing"}}{{html $root}} isn&rsquo;t there.{{else if $rootSet}}{{if eq $root "."}}The project folder{{else}}{{html $root}}{{end}} has nothing to serve yet.{{else}}Which folder should Flock serve?{{end}}</h1>
+            <h1>{{if eq $rootState "missing"}}{{html $root}} isn&rsquo;t there.{{else if $rootSet}}{{if eq $root "."}}The project folder{{else}}{{html $root}}{{end}} has nothing to serve yet.{{else}}Which folder should DevEz serve?{{end}}</h1>
             <div class="host"><span class="scheme">{{if .Req.TLS}}https{{else}}http{{end}}://</span><span class="name">{{html .Host}}</span><span class="code">404</span></div>
             <p class="lead">
 {{if $rootSet}}
@@ -413,7 +413,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <h1>Nothing has landed here yet.</h1>
             <div class="host"><span class="scheme">{{if .Req.TLS}}https{{else}}http{{end}}://</span><span class="name">{{html .Host}}</span><span class="code">404</span></div>
             <p class="lead">
-                Flock answers every <strong>.test</strong> name, but no project is linked to this one.
+                DevEz answers every <strong>.test</strong> name, but no project is linked to this one.
                 Link a project directory, or park the folder it lives in, and it&rsquo;s served here right away.
             </p>
 {{end}}
@@ -435,17 +435,17 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
 {{else if eq $phpState "missing"}}
             <div class="steps">
                 <div class="panel primary">
-                    <span class="label">01 &middot; Install it in Flock</span>
+                    <span class="label">01 &middot; Install it in DevEz</span>
                     <h2>Install PHP {{html $php}}</h2>
-                    <p>Flock asks before it installs anything, and this page shows the site once PHP is ready. Or install it in Settings &rarr; PHP.</p>
-                    <a class="action" href="flock://install/php/{{html $php}}" data-wait>Install PHP {{html $php}}</a>
+                    <p>DevEz asks before it installs anything, and this page shows the site once PHP is ready. Or install it in Settings &rarr; PHP.</p>
+                    <a class="action" href="devez://install/php/{{html $php}}" data-wait>Install PHP {{html $php}}</a>
                 </div>
                 <div class="panel">
                     <span class="label">02 &middot; Prefer the terminal?</span>
                     <h2>Install it from there</h2>
                     <p>Downloads the newest release of PHP {{html $php}} and serves the site with it.</p>
                     <div class="code-block">
-                        <pre><code><span class="line">flock php install {{html $php}}</span></code></pre>
+                        <pre><code><span class="line">devez php install {{html $php}}</span></code></pre>
                         <button type="button">copy</button>
                     </div>
                 </div>
@@ -454,7 +454,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
             <div class="steps">
                 <div class="panel primary">
                     <span class="label">01 &middot; Pick another version</span>
-                    <h2>{{if $phpFile}}Pin one Flock offers{{else}}Run it on another PHP{{end}}</h2>
+                    <h2>{{if $phpFile}}Pin one DevEz offers{{else}}Run it on another PHP{{end}}</h2>
                     <p>Run this in the project&rsquo;s directory with a version from <code>flock php list</code>.</p>
                     <div class="code-block">
                         <pre><code><span class="line">{{if $phpFile}}flock pin php &lt;version&gt;{{else}}flock isolate php &lt;version&gt;{{end}}</span></code></pre>
@@ -473,7 +473,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
                 <div class="panel">
                     <span class="label">On this machine</span>
                     <h2>Serve {{if $rootSuggestions}}{{html $rootPick}}{{else}}the right folder{{end}}</h2>
-                    <p>Sets the document root for {{html $rootSite}} in Flock only. The folder is relative to the project.</p>
+                    <p>Sets the document root for {{html $rootSite}} in DevEz only. The folder is relative to the project.</p>
                     <div class="code-block">
                         <pre><code><span class="line">flock root {{html $rootPick}} --site {{html $rootSite}}</span></code></pre>
                         <button type="button">copy</button>
@@ -483,7 +483,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
                 <div class="panel">
                     <span class="label">For the whole team</span>
                     <h2>Pin it to the project</h2>
-                    <p>Writes <code>root={{html $rootPick}}</code> into <code>.flockrc</code>. Commit it, and everyone using Flock gets it.</p>
+                    <p>Writes <code>root={{html $rootPick}}</code> into <code>.flockrc</code>. Commit it, and everyone using DevEz gets it.</p>
                     <div class="code-block">
                         <pre><code><span class="line">flock pin root {{html $rootPick}} --site {{html $rootSite}}</span></code></pre>
                         <button type="button">copy</button>
@@ -497,7 +497,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
                 <div class="panel primary">
                     <span class="label">01 &middot; Secure it</span>
                     <h2>Serve it over HTTPS</h2>
-                    <p>Flock issues the certificate; there&rsquo;s nothing to install or trust by hand.</p>
+                    <p>DevEz issues the certificate; there&rsquo;s nothing to install or trust by hand.</p>
                     <div class="code-block">
                         <pre><code><span class="line">flock secure {{html $site}}</span></code></pre>
                         <button type="button">copy</button>
@@ -506,9 +506,9 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
 {{if not (placeholder "http.vars.flock_proxy")}}
                 <div class="panel">
                     <span class="label">02 &middot; Prefer the app?</span>
-                    <h2>Secure it in Flock</h2>
-                    <p>Flock asks before it changes anything, and this page shows the site once it&rsquo;s secured. Or turn on HTTPS in Settings &rarr; Sites.</p>
-                    <a class="action" href="flock://secure/{{html $site}}" data-wait>Secure in Flock</a>
+                    <h2>Secure it in DevEz</h2>
+                    <p>DevEz asks before it changes anything, and this page shows the site once it&rsquo;s secured. Or turn on HTTPS in Settings &rarr; Sites.</p>
+                    <a class="action" href="devez://secure/{{html $site}}" data-wait>Secure in DevEz</a>
                 </div>
 {{end}}
 {{else}}
@@ -534,7 +534,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
                 <div class="panel">
                     <span class="label">03 &middot; Prefer the app?</span>
                     <h2>Add it from Settings</h2>
-                    <p>Open the Flock app and add the site there.</p>
+                    <p>Open the DevEz app and add the site there.</p>
                     <div class="crumbs"><span>Settings</span><b>&rarr;</b><span>Sites</span></div>
                 </div>
 {{end}}
@@ -546,7 +546,7 @@ footer code { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-sof
 
 <footer>
     <div class="wrap">
-        <span>Served by Flock on this machine.</span>
+        <span>Served by DevEz on this machine.</span>
         <span>Run <code>flock sites</code> to list what&rsquo;s linked.</span>
     </div>
 </footer>
@@ -579,7 +579,7 @@ document.querySelectorAll('.code-block button').forEach(function (button) {
 
 // Check every 2 seconds (for up to 10 minutes) whether the site answers instead of this page, and
 // show it once it does: right away while PHP is being installed or the site has no document root,
-// after a click on a button that opens the app (Secure in Flock, Install PHP). A page that names
+// after a click on a button that opens the app (Secure in DevEz, Install PHP). A page that names
 // its state (data-page: a dev server starting or failed) reloads when that changes too, to say so.
 var waiting = false;
 var wait = function () {
@@ -603,7 +603,7 @@ var wait = function () {
 };
 document.querySelectorAll('a[data-wait]').forEach(function (link) {
     link.addEventListener('click', function () {
-        link.textContent = 'Waiting for Flock…';
+        link.textContent = 'Waiting for DevEz…';
         wait();
     });
 });

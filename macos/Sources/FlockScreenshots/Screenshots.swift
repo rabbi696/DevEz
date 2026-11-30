@@ -13,6 +13,7 @@ final class Screenshots {
     }
 
     static let all: [Shot] = [
+        Shot(id: "home") { await $0.settings(.home) },
         Shot(id: "settings-general-project-folders") { try await $0.settingsAtEnd(.general) },
         Shot(id: "settings-sites") { try await $0.site("shop") },
         Shot(id: "settings-sites-https") { try await $0.site("acme") },

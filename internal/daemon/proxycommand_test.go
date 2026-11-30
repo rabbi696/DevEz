@@ -16,6 +16,7 @@ import (
 
 	"flock/internal/api"
 	"flock/internal/config"
+	"flock/internal/paths"
 )
 
 // testCommand is the test binary run as a proxy's command (see TestMain):
@@ -249,6 +250,62 @@ func TestABackgroundCommandIsStartedAndStoppedByItsCommands(t *testing.T) {
 			t.Fatal("the stop command didn't stop the server")
 		}
 		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+func TestDaemonShutdownStopsBackgroundProxyItStarted(t *testing.T) {
+	port := freePort(t)
+	upstream := "http://127.0.0.1:" + strconv.Itoa(port)
+	dir := t.TempDir()
+	root, _ := testRoot(t, func(c *config.Config) {
+		c.Proxies = []config.Proxy{{Name: "s3", Upstream: upstream, Dir: dir,
+			Command: testCommandLine("flock-test-background"), StopCommand: testCommandLine("flock-test-stop")}}
+	})
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan error, 1)
+	go func() {
+		done <- Run(ctx, Config{Root: root, Version: "dev"})
+		close(done)
+	}()
+	t.Cleanup(func() {
+		cancel()
+		select {
+		case <-done:
+		case <-time.After(10 * time.Second):
+			t.Error("daemon did not exit")
+		}
+		if answers(upstream) {
+			stop := exec.Command(os.Args[0], "flock-test-stop")
+			stop.Dir = dir
+			_ = stop.Run()
+		}
+	})
+	client := api.NewClient(paths.Socket(root))
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		if _, err := client.Status(context.Background()); err == nil {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("daemon did not become ready")
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if _, err := client.StartProxy(context.Background(), "s3"); err != nil {
+		t.Fatal(err)
+	}
+	waitProxy(t, client, "s3", api.ProxyRunning)
+	cancel()
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("daemon did not shut down")
+	}
+	if answers(upstream) {
+		t.Fatal("background proxy still answers after daemon shutdown")
 	}
 }
 

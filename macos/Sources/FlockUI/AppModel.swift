@@ -36,7 +36,7 @@ final class AppModel {
     }
 
     /// The pane the Settings window shows; the panel opens Settings at a pane.
-    var settingsPane: SettingsPane = .general
+    var settingsPane: SettingsPane = .home
     /// The service selected in Settings → Services.
     var servicesSelection: String?
     /// A site (or worktree) Settings → Sites is asked to select, e.g. from a notification.
@@ -102,8 +102,12 @@ final class AppModel {
         startPolling()
         settings.onChange = { [weak self] in await self?.refresh() }
 
-        if !needsSetup, installation.needsUpdate(recorded: UserDefaults.standard.string(forKey: Self.installedFlockKey)) {
-            Task { await updateInstallation() }
+        if !needsSetup, installation.isSetUp {
+            if installation.needsUpdate(recorded: UserDefaults.standard.string(forKey: Self.installedFlockKey)) {
+                Task { await updateInstallation() }
+            } else {
+                Task { await start() }
+            }
         }
         updater.start()
     }
@@ -278,7 +282,17 @@ final class AppModel {
         }
     }
 
-    /// Runs `flock restart` (which also starts a stopped daemon via launchd).
+    /// Starts the daemon after the app is reopened following Quit.
+    func start() async {
+        guard !isRestarting, !isUpdating else { return }
+        isRestarting = true
+        defer { isRestarting = false }
+        let result = await installation.startDaemon()
+        actionError = result.ok ? nil : result.output
+        await refresh()
+    }
+
+    /// Restarts the daemon and its services while the app remains open.
     func restart() async {
         isRestarting = true
         defer { isRestarting = false }

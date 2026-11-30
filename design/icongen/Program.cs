@@ -16,13 +16,13 @@ if (!Directory.Exists(Path.Combine(root, "design", "logo")))
     Console.Error.WriteLine("run from the repository root");
     return 1;
 }
-var appIcon = File.ReadAllText(Path.Combine(root, "design", "logo", "flock-app-icon.svg"));
-var logomark = File.ReadAllText(Path.Combine(root, "design", "logo", "flock-logomark-black.svg"));
-// The brand's logomark versions by background: teal on light, mint on dark.
+var appIcon = File.ReadAllText(Path.Combine(root, "design", "logo", "devez-app-icon.svg"));
+var logomark = File.ReadAllText(Path.Combine(root, "design", "logo", "devez-logomark-black.svg"));
+// The brand's logomark versions by background.
 var trayMarks = new Dictionary<string, string>
 {
-    ["Light"] = File.ReadAllText(Path.Combine(root, "design", "logo", "flock-logomark-light.svg")),
-    ["Dark"] = File.ReadAllText(Path.Combine(root, "design", "logo", "flock-logomark-dark.svg")),
+    ["Light"] = File.ReadAllText(Path.Combine(root, "design", "logo", "devez-logomark-light.svg")),
+    ["Dark"] = File.ReadAllText(Path.Combine(root, "design", "logo", "devez-logomark-dark.svg")),
 };
 // Ember, the brand's "notice this now" color, for the warning badge.
 var ember = SKColor.Parse("#E8792B");

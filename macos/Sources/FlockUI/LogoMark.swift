@@ -1,9 +1,9 @@
 import AppKit
 import SwiftUI
 
-/// Flock's logomark, from the template images that build-app.sh puts in the app bundle
+/// DevEz's logomark, from the template images that build-app.sh puts in the app bundle
 /// (rendered by design/icongen). Template images take the foreground style, and in the menu bar
-/// macOS colors them for its appearance. Without the bundle (`swift run`), an SF Symbol bird.
+/// macOS colors them for its appearance. Without the bundle (`swift run`), a terminal symbol.
 struct LogoMark: View {
     enum Mode {
         case running, stopped, warning
@@ -20,8 +20,8 @@ struct LogoMark: View {
 
         var fallback: String {
             switch self {
-            case .running: "server.rack"
-            case .stopped: "server.rack"
+            case .running: "terminal"
+            case .stopped: "terminal"
             case .warning: "exclamationmark.triangle.fill"
             }
         }
@@ -58,11 +58,11 @@ struct LogoMark: View {
 }
 
 extension Color {
-    /// DevEz signature brand color (Laravel Herd-inspired vibrant coral/red).
+    /// DevEz signature coral, matching the app icon.
     static let flockMark = Color(nsColor: NSColor(name: nil) { appearance in
         appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-            ? NSColor(srgbRed: 0xFF / 255, green: 0x4F / 255, blue: 0x43 / 255, alpha: 1)
-            : NSColor(srgbRed: 0xFF / 255, green: 0x2D / 255, blue: 0x20 / 255, alpha: 1)
+            ? NSColor(srgbRed: 0xFF / 255, green: 0x72 / 255, blue: 0x5E / 255, alpha: 1)
+            : NSColor(srgbRed: 0xF0 / 255, green: 0x53 / 255, blue: 0x40 / 255, alpha: 1)
     })
 
     /// Herd amber / orange for warnings or degraded states.

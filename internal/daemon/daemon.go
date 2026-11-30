@@ -119,6 +119,7 @@ func (d *daemon) shutdown() {
 	if d.shares != nil {
 		d.shares.StopAll()
 	}
+	d.stopBackgroundProxies()
 	if d.worktrees != nil {
 		d.worktrees.StopAll()
 	}

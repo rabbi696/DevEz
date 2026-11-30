@@ -272,7 +272,7 @@ respond @cors_preflight 204
 	// own name; five levels is past MaxDepth, so like an unknown name it asks to be linked.
 	for host, want := range map[string]string{
 		"plain.test":         "flock secure plain<",
-		"x.y.plain.test":     `href="flock://secure/plain"`,
+		"x.y.plain.test":     `href="devez://secure/plain"`,
 		"a.b.c.d.e.app.test": "Not linked",
 		"nope.test":          "flock link nope --secure",
 	} {
@@ -292,7 +292,7 @@ respond @cors_preflight 204
 		t.Fatal(err)
 	}
 	if resp.StatusCode != http.StatusNotFound || !strings.Contains(body, "Not linked") || !strings.Contains(body, "flock link nope<") ||
-		strings.Contains(body, "{{") || strings.Contains(body, `href="flock://secure`) ||
+		strings.Contains(body, "{{") || strings.Contains(body, `href="devez://secure`) ||
 		resp.Header.Get("Cache-Control") != "no-store" || resp.Header.Get("X-Flock-Page") != "unlinked" {
 		t.Errorf("http catch-all: got %d %v %q", resp.StatusCode, resp.Header, body)
 	}
@@ -301,7 +301,7 @@ respond @cors_preflight 204
 	for url, want := range map[string][]string{
 		https("fresh.test"): {"Needs PHP", "installing PHP 8.5", "data-wait"},
 		fmt.Sprintf("http://x.shop-2.test:%d/", cfg.HTTPPort): {"<strong>shop</strong>", "pinned in <code>.flockrc</code>",
-			`href="flock://install/php/8.4"`, "flock php install 8.4<"},
+			`href="devez://install/php/8.4"`, "devez php install 8.4<"},
 		fmt.Sprintf("http://legacy.test:%d/", cfg.HTTPPort): {"no build of PHP 7.3", "flock isolate php &lt;version&gt;"},
 	} {
 		resp, body, err := get(url)
@@ -324,7 +324,7 @@ respond @cors_preflight 204
 			"flock root &lt;folder&gt; --site moved<"},
 		fmt.Sprintf("http://cms.test:%d/", cfg.HTTPPort): {"src/www has nothing to serve yet", "set on this machine",
 			"but it has no <code>index.php</code> yet"},
-		fmt.Sprintf("http://notes.test:%d/", cfg.HTTPPort): {"Which folder should Flock serve?",
+		fmt.Sprintf("http://notes.test:%d/", cfg.HTTPPort): {"Which folder should DevEz serve?",
 			"There&rsquo;s no <code>index.php</code> in the project yet"},
 	} {
 		resp, body, err := get(url)
@@ -431,8 +431,8 @@ func TestAnAliasUnderAnotherSiteWinsOverItsSubdomains(t *testing.T) {
 		secure("tenant1.shop.test"):         "shop",
 		secure("a.b.c.d.shop.test"):         "shop",
 		// accounts isn't secured: it says so rather than serving the shop.
-		secure("accounts.shop.test"):   `href="flock://secure/accounts-shop"`,
-		secure("x.accounts.shop.test"): `href="flock://secure/accounts-shop"`,
+		secure("accounts.shop.test"):   `href="devez://secure/accounts-shop"`,
+		secure("x.accounts.shop.test"): `href="devez://secure/accounts-shop"`,
 		secure("f.shop.test"):          "feature",
 		secure("tenant1.f.shop.test"):  "feature",
 		secure("g.shop.test"):          "shop",

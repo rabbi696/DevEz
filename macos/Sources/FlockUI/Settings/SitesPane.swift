@@ -76,15 +76,15 @@ struct SitesPane: View {
                     Text("Sites")
                         .font(.system(size: 28, weight: .bold))
                     HStack(spacing: 8) {
-                        Text(siteSummary(sitesCount: sites.count, proxiesCount: proxies.count))
+                        Text(siteSummary(sitesCount: sites.topLevel.count, proxiesCount: proxies.count))
                             .foregroundStyle(.secondary)
                         if model.liveShareCount > 0 {
                             Pill(text: "\(model.liveShareCount) live", dot: Color.live, tint: Color.live)
                         }
-                        Text("via").foregroundStyle(.secondary)
+                        Text("·").foregroundStyle(.secondary)
                         HStack(spacing: 5) {
                             SignalBars(latency: model.relayLatency, reachable: model.relayReachable)
-                            Text("Cloudflare")
+                            Text("Cloudflare relay")
                             if let latency = model.relayLatency {
                                 Text("\(max(1, Int(latency * 1000))) ms")
                                     .foregroundStyle(.secondary)
@@ -170,7 +170,7 @@ struct SitesPane: View {
                     }
                     .listStyle(.inset)
                     .focused(listFocusState.projectedValue)
-                    .frame(width: 230)
+                    .frame(width: 265)
 
                     Divider()
 
@@ -291,8 +291,8 @@ struct SitesPane: View {
         let total = sitesCount + proxiesCount
         switch total {
         case 0: return "Nothing saved yet."
-        case 1: return "1 site configured:"
-        default: return "\(total) sites configured:"
+        case 1: return "1 site configured"
+        default: return "\(total) sites configured"
         }
     }
 
@@ -398,7 +398,13 @@ struct SitesPane: View {
     /// A site in the list: its name and address, a lock when it is secured, a badge while it is shared, a
     /// warning when something is wrong.
     private func siteRow(_ site: Status.Site) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 8) {
+            Image(systemName: site.isNode ? "hexagon.fill" : "chevron.left.forwardslash.chevron.right")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(site.isNode ? Color.green : DevEzTheme.violet)
+                .frame(width: 28, height: 28)
+                .background((site.isNode ? Color.green : DevEzTheme.violet).opacity(0.12),
+                            in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 1) {
                 Text(site.name).fontWeight(.medium).lineLimit(1)
                 Text(site.domain).font(.caption).foregroundStyle(.secondary)
@@ -427,7 +433,12 @@ struct SitesPane: View {
     /// A proxy in the list: its name and where it passes requests, a lock when it is secured, a
     /// warning when it isn't served.
     private func proxyRow(_ proxy: Status.Proxy) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 8) {
+            Image(systemName: "arrow.left.arrow.right")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Color.cyan)
+                .frame(width: 28, height: 28)
+                .background(Color.cyan.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 1) {
                 Text(proxy.name).fontWeight(.medium).lineLimit(1)
                 Text("\(proxy.domain) → \(upstreamLabel(proxy.upstream))").font(.caption).foregroundStyle(.secondary)

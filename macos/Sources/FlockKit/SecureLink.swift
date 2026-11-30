@@ -1,7 +1,7 @@
 import Foundation
 
-/// A link from the page Flock serves for a linked site that isn't secured yet, asking to serve the
-/// site over HTTPS: `flock://secure/<site>`, e.g. `flock://secure/watchtower`.
+/// A link from the page DevEz serves for a linked site that isn't secured yet, asking to serve the
+/// site over HTTPS: `devez://secure/<site>`, e.g. `devez://secure/watchtower`.
 ///
 /// Any web page can open such a link, so like an `InstallLink` it changes nothing by itself: the
 /// app asks the user to confirm (see `resolve`).
@@ -14,7 +14,7 @@ public struct SecureLink: Equatable, Sendable {
     }
 
     public init?(url: URL) {
-        guard url.scheme?.lowercased() == "flock", url.host?.lowercased() == "secure" else { return nil }
+        guard ["devez", "flock"].contains(url.scheme?.lowercased() ?? ""), url.host?.lowercased() == "secure" else { return nil }
         let parts = url.path.split(separator: "/", omittingEmptySubsequences: true).map(String.init)
         guard parts.count == 1, Self.isSafe(parts[0]) else { return nil }
         site = parts[0].lowercased()
@@ -50,13 +50,13 @@ extension SecureLink.Resolution {
         switch self {
         case .secure(let name, _): "Serve \(name) over HTTPS?"
         case .secured(let name, _): "\(name) is already secured"
-        case .unknown(let name): "Flock has no site called \(name)"
+        case .unknown(let name): "DevEz has no site called \(name)"
         }
     }
 
     public var message: String {
         switch self {
-        case .secure(_, let domain): "A link asked Flock to secure \(domain). It gets a certificate this computer already trusts."
+        case .secure(_, let domain): "A link asked DevEz to secure \(domain). It gets a certificate this computer already trusts."
         case .secured(_, let domain): "It's served at https://\(domain)."
         case .unknown: "Add the site in Settings → Sites first."
         }
@@ -68,13 +68,13 @@ extension SecureLink.Resolution {
     }
 }
 
-/// Any flock:// link the app handles.
+/// Any devez:// link the app handles.
 public enum FlockLink: Equatable, Sendable {
     case install(InstallLink)
     case secure(SecureLink)
-    /// `flock://update`, from `flock update`: check for a new version of the app.
+    /// `devez://update`, from `flock update`: check for a new version of the app.
     case update
-    /// `flock://site/<name>`: show a site (or worktree) in Settings → Sites, e.g. from a notification.
+    /// `devez://site/<name>`: show a site (or worktree) in Settings → Sites, e.g. from a notification.
     case site(String)
 
     public init?(url: URL) {
@@ -82,9 +82,9 @@ public enum FlockLink: Equatable, Sendable {
             self = .install(link)
         } else if let link = SecureLink(url: url) {
             self = .secure(link)
-        } else if url.scheme?.lowercased() == "flock", url.host?.lowercased() == "update", url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")).isEmpty {
+        } else if ["devez", "flock"].contains(url.scheme?.lowercased() ?? ""), url.host?.lowercased() == "update", url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")).isEmpty {
             self = .update
-        } else if url.scheme?.lowercased() == "flock", url.host?.lowercased() == "site",
+        } else if ["devez", "flock"].contains(url.scheme?.lowercased() ?? ""), url.host?.lowercased() == "site",
                   case let name = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")), !name.isEmpty, !name.contains("/") {
             self = .site(name)
         } else {

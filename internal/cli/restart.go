@@ -27,7 +27,7 @@ func newRestartCommand() *cobra.Command {
 			}
 
 			// Wait for a new daemon (different PID) to answer.
-			deadline := time.Now().Add(15 * time.Second)
+			deadline := time.Now().Add(60 * time.Second)
 			for time.Now().Before(deadline) {
 				st, err := s.client().Status(cmd.Context())
 				if err == nil && st.PID != before.PID {
@@ -42,7 +42,7 @@ func newRestartCommand() *cobra.Command {
 				}
 				time.Sleep(200 * time.Millisecond)
 			}
-			return fmt.Errorf("daemon did not come back within 15s — see `flock logs daemon`")
+			return fmt.Errorf("daemon did not come back within 60s — see `devez logs daemon`")
 		},
 	}
 }

@@ -6,6 +6,7 @@ import Testing
     let link = { (string: String) in URL(string: string).flatMap(SecureLink.init(url:)) }
 
     #expect(link("flock://secure/watchtower") == SecureLink(site: "watchtower"))
+    #expect(link("devez://secure/watchtower") == SecureLink(site: "watchtower"))
     #expect(link("FLOCK://SECURE/My-App/") == SecureLink(site: "my-app"))
 
     #expect(link("https://secure/watchtower") == nil)
@@ -23,6 +24,8 @@ import Testing
     #expect(link("flock://secure/watchtower") == .secure(SecureLink(site: "watchtower")))
     #expect(link("flock://install/mysql") == .install(InstallLink(service: "mysql")))
     #expect(link("flock://update") == .update)
+    #expect(link("devez://update") == .update)
+    #expect(link("devez://site/watchtower") == .site("watchtower"))
     #expect(link("flock://update/") == .update)
     #expect(link("flock://update/now") == nil)
     #expect(link("flock://uninstall/mysql") == nil)

@@ -53,6 +53,210 @@ func TestShellProfileRoundTrip(t *testing.T) {
 	}
 }
 
+func TestShellProfileMigratesFlockMarker(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	path := filepath.Join(home, ".zshrc")
+	before := "export EDITOR=vim\n\n# Flock (added by `flock install`)\nexport PATH=\"/old/bin\":\"$PATH\"\n"
+	if err := os.WriteFile(path, []byte(before), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := addToShellPath("/new/bin"); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := os.ReadFile(path)
+	if strings.Count(string(data), profileMarker) != 1 || strings.Contains(string(data), "# Flock") {
+		t.Fatalf("profile was not migrated: %s", data)
+	}
+	if removed, err := removeFromShellProfiles(); err != nil || !removed {
+		t.Fatalf("remove migrated profile: %v, %v", removed, err)
+	}
+	data, _ = os.ReadFile(path)
+	if string(data) != "export EDITOR=vim\n" {
+		t.Fatalf("profile after removal: %q", data)
+	}
+}
+
+func TestMacInstallUsesDevEzBinaryAndRecognizesLegacyAgent(t *testing.T) {
+	root := t.TempDir()
+	bin, err := installBinary(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if bin != filepath.Join(root, "bin", "devez") {
+		t.Fatalf("installed binary %q, want bin/devez", bin)
+	}
+	if err := writeShims(root, bin); err != nil {
+		t.Fatal(err)
+	}
+	if target, err := os.Readlink(filepath.Join(root, "bin", "flock")); err != nil || target != "devez" {
+		t.Fatalf("legacy alias: %q, %v", target, err)
+	}
+
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	agents := filepath.Join(home, "Library", "LaunchAgents")
+	if err := os.MkdirAll(agents, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(agents, "dev.flock.daemon.plist"), []byte(""), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if !serviceInstalled() {
+		t.Fatal("legacy agent should count as installed before migration")
+	}
+	path, err := plistPath()
+	if err != nil || filepath.Base(path) != "dev.devez.daemon.plist" {
+		t.Fatalf("new agent path: %q, %v", path, err)
+	}
+}
+
+func TestMacDaemonPlistIsNotInAutoLoadedLaunchAgents(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("DEVEZ_HOME", root)
+	path, err := plistPath()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := filepath.Join(root, "launchd", launchLabel+".plist")
+	if path != want {
+		t.Fatalf("daemon plist %q, want %q so launchd does not restart it at login", path, want)
+	}
+}
+
+func TestInstallServiceRemovesAutoLoadedAgent(t *testing.T) {
+	home := t.TempDir()
+	root := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("DEVEZ_HOME", root)
+	old := filepath.Join(home, "Library", "LaunchAgents", launchLabel+".plist")
+	if err := os.MkdirAll(filepath.Dir(old), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(old, []byte("old"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	script := "#!/bin/sh\necho \"$@\" >> \"$HOME/calls\"\ncase \"$1\" in\n print) exit 113 ;;\n bootstrap|bootout) exit 0 ;;\nesac\nexit 1\n"
+	if err := os.WriteFile(filepath.Join(bin, "launchctl"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
+	if err := installService(root, filepath.Join(root, "bin", "devez")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(old); !os.IsNotExist(err) {
+		t.Fatalf("auto-loaded agent was left at %s: %v", old, err)
+	}
+	newPath, _ := plistPath()
+	if _, err := os.Stat(newPath); err != nil {
+		t.Fatalf("manual agent missing: %v", err)
+	}
+	calls, err := os.ReadFile(filepath.Join(home, "calls"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(calls), "bootstrap gui/") || !strings.Contains(string(calls), newPath) {
+		t.Fatalf("new agent was not bootstrapped: %s", calls)
+	}
+}
+
+func TestUninstallServiceRemovesManualAndOldLoginAgents(t *testing.T) {
+	home := t.TempDir()
+	root := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("DEVEZ_HOME", root)
+	newPath, _ := plistPath()
+	old, _ := autoLoadedPlistPaths()
+	for _, path := range append([]string{newPath}, old...) {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte("test"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, "launchctl"), []byte("#!/bin/sh\nexit 113\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
+	if err := uninstallService(); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range append([]string{newPath}, old...) {
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			t.Fatalf("agent remains at %s: %v", path, err)
+		}
+	}
+}
+
+func TestAgentMigrationKeepsInstalledBinary(t *testing.T) {
+	home := t.TempDir()
+	root := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("DEVEZ_HOME", root)
+	installed := filepath.Join(root, "bin", "devez")
+	if err := os.MkdirAll(filepath.Dir(installed), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(installed, []byte("custom CLI"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	old := filepath.Join(home, "Library", "LaunchAgents", launchLabel+".plist")
+	if err := os.MkdirAll(filepath.Dir(old), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(old, []byte("old"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	script := "#!/bin/sh\ncase \"$1\" in\n print) exit 113 ;;\n bootstrap|bootout) exit 0 ;;\nesac\nexit 1\n"
+	if err := os.WriteFile(filepath.Join(bin, "launchctl"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
+	cmd := NewRootCommand()
+	cmd.SetArgs([]string{"install", "--migrate-agent-only"})
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if contents, err := os.ReadFile(installed); err != nil || string(contents) != "custom CLI" {
+		t.Fatalf("installed CLI was replaced: %q, %v", contents, err)
+	}
+	if _, err := os.Stat(old); !os.IsNotExist(err) {
+		t.Fatalf("old login agent remains: %v", err)
+	}
+	newPath, _ := plistPath()
+	if _, err := os.Stat(newPath); err != nil {
+		t.Fatalf("manual agent missing: %v", err)
+	}
+}
+
+func TestRestartStartsAnAgentUnloadedByAppQuit(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	agents := filepath.Join(home, "Library", "LaunchAgents")
+	if err := os.MkdirAll(agents, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(agents, launchLabel+".plist"), []byte(""), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	script := "#!/bin/sh\ncase \"$1\" in\n print) exit 113 ;;\n bootstrap) touch \"$HOME/started\" ;;\n *) exit 114 ;;\nesac\n"
+	if err := os.WriteFile(filepath.Join(bin, "launchctl"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
+	if err := restartService(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(home, "started")); err != nil {
+		t.Fatalf("unloaded agent was not bootstrapped: %v", err)
+	}
+}
+
 // The command line reaches the shell of `do shell script` intact, whatever the paths contain.
 func TestAdministratorScriptQuoting(t *testing.T) {
 	exe := "/Users/o'brien/Library/Application Support/Flock/bin/flock"
@@ -74,8 +278,8 @@ func TestAdministratorScriptQuoting(t *testing.T) {
 // Uninstall removes only the Flock app, not another app that happens to be called Flock.app.
 func TestInstalledAppsChecksTheBundleID(t *testing.T) {
 	dir := t.TempDir()
-	flock, other := filepath.Join(dir, "a", "Flock.app"), filepath.Join(dir, "b", "Flock.app")
-	for app, id := range map[string]string{flock: appBundleID, other: "com.example.flock"} {
+	devez, other := filepath.Join(dir, "a", "DevEz.app"), filepath.Join(dir, "b", "DevEz.app")
+	for app, id := range map[string]string{devez: "com.devez.app", other: "com.example.devez"} {
 		if err := os.MkdirAll(filepath.Join(app, "Contents"), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -85,11 +289,17 @@ func TestInstalledAppsChecksTheBundleID(t *testing.T) {
 		}
 	}
 	locations := appLocations
-	appLocations = func() []string { return []string{flock, other, filepath.Join(dir, "missing", "Flock.app")} }
+	appLocations = func() []string { return []string{devez, other, filepath.Join(dir, "missing", "DevEz.app")} }
 	t.Cleanup(func() { appLocations = locations })
 
-	if got := installedApps(); !slices.Equal(got, []string{flock}) {
-		t.Fatalf("installedApps() = %v", got)
+	if got := installedApps(); !slices.Equal(got, []string{devez}) {
+		t.Fatalf("installedApps() = %v, want DevEz.app", got)
+	}
+}
+
+func TestAppLocationsIncludeInstalledDevEz(t *testing.T) {
+	if !slices.Contains(appLocations(), "/Applications/DevEz.app") {
+		t.Fatal("/Applications/DevEz.app is not an uninstall candidate")
 	}
 }
 

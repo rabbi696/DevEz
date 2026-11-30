@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -14,19 +15,41 @@ import (
 
 	"flock/internal/certs"
 	"flock/internal/node"
+	"flock/internal/paths"
 	"flock/internal/php"
 )
 
 const composerURL = "https://getcomposer.org/download/latest-stable/composer.phar"
 
 func newInstallCommand() *cobra.Command {
-	var skipPrivileged, privilegedOnly, ignoreConflicts bool
+	var skipPrivileged, privilegedOnly, ignoreConflicts, migrateAgentOnly bool
 
 	cmd := &cobra.Command{
 		Use:   "install",
-		Short: "Set Flock up: shims on PATH, background daemon, .test DNS and trusted HTTPS (asks for your password once)",
+		Short: "Set DevEz up: shims on PATH, background daemon, .test DNS and trusted HTTPS (asks for your password once)",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
+			if migrateAgentOnly {
+				if runtime.GOOS != "darwin" {
+					return fmt.Errorf("agent migration is only available on macOS")
+				}
+				root, err := paths.Root()
+				if err != nil {
+					return err
+				}
+				bin := filepath.Join(root, "bin", "devez")
+				if _, err := os.Stat(bin); os.IsNotExist(err) {
+					bin = filepath.Join(root, "bin", "flock")
+				}
+				if _, err := os.Stat(bin); err != nil {
+					return fmt.Errorf("installed DevEz binary: %w", err)
+				}
+				if err := installService(root, bin); err != nil {
+					return fmt.Errorf("migrate background service: %w", err)
+				}
+				cmd.Println("✓ background service runs only while DevEz is open")
+				return nil
+			}
 			s, err := load()
 			if err != nil {
 				return err
@@ -65,12 +88,12 @@ func newInstallCommand() *cobra.Command {
 
 			bin, err := installBinary(s.root)
 			if err != nil {
-				return fmt.Errorf("install flock binary: %w", err)
+				return fmt.Errorf("install DevEz binary: %w", err)
 			}
 			if err := installHelperBinary(bin); err != nil {
-				return fmt.Errorf("install flock binary: %w", err)
+				return fmt.Errorf("install DevEz binary: %w", err)
 			}
-			cmd.Printf("✓ flock binary → %s\n", bin)
+			cmd.Printf("✓ DevEz binary → %s\n", bin)
 
 			if err := writeShims(s.root, bin); err != nil {
 				return fmt.Errorf("write shims: %w", err)
@@ -119,6 +142,8 @@ func newInstallCommand() *cobra.Command {
 
 	cmd.Flags().BoolVar(&skipPrivileged, "skip-privileged", false, "skip the steps that need an administrator password")
 	cmd.Flags().BoolVar(&ignoreConflicts, "ignore-conflicts", false, "set up even when other programs use Flock's ports (see `flock conflicts`)")
+	cmd.Flags().BoolVar(&migrateAgentOnly, "migrate-agent-only", false, "move the macOS agent out of Login Items without replacing the CLI")
+	_ = cmd.Flags().MarkHidden("migrate-agent-only")
 	if privilegedFirst {
 		// The installer checks these before it replaces the app (see windows/installer/Flock.iss).
 		cmd.Flags().BoolVar(&privilegedOnly, "privileged-only", false, "only the steps that need an administrator")
@@ -149,7 +174,11 @@ func installBinary(root string) (string, error) {
 		return "", err
 	}
 
-	dst := filepath.Join(root, "bin", exeName("flock"))
+	name := "flock" // Linux and Windows packages still install this binary name.
+	if runtime.GOOS == "darwin" {
+		name = "devez"
+	}
+	dst := filepath.Join(root, "bin", exeName(name))
 	if self == dst {
 		return dst, nil
 	}

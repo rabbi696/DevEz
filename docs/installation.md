@@ -26,7 +26,7 @@ The setup:
 3. Optionally keep **Open Flock's menu bar app at login** checked.
 4. Click **Set Up Flock**. macOS asks for your password twice: once to add the DNS resolver, and once to trust Flock's certificate authority.
 
-The setup adds the shims to your PATH, registers a launchd agent for the daemon, writes `/etc/resolver/test` so `.test` names go to Flock's DNS server, and trusts the certificate authority in your login keychain.
+The setup adds the shims to your PATH, stores the daemon's launchd agent under DevEz's Application Support folder, writes `/etc/resolver/test` so `.test` names go to DevEz's DNS server, and trusts the certificate authority in your login keychain. Opening DevEz starts the agent; quitting DevEz unloads it. The agent is not loaded by launchd at login unless the DevEz app itself opens.
 
 ## Linux
 

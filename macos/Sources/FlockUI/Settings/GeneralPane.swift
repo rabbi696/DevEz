@@ -44,7 +44,7 @@ struct GeneralPane: View {
                 VStack(spacing: 0) {
                     toggleRow(
                         title: "Open at login",
-                        subtitle: "Starts quietly in the menu bar. Sites and services come online by themselves.",
+                        subtitle: "Opens the menu bar app at login. Quitting DevEz stops its sites and services until the app opens again.",
                         isOn: Binding(get: { launchAtLogin }, set: { setLaunchAtLogin($0) })
                     )
                     if let loginError {

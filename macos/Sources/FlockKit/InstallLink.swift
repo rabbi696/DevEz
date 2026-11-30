@@ -1,9 +1,9 @@
 import Foundation
 
 /// A link from the website or the docs that asks to install a service:
-/// `flock://install/<service>` or `flock://install/<service>/<version line>`, e.g.
-/// `flock://install/mysql/8.4` or `flock://install/postgres/18`. PHP and Node.js take the same
-/// form (`flock://install/php/8.5`, `flock://install/node/24`); the page the daemon serves for a
+/// `devez://install/<service>` or `devez://install/<service>/<version line>`, e.g.
+/// `devez://install/mysql/8.4` or `devez://install/postgres/18`. PHP and Node.js take the same
+/// form (`devez://install/php/8.5`, `devez://install/node/24`); the page the daemon serves for a
 /// site whose PHP is missing links to it.
 ///
 /// Any web page can open such a link, so it never installs anything by itself: the app shows
@@ -19,7 +19,7 @@ public struct InstallLink: Equatable, Sendable {
     }
 
     public init?(url: URL) {
-        guard url.scheme?.lowercased() == "flock", url.host?.lowercased() == "install" else { return nil }
+        guard ["devez", "flock"].contains(url.scheme?.lowercased() ?? ""), url.host?.lowercased() == "install" else { return nil }
         let parts = url.path.split(separator: "/", omittingEmptySubsequences: true).map(String.init)
         guard (1...2).contains(parts.count), Self.isSafe(parts[0], maxLength: 32) else { return nil }
         if parts.count == 2, !Self.isSafe(parts[1], maxLength: 16) {
@@ -35,7 +35,7 @@ public struct InstallLink: Equatable, Sendable {
             && part.unicodeScalars.allSatisfy { CharacterSet.alphanumerics.contains($0) && $0.isASCII || $0 == "." || $0 == "-" }
     }
 
-    /// What the link asks for, measured against what this Flock offers and has installed.
+    /// What the link asks for, measured against what this DevEz offers and has installed.
     /// Nil while the services and versions are still loading.
     public func resolve(services: [Service], catalog: ServiceCatalog?, postgres: PostgresVersions?) -> Resolution? {
         guard !services.isEmpty else { return nil }
@@ -126,11 +126,11 @@ public struct InstallLink: Equatable, Sendable {
         case installing(name: String)
         /// The service doesn't run on this platform.
         case unavailable(name: String, reason: String)
-        /// This Flock doesn't know the service.
+        /// This DevEz doesn't know the service.
         case unknown(name: String)
-        /// This Flock doesn't offer that version line.
+        /// This DevEz doesn't offer that version line.
         case unknownVersion(name: String, line: String)
-        /// This Flock has no build of that PHP or Node.js version for this computer, or doesn't
+        /// This DevEz has no build of that PHP or Node.js version for this computer, or doesn't
         /// know the version yet; `line` is empty when the link named none and none is offered.
         case noBuild(name: String, line: String)
     }
@@ -154,9 +154,9 @@ extension InstallLink.Resolution {
         case .installed(let name, _): "\(name) is already installed"
         case .installing(let name): "\(name) is already being installed"
         case .unavailable(let name, _): "\(name) isn't available on this computer"
-        case .unknown(let name): "Flock doesn't offer \(name)"
-        case .unknownVersion(let name, let line): "Flock doesn't offer \(name) \(line)"
-        case .noBuild(let name, let line): line.isEmpty ? "Flock doesn't offer \(name)" : "Flock doesn't offer \(name) \(line)"
+        case .unknown(let name): "DevEz doesn't offer \(name)"
+        case .unknownVersion(let name, let line): "DevEz doesn't offer \(name) \(line)"
+        case .noBuild(let name, let line): line.isEmpty ? "DevEz doesn't offer \(name)" : "DevEz doesn't offer \(name) \(line)"
         }
     }
 
@@ -165,20 +165,20 @@ extension InstallLink.Resolution {
         case .install(let install):
             let what = install.version.isEmpty ? "\(install.name) \(install.label)" : "\(install.name) \(install.version)"
             switch install.service {
-            case "php": return "A link asked Flock to install \(what). Sites that use it are served as soon as it's installed."
-            case "node": return "A link asked Flock to install \(what). Projects that use it can run it as soon as it's installed."
-            default: return "A link asked Flock to install \(what). It runs on 127.0.0.1 for your sites."
+            case "php": return "A link asked DevEz to install \(what). Sites that use it are served as soon as it's installed."
+            case "node": return "A link asked DevEz to install \(what). Projects that use it can run it as soon as it's installed."
+            default: return "A link asked DevEz to install \(what). It runs on 127.0.0.1 for your sites."
             }
         case .installed(_, let pane):
             return "You'll find it in Settings → \(pane)."
         case .installing:
             return "It's ready in a moment; there's nothing more to do."
         case .unavailable(_, let reason):
-            return reason.isEmpty ? "Flock can't run it on this platform." : reason
+            return reason.isEmpty ? "DevEz can't run it on this platform." : reason
         case .unknown, .unknownVersion:
-            return "The link may be meant for a newer Flock. Update Flock, then try again."
+            return "The link may be meant for a newer DevEz. Update DevEz, then try again."
         case .noBuild:
-            return "There's no build of it for this computer, or the link is meant for a newer Flock."
+            return "There's no build of it for this computer, or the link is meant for a newer DevEz."
         }
     }
 

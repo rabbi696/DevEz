@@ -42,11 +42,11 @@ public struct FlockBarApp: App {
         }
         .defaultSize(width: 980, height: 640)
 
-        Window("DevEz Settings", id: WindowID.settings) {
+        Window("DevEz", id: WindowID.settings) {
             SettingsWindow()
                 .environment(model)
         }
-        .defaultSize(width: 860, height: 560)
+        .defaultSize(width: 1120, height: 760)
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentMinSize)
 
@@ -91,6 +91,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    /// Quit is a service shutdown: unload the launchd job before the menu bar app exits.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        Task {
+            let result = await Installation.current.stopDaemon()
+            if !result.ok {
+                let alert = NSAlert()
+                alert.alertStyle = .warning
+                alert.messageText = "DevEz services are still running"
+                alert.informativeText = result.output.isEmpty ? "Could not stop the background daemon. Try quitting again." : result.output
+                alert.runModal()
+            }
+            sender.reply(toApplicationShouldTerminate: result.ok)
+        }
+        return .terminateLater
+    }
+
     static let openLink = Notification.Name("dev.flock.openLink")
 
     /// The flock:// link macOS handed over last, until the menu bar label takes it. Kept here
@@ -132,6 +148,7 @@ private struct MenuBarLabel: View {
                 openPending()
             }
             .onReceive(NotificationCenter.default.publisher(for: AppDelegate.reopen)) { _ in
+                Task { await model.start() }
                 openMain()
             }
             .onReceive(NotificationCenter.default.publisher(for: AppDelegate.openLink)) { _ in

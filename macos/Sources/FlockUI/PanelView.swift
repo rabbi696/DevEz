@@ -8,39 +8,52 @@ struct PanelView: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(spacing: 0) {
             header
+                .padding(.horizontal, 18)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.flare.opacity(0.08))
 
-            if let version = model.updater.availableVersion {
-                updateRow(version)
-            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    if let version = model.updater.availableVersion {
+                        updateRow(version)
+                    }
 
-            if let message = model.actionError {
-                errorBanner(message)
-            }
+                    if let message = model.actionError {
+                        errorBanner(message)
+                    }
 
-            // Before the setup is done, a daemon that answers is the setup's (it may still fail).
-            if let status = model.status, !model.needsSetup {
-                if !status.warnings.isEmpty {
-                    warnings(status.warnings)
+                    // Before setup completes, a daemon that answers may still be incomplete.
+                    if let status = model.status, !model.needsSetup {
+                        if !status.warnings.isEmpty {
+                            warnings(status.warnings)
+                        }
+                        overview(status)
+                        services(status)
+                            .panelCard()
+                        sites(status.sites, proxies: status.proxies)
+                            .panelCard()
+                        toggles(status)
+                            .panelCard()
+                        shortcuts(status)
+                    } else {
+                        notRunning
+                            .panelCard()
+                    }
                 }
-                Divider()
-                services(status)
-                Divider()
-                sites(status.sites, proxies: status.proxies)
-                Divider()
-                toggles(status)
-                Divider()
-                shortcuts(status)
-            } else {
-                notRunning
+                .padding(14)
             }
+            .frame(maxHeight: 620)
 
             Divider()
             footer
+                .padding(.horizontal, 16)
+                .padding(.vertical, 11)
         }
-        .padding(14)
-        .frame(width: 340)
+        .frame(width: 380)
+        .background(Color(nsColor: .windowBackgroundColor))
         .onAppear { model.refreshSetup() }
     }
 
@@ -60,19 +73,53 @@ struct PanelView: View {
     // MARK: Sections
 
     private var header: some View {
-        HStack(spacing: 8) {
-            LogoMark(mode: model.logoMark, size: 24)
-                // The stopped image is already dimmed.
-                .foregroundStyle(model.isRunning && model.isDegraded ? Color.flockEmber : Color.flockMark)
-            VStack(alignment: .leading, spacing: 1) {
-                Text("DevEz").font(.headline)
+        HStack(spacing: 11) {
+            DevEzBrandMark(size: 36)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("DevEz").font(.system(size: 16, weight: .bold))
                 Text(model.headline).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
             if model.isRestarting || model.isUpdating {
                 ProgressView().controlSize(.small)
+            } else {
+                Pill(text: model.isRunning ? (model.isDegraded ? "Needs attention" : "Running") : "Stopped",
+                     dot: model.isRunning ? (model.isDegraded ? Color.pending : Color.live) : Color.secondary)
             }
         }
+    }
+
+    private func overview(_ status: Status) -> some View {
+        HStack(spacing: 0) {
+            metric("Projects", value: status.sites.count + status.proxies.count, symbol: "globe")
+            Divider().frame(height: 30)
+            metric("Services", value: 1
+                   + (status.dns.wildcard ? 1 : 0)
+                   + (status.mail.isEmpty ? 0 : 1)
+                   + (status.postgres != nil && status.processes.contains { $0.name == "postgres" && $0.up } ? 1 : 0)
+                   + status.extras.filter(\.up).count
+                   + status.processes.filter { $0.name.hasPrefix("php") && $0.up }.count,
+                   symbol: "server.rack")
+            Divider().frame(height: 30)
+            metric("Tunnels", value: model.liveShareCount, symbol: "network")
+        }
+        .padding(.vertical, 12)
+        .surface(radius: 12, highlighted: true)
+    }
+
+    private func metric(_ title: String, value: Int, symbol: String) -> some View {
+        VStack(spacing: 3) {
+            HStack(spacing: 5) {
+                Image(systemName: symbol)
+                Text(title)
+            }
+            .font(.system(size: 10.5, weight: .medium))
+            .foregroundStyle(.secondary)
+            Text("\(value)")
+                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+        }
+        .frame(maxWidth: .infinity)
     }
 
     /// A newer version of DevEz; Update opens Sparkle's window to install it.
@@ -243,7 +290,7 @@ struct PanelView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Start DevEz") {
-                    Task { await model.restart() }
+                    Task { await model.start() }
                 }
                 .disabled(model.isRestarting || model.isUpdating)
             }
@@ -252,13 +299,14 @@ struct PanelView: View {
 
     private var footer: some View {
         HStack {
-            // Restart and Settings need the daemon; before the setup, Set Up Flock is the way on.
+            // Restart and Settings need the daemon; before setup, the setup window starts it.
             if !model.needsSetup {
                 Button("Restart") {
                     Task { await model.restart() }
                 }
                 .disabled(model.isRestarting || model.isUpdating || !model.isRunning)
                 Button("Settings…") {
+                    model.showSettings(.general)
                     open(WindowID.settings)
                 }
                 .keyboardShortcut(",")
@@ -267,6 +315,7 @@ struct PanelView: View {
             Button("Quit DevEz") {
                 NSApp.terminate(nil)
             }
+            .help("Quit DevEz and stop its sites and services.")
         }
         .buttonStyle(.borderless)
         .font(.callout)
@@ -284,6 +333,15 @@ private struct SectionTitle: View {
         Text(title.uppercased())
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.secondary)
+    }
+}
+
+private extension View {
+    func panelCard() -> some View {
+        self
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .surface(radius: 12)
     }
 }
 

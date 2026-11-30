@@ -1,7 +1,7 @@
 import FlockKit
 import SwiftUI
 
-/// The output of a server Flock runs (a Node.js site's dev server, a proxy's command): the last
+/// The output of a server DevEz runs (a Node.js site's dev server, a proxy's command): the last
 /// 300 lines of its service log, refreshed every second while `live`, with Clear and Open Log.
 struct ServerOutput: View {
     @Environment(AppModel.self) private var model
@@ -116,7 +116,7 @@ struct NodeDevServerSection: View {
                             .textSelection(.enabled)
                     }
                 }
-                Text("Flock starts the dev server when the site is first visited, and stops it after 30 minutes without requests. An open tab with hot reload keeps it running.")
+                Text("DevEz starts the dev server when the site is first visited, and stops it after 30 minutes without requests. An open tab with hot reload keeps it running.")
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -164,7 +164,7 @@ struct NodeDevServerSection: View {
     }
 }
 
-/// The state of what Flock runs for a row (Settings → Sites, the panel): a Node.js site's dev server,
+/// The state of what DevEz runs for a row (Settings → Sites, the panel): a Node.js site's dev server,
 /// a proxy's server. PHP sites have none.
 extension Status.Site {
     /// The dev server's dot and its state as help; nil for a PHP site.
@@ -220,7 +220,7 @@ struct StateDot: View {
 }
 
 /// The help text under a proxy's command fields.
-let proxyCommandsHelp = "Flock runs the start command when you click Start and shows its output. For a command that starts the server in the background, like docker compose up -d, add the command that stops it."
+let proxyCommandsHelp = "DevEz runs the start command when you click Start and shows its output. For a command that starts the server in the background, like docker compose up -d, add the command that stops it."
 
 /// The Start, Stop and Folder fields of a proxy's commands, in a Form.
 struct ProxyCommandsFields: View {

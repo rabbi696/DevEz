@@ -26,7 +26,7 @@ import (
 )
 
 // ErrDaemonNotRunning is returned when nothing is listening on the socket.
-var ErrDaemonNotRunning = errors.New("flock daemon is not running (start it with `flock daemon`)")
+var ErrDaemonNotRunning = errors.New("DevEz is not running (open the app or run `devez restart`)")
 
 // Status describes the running daemon.
 type Status struct {

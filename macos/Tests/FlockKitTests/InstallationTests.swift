@@ -16,6 +16,82 @@ import Testing
         return url
     }
 
+    @Test func daemonPlistIsOutsideAutomaticallyLoadedLoginAgents() {
+        let expected = FlockPaths.root.appendingPathComponent("launchd/dev.devez.daemon.plist")
+        #expect(Installation.defaultLaunchAgent == expected)
+    }
+
+    @Test func oldLoginAgentStillCountsAsSetupBeforeMigration() throws {
+        let installed = try file("installed-cli", "")
+        let old = try file("dev.devez.daemon.plist", "")
+        let manual = dir.appendingPathComponent("launchd/dev.devez.daemon.plist")
+        let installation = Installation(bundledFlock: nil, installedFlock: installed,
+                                        launchAgent: manual, legacyLaunchAgents: [old])
+        #expect(installation.isSetUp)
+    }
+
+    @Test func quitUsesTheNewAgentAfterMigrationWhileAppIsOpen() async throws {
+        let installed = try file("installed-cli", "")
+        let old = try file("dev.flock.daemon.plist", "")
+        let manual = dir.appendingPathComponent("launchd/dev.devez.daemon.plist")
+        let launchctl = try file("launchctl", """
+        #!/bin/sh
+        cd "$(dirname "$0")"
+        echo "$1 $2 $3" >> calls
+        case "$1" in
+          print) test -f loaded ;;
+          bootstrap) touch loaded ;;
+          bootout) rm loaded ;;
+          *) exit 2 ;;
+        esac
+        """)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: launchctl.path)
+        let installation = Installation(bundledFlock: nil, installedFlock: installed,
+                                        launchAgent: manual, legacyLaunchAgents: [old], launchctl: launchctl)
+        #expect((await installation.startDaemon()).ok)
+        try FileManager.default.createDirectory(at: manual.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data().write(to: manual)
+        try FileManager.default.removeItem(at: old)
+        #expect((await installation.stopDaemon()).ok)
+        let calls = try String(contentsOf: dir.appendingPathComponent("calls"), encoding: .utf8)
+        #expect(calls.contains("bootstrap gui/\(getuid()) \(old.path)"))
+        #expect(calls.contains("bootout gui/\(getuid())/dev.devez.daemon"))
+    }
+
+    @Test func openingMigratesTheOldAgentWithoutReplacingInstalledCLI() async throws {
+        let old = try file("dev.devez.daemon.plist", "")
+        let manual = dir.appendingPathComponent("launchd/dev.devez.daemon.plist")
+        let installed = try file("installed-cli", "custom CLI")
+        let bundled = try file("bundled-cli", """
+        #!/bin/sh
+        cd "$(dirname "$0")"
+        echo "$@" > migration-args
+        mkdir -p launchd
+        touch launchd/dev.devez.daemon.plist
+        rm dev.devez.daemon.plist
+        """)
+        let launchctl = try file("launchctl", """
+        #!/bin/sh
+        cd "$(dirname "$0")"
+        case "$1" in
+          print) exit 113 ;;
+          bootstrap) echo "$3" > bootstrap-path ;;
+          *) exit 2 ;;
+        esac
+        """)
+        for executable in [bundled, launchctl] {
+            try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: executable.path)
+        }
+        let installation = Installation(bundledFlock: bundled, installedFlock: installed,
+                                        launchAgent: manual, legacyLaunchAgents: [old], launchctl: launchctl)
+        #expect((await installation.startDaemon()).ok)
+        #expect(try String(contentsOf: dir.appendingPathComponent("migration-args"), encoding: .utf8)
+                .trimmingCharacters(in: .whitespacesAndNewlines) == "install --migrate-agent-only")
+        #expect(try String(contentsOf: installed, encoding: .utf8) == "custom CLI")
+        #expect(try String(contentsOf: dir.appendingPathComponent("bootstrap-path"), encoding: .utf8)
+                .trimmingCharacters(in: .whitespacesAndNewlines) == manual.path)
+    }
+
     @Test func needsSetupOnlyWithABundledCLI() throws {
         let missing = dir.appendingPathComponent("missing")
         let bundled = try file("bundled", "v2")
@@ -65,6 +141,54 @@ import Testing
         // The message alone, without the exit status, is a failure: the apps don't match the text.
         let failed = Installation.Result(ok: false, output: "Error: privileged setup: administrator permission was declined", status: 1)
         #expect(!failed.permissionDeclined)
+    }
+
+    @Test func quittingUnloadsTheDaemonAndReopeningStartsIt() async throws {
+        let agent = try file("dev.flock.daemon.plist", "")
+        let installed = try file("installed-cli", "")
+        let launchctl = try file("launchctl", """
+        #!/bin/sh
+        cd "$(dirname "$0")"
+        echo "$1 $2 $3" >> calls
+        case "$1" in
+          print)
+            if test -f stopping; then
+              count=$(cat stopping-count)
+              count=$((count + 1))
+              echo "$count" > stopping-count
+              if test "$count" -ge 3; then rm loaded stopping; fi
+            fi
+            test -f loaded ;;
+          bootstrap) touch loaded ;;
+          bootout) echo 0 > stopping-count; touch stopping ;;
+          *) exit 2 ;;
+        esac
+        """)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: launchctl.path)
+        let installation = Installation(bundledFlock: nil, installedFlock: installed, launchAgent: agent, launchctl: launchctl)
+
+        #expect((await installation.startDaemon()).ok)
+        #expect(FileManager.default.fileExists(atPath: dir.appendingPathComponent("loaded").path))
+        #expect((await installation.startDaemon()).ok)
+        #expect((await installation.stopDaemon()).ok)
+        #expect(!FileManager.default.fileExists(atPath: dir.appendingPathComponent("loaded").path))
+        #expect((await installation.stopDaemon()).ok)
+
+        let calls = try String(contentsOf: dir.appendingPathComponent("calls"), encoding: .utf8)
+        #expect(calls.components(separatedBy: "bootstrap ").count - 1 == 1)
+        #expect(calls.components(separatedBy: "bootout ").count - 1 == 1)
+        #expect(calls.contains("dev.flock.daemon"))
+    }
+
+    @Test func quitReportsLaunchctlErrors() async throws {
+        let agent = try file("agent.plist", "")
+        let installed = try file("installed", "")
+        let launchctl = try file("broken-launchctl", "#!/bin/sh\necho 'Permission denied' >&2\nexit 1\n")
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: launchctl.path)
+        let installation = Installation(bundledFlock: nil, installedFlock: installed, launchAgent: agent, launchctl: launchctl)
+        let result = await installation.stopDaemon()
+        #expect(!result.ok)
+        #expect(result.output.contains("Permission denied"))
     }
 }
 

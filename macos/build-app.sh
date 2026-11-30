@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-$(git describe --tags --always --dirty 2>/dev/null || echo dev)}"
 OUT="../build/macos"
-FEED_URL="https://github.com/flock-php/flock/releases/download/updates/appcast.xml"
+FEED_URL="https://github.com/rabbi696/DevEz/releases/download/updates/appcast.xml"
 
 # Sparkle compares CFBundleVersion: M.m.p.N, N the beta's number or 1000 for the release, so
 # 1.2.0-beta.3 (1.2.0.3) < 1.2.0 (1.2.0.1000) < 1.2.1-beta.1 (1.2.1.1). 0 for any other build.
@@ -47,10 +47,10 @@ if grep -qaE 'FlockScreenshots|FakeDaemon' "$BIN/FlockBar"; then
 fi
 rm -rf "$APP" "$OUT/Flock.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
-cp "$BIN/FlockBar" "$APP/Contents/MacOS/FlockBar"
+cp "$BIN/FlockBar" "$APP/Contents/MacOS/DevEzBar"
 # Sparkle, where the executable looks for it in an app bundle.
 ditto "$BIN/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
-install_name_tool -add_rpath @executable_path/../Frameworks "$APP/Contents/MacOS/FlockBar"
+install_name_tool -add_rpath @executable_path/../Frameworks "$APP/Contents/MacOS/DevEzBar"
 # The app icon and the menu bar's logomark, rendered by design/icongen.
 cp Resources/AppIcon.icns Resources/MenuBar*.png Resources/LogoMark*.png "$APP/Contents/Resources/"
 cp ../LICENSE ../NOTICE ../THIRD_PARTY_NOTICES "$APP/Contents/Resources/"
@@ -69,7 +69,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 	<key>CFBundleIdentifier</key><string>com.devez.app</string>
 	<key>CFBundleName</key><string>DevEz</string>
 	<key>CFBundleDisplayName</key><string>DevEz</string>
-	<key>CFBundleExecutable</key><string>FlockBar</string>
+	<key>CFBundleExecutable</key><string>DevEzBar</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>${VERSION}</string>

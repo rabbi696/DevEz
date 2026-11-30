@@ -1,8 +1,8 @@
 import FlockKit
 import SwiftUI
 
-/// First start after installing: explains what setting Flock up does, makes sure no other local
-/// environment (Herd, Valet, ...) holds Flock's ports, runs the bundled `flock install` (two
+/// First start after installing: explains what setting DevEz up does, makes sure no other local
+/// environment (Herd, Valet, ...) holds DevEz's ports, runs the bundled `flock install` (two
 /// password prompts) and shows its output. The Windows app's SetupWindow.
 struct SetupWindow: View {
     enum Stage { case intro, checking, conflicts, running, done, failed }
@@ -21,7 +21,7 @@ struct SetupWindow: View {
         get { outputState.wrappedValue }
         nonmutating set { outputState.wrappedValue = newValue }
     }
-    /// The programs to quit before Flock can be set up, by app.
+    /// The programs to quit before DevEz can be set up, by app.
     private let conflictsState = State<[Installation.ConflictingApp]>(initialValue: [])
     private var conflicts: [Installation.ConflictingApp] {
         get { conflictsState.wrappedValue }
@@ -57,7 +57,7 @@ struct SetupWindow: View {
                 header("Welcome to DevEz", "DevEz runs your Laravel sites, PHP, mail and databases on this Mac. Setting it up takes a moment:")
                 Form {
                     Section {
-                        item("Runs in the background", "The DevEz daemon serves your sites and services, and starts whenever you log in.", symbol: "server.rack")
+                        item("Runs with DevEz", "The daemon serves your sites and services while DevEz is open. Quitting DevEz stops them.", symbol: "server.rack")
                         item("php, composer and node in your terminal", "DevEz's versions come first on your PATH. Open a new terminal after setup.", symbol: "terminal")
                         item("*.test sites with trusted HTTPS", "macOS asks for your password twice: once to resolve *.test through DevEz (/etc/resolver), once to trust DevEz's certificate.", symbol: "lock.fill")
                     }
@@ -126,7 +126,7 @@ struct SetupWindow: View {
                         seenDefaults = new
                     }
                 }
-                Text("Flock is free and open source. If you like it, [a star on GitHub](https://github.com/flock-php/flock) helps others find it.")
+                Text("DevEz is free and open source. [View the project on GitHub](https://github.com/rabbi696/DevEz).")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

@@ -41,8 +41,8 @@ public enum FlockError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .notRunning: "Flock is not running"
-        case let .server(status, message): message.isEmpty ? "Flock answered with HTTP \(status)" : message
+        case .notRunning: "DevEz is not running"
+        case let .server(status, message): message.isEmpty ? "DevEz answered with HTTP \(status)" : message
         }
     }
 }
@@ -68,7 +68,7 @@ public actor FlockClient {
     static let siteRestartTimeout: TimeInterval = 60
     /// Registering with Claude Code runs its CLI.
     static let mcpChangeTimeout: TimeInterval = 30
-    /// Adding Flock's Boost guideline runs `php artisan boost:update`, which boots the app.
+    /// Adding DevEz's Boost guideline runs `php artisan boost:update`, which boots the app.
     static let boostTimeout: TimeInterval = 120
 
     public init(configPath: URL = FlockPaths.apiJSON) {
@@ -183,7 +183,7 @@ public actor FlockClient {
         try await decode(Status.self, "POST", "/v1/proxies/\(escape(name))/start")
     }
 
-    /// Stops a proxy's server that Flock started; waits for it to exit.
+    /// Stops a proxy's server that DevEz started; waits for it to exit.
     public func stopProxy(_ name: String) async throws -> Status {
         try await decode(Status.self, "POST", "/v1/proxies/\(escape(name))/stop", timeout: Self.siteRestartTimeout)
     }
@@ -214,7 +214,7 @@ public actor FlockClient {
         try await decode(Status.self, "DELETE", "/v1/sites/\(escape(site))/pin/\(escape(tool))")
     }
 
-    /// Writes Flock's guideline into the site's Laravel Boost guidelines (.ai/guidelines/flock.md)
+    /// Writes DevEz's guideline into the site's Laravel Boost guidelines (.ai/guidelines/flock.md)
     /// and runs `php artisan boost:update`, so the agents' guideline files include it.
     public func addBoostGuideline(site: String) async throws -> Status {
         try await decode(Status.self, "POST", "/v1/sites/\(escape(site))/boost", timeout: Self.boostTimeout)
@@ -274,14 +274,14 @@ public actor FlockClient {
         return try await decode(WorktreeSetup.self, "POST", "/v1/worktrees/setup", body: try JSONEncoder().encode(Request(path: path, again: again)))
     }
 
-    /// Gives a worktree another database, dropping the one Flock made for it. It returns at once,
+    /// Gives a worktree another database, dropping the one DevEz made for it. It returns at once,
     /// like `setupWorktree`.
     public func switchWorktreeDatabase(path: String, to mode: DatabaseMode) async throws -> WorktreeSetup {
         struct Request: Encodable { let path: String; let db: String }
         return try await decode(WorktreeSetup.self, "POST", "/v1/worktrees/db", body: try JSONEncoder().encode(Request(path: path, db: mode.rawValue)))
     }
 
-    /// Runs a worktree's before_delete hook, removes it with git and drops the database Flock made
+    /// Runs a worktree's before_delete hook, removes it with git and drops the database DevEz made
     /// for it; force removes it also with changes or a failing hook. It returns what they printed.
     @discardableResult
     public func removeWorktree(path: String, force: Bool = false) async throws -> String {
@@ -293,17 +293,17 @@ public actor FlockClient {
 
     // MARK: AI clients
 
-    /// The AI clients Flock's MCP server can be registered with.
+    /// The AI clients DevEz's MCP server can be registered with.
     public func mcp() async throws -> MCPState {
         try await decode(MCPState.self, "GET", "/v1/mcp")
     }
 
-    /// Registers Flock's MCP server with a client ("claude-code", "cursor", "vscode", "windsurf", "codex").
+    /// Registers DevEz's MCP server with a client ("claude-code", "cursor", "vscode", "windsurf", "codex").
     public func registerMCP(_ client: String) async throws -> MCPState {
         try await decode(MCPState.self, "POST", "/v1/mcp/clients/\(escape(client))", timeout: Self.mcpChangeTimeout)
     }
 
-    /// Removes Flock's MCP server from a client; nothing else in its configuration changes.
+    /// Removes DevEz's MCP server from a client; nothing else in its configuration changes.
     public func unregisterMCP(_ client: String) async throws -> MCPState {
         try await decode(MCPState.self, "DELETE", "/v1/mcp/clients/\(escape(client))", timeout: Self.mcpChangeTimeout)
     }

@@ -17,23 +17,38 @@ extension Color {
     static let fault = Color(red: 0.96, green: 0.30, blue: 0.30)
 }
 
+enum DevEzTheme {
+    static let violet = Color(red: 0.43, green: 0.32, blue: 0.96)
+    static let indigo = Color(red: 0.25, green: 0.31, blue: 0.90)
+    static let sidebar = Color(red: 0.065, green: 0.075, blue: 0.16)
+    static let canvas = Color(nsColor: NSColor(name: nil) { appearance in
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? NSColor(srgbRed: 0.055, green: 0.067, blue: 0.13, alpha: 1)
+            : NSColor(srgbRed: 0.973, green: 0.973, blue: 0.992, alpha: 1)
+    })
+}
+
 // MARK: - Modern Surface
 
 /// Quiet raised surface modifier that looks sleek and natural in both macOS light and dark appearances.
 struct Surface: ViewModifier {
     var radius: CGFloat = 14
     var highlighted: Bool = false
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
         content
             .background {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(Color.primary.opacity(highlighted ? 0.065 : 0.04))
+                    .fill(colorScheme == .dark
+                          ? Color(red: 0.12, green: 0.14, blue: 0.23)
+                          : Color.white)
             }
             .overlay {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.07), lineWidth: 1)
+                    .strokeBorder(highlighted ? Color.flockMark.opacity(0.18) : Color.primary.opacity(0.08), lineWidth: 1)
             }
+            .shadow(color: .black.opacity(colorScheme == .dark ? 0.06 : 0.035), radius: 14, y: 5)
     }
 }
 
@@ -106,7 +121,8 @@ struct DevEzBrandMark: View {
     var size: CGFloat = 28
 
     var body: some View {
-        if let icon = NSApp.applicationIconImage, icon.isValid {
+        if Bundle.main.bundleIdentifier == "com.devez.app",
+           let icon = NSApp.applicationIconImage, icon.isValid {
             Image(nsImage: icon)
                 .resizable()
                 .frame(width: size, height: size)
@@ -137,10 +153,11 @@ struct SidebarBrandHeader: View {
             DevEzBrandMark(size: 32)
             VStack(alignment: .leading, spacing: 1.5) {
                 Text("DevEz")
-                    .font(.system(size: 14.5, weight: .bold))
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(.white)
                 Text("Local Laravel & Web Suite")
                     .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.62))
             }
             Spacer(minLength: 0)
         }
@@ -154,14 +171,17 @@ struct SidebarStatusCard: View {
     var body: some View {
         let count = model.liveShareCount
         HStack(spacing: 10) {
-            StatusDot(color: count > 0 ? Color.live : Color.secondary.opacity(0.5), pulsing: count > 0, size: 8)
+            Image(systemName: count > 0 ? "network" : "lock.shield.fill")
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(Color.live)
                 .frame(width: 14)
             VStack(alignment: .leading, spacing: 1) {
                 Text(count == 0 ? "Nothing exposed" : count == 1 ? "1 tunnel live" : "\(count) tunnels live")
                     .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.white)
                 Text(count == 0 ? "Your sites are private" : "Live via Cloudflare")
                     .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.60))
             }
             Spacer(minLength: 0)
             if count > 0 {
@@ -177,14 +197,16 @@ struct SidebarStatusCard: View {
                     }
                 }
                 .buttonStyle(PressableStyle())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.8))
                 .disabled(model.isStoppingShares)
                 .help("Stop all Cloudflare tunnels")
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .surface(radius: 11)
+        .padding(.vertical, 12)
+        .background(Color.white.opacity(0.075), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .strokeBorder(Color.live.opacity(0.35), lineWidth: 1))
         .animation(.easeOut(duration: 0.2), value: count)
     }
 }
@@ -304,14 +326,14 @@ struct PaneHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(title).font(.title2.weight(.semibold))
-            Text(subtitle).font(.callout).foregroundStyle(.secondary)
+            Text(title).font(.system(size: 29, weight: .bold, design: .rounded))
+            Text(subtitle).font(.system(size: 13)).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
-        .padding(.top, 34)
-        .padding(.bottom, 4)
+        .padding(.horizontal, 24)
+        .padding(.top, 22)
+        .padding(.bottom, 8)
     }
 }
 
