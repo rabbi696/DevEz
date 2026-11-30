@@ -16,6 +16,8 @@ This page lists the `flock` commands. The other pages show where to find each ac
 | `flock uninstall [--purge]` | Remove Flock. Keeps site settings and databases unless `--purge` is given |
 | `flock status` | Show the state of the daemon and its services |
 | `flock restart` | Restart the daemon and all services |
+| `flock start` | Start the daemon and all services after `flock stop` or after quitting the app |
+| `flock stop` | Stop the daemon and all services until `flock start` or until the Flock app is opened |
 | `flock logs [name] [-n 50] [-f]` | Show service logs (daemon, web, php8.5-fpm on macOS and Linux or php8.5-cgi on Windows, postgres, …), or of what Flock runs for a site or proxy by its name (its FrankenPHP, dev server or command). Without a name, lists the logs |
 | `flock update` | Update Flock, CLI and daemon included: the app installs the new version (on Linux, apt or dnf) |
 | `flock version` | Print the Flock version |
@@ -28,7 +30,7 @@ In scripts, `flock install` and `flock uninstall` exit with `0` when they're don
 | --- | --- |
 | `flock park [dir]` | Serve every subdirectory of `dir` as `<subdir>.test` |
 | `flock unpark [dir]` | Stop serving a parked directory (alias: `forget`) |
-| `flock link [name] [--php 8.4] [--secure]` | Serve the current directory as `<name>.test` |
+| `flock link [name] [--php 8.4] [--secure] [--domain <domain>]` | Serve the current directory as `<name>.test`, or as `--domain` |
 | `flock unlink [name]` | Remove a linked site |
 | `flock sites` | List linked and parked sites, and proxies |
 | `flock type <php\|node> [site]` | Serve a site as a PHP site or as a Node.js app, whose dev server Flock runs |
@@ -75,6 +77,10 @@ In scripts, `flock install` and `flock uninstall` exit with `0` when they're don
 | `flock frankenphp list` | List FrankenPHP builds, installed and available |
 | `flock frankenphp install <php-version>` | Install or update FrankenPHP for a PHP version (`--from <dir\|archive>` for a local package) |
 | `flock frankenphp uninstall <php-version>` | Remove FrankenPHP for a PHP version |
+| `flock reverb [site]` | Show a site's [Reverb](php.md#laravel-reverb) server and the `.env` lines its app needs |
+| `flock reverb on [site]` | Run a Laravel app's Reverb server, reached at `wss://<site>.test/app` |
+| `flock reverb off [site]` | Stop a site's Reverb server |
+| `flock reverb restart [site]` | Restart a site's Reverb server, e.g. to load changed code |
 
 ## Services
 

@@ -20,19 +20,19 @@ func newXdebugCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "xdebug [on|off|breakpoints on|off]",
 		Short: "Load Xdebug only for requests that ask for it (browser extension, XDEBUG_TRIGGER, PhpStorm breakpoints)",
-		Long: `Flock runs a second PHP pool that loads Xdebug and sends it only the requests that want to
+		Long: `DevEz runs a second PHP pool that loads Xdebug and sends it only the requests that want to
 be debugged, so every other request stays fast:
 
   - requests from the Xdebug browser extensions (the XDEBUG_SESSION cookie)
   - URLs with ?XDEBUG_TRIGGER=1 (or XDEBUG_SESSION_START)
   - every request of a site with breakpoints in PhpStorm (.idea/workspace.xml in the project)
 
-Listen for debug connections on port 9003 in your IDE. ` + "`flock debug`" + ` runs PHP on the command
+Listen for debug connections on port 9003 in your IDE. ` + "`devez debug`" + ` runs PHP on the command
 line with Xdebug.
 
-  flock xdebug                    show the settings
-  flock xdebug on|off             Xdebug detection
-  flock xdebug breakpoints on|off follow PhpStorm breakpoints`,
+  devez xdebug                    show the settings
+  devez xdebug on|off             Xdebug detection
+  devez xdebug breakpoints on|off follow PhpStorm breakpoints`,
 		Args:      cobra.MaximumNArgs(2),
 		ValidArgs: []string{"on", "off", "breakpoints"},
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -50,7 +50,7 @@ line with Xdebug.
 			setting, value := &s.cfg.Xdebug, args[0]
 			if args[0] == "breakpoints" {
 				if len(args) < 2 {
-					return fmt.Errorf("expected `flock xdebug breakpoints on|off`")
+					return fmt.Errorf("expected `devez xdebug breakpoints on|off`")
 				}
 				setting, value = &s.cfg.XdebugBreakpoints, args[1]
 			} else if len(args) > 1 {
@@ -67,7 +67,7 @@ line with Xdebug.
 
 			switch {
 			case !s.cfg.Xdebug:
-				cmd.Println("xdebug off — no request loads it; `flock debug` still works on the command line")
+				cmd.Println("xdebug off — no request loads it; `devez debug` still works on the command line")
 			case args[0] == "breakpoints" && s.cfg.XdebugBreakpoints:
 				cmd.Println("PhpStorm breakpoints on — a site with breakpoints sends every request to Xdebug")
 			case args[0] == "breakpoints":
@@ -92,10 +92,10 @@ func onOff(on bool) string {
 func newDebugCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "debug <php args...>",
-		Short: "Run PHP with Xdebug, e.g. `flock debug artisan migrate` (listen on port 9003 in your IDE)",
-		Example: `  flock debug artisan queue:work --once
-  flock debug vendor/bin/phpunit
-  flock debug composer install`,
+		Short: "Run PHP with Xdebug, e.g. `devez debug artisan migrate` (listen on port 9003 in your IDE)",
+		Example: `  devez debug artisan queue:work --once
+  devez debug vendor/bin/phpunit
+  devez debug composer install`,
 		DisableFlagParsing: true,
 		Args:               cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -128,15 +128,15 @@ func newDebugCommand() *cobra.Command {
 func newDumpsCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "dumps [on|off|clear|page on|page off]",
-		Short: "Send dump()/dd() output (and queries, logs, ... — see flock events) to Flock instead of the page or terminal, or list captured dumps",
-		Long: `Capture sends dump() and dd() output to Flock instead of the page or terminal. On PHP versions
-with Flock's agent it also records queries, logs, views, jobs and requests (see flock events);
+		Short: "Send dump()/dd() output (and queries, logs, ... — see devez events) to DevEz instead of the page or terminal, or list captured dumps",
+		Long: `Capture sends dump() and dd() output to DevEz instead of the page or terminal. On PHP versions
+with DevEz's agent it also records queries, logs, views, jobs and requests (see devez events);
 other versions capture dumps only.
 
-  flock dumps                list captured dumps
-  flock dumps on|off         turn capture on or off
-  flock dumps clear          delete captured dumps and events
-  flock dumps page on|off    also show dump() output in the page or terminal (dd() always shows there)`,
+  devez dumps                list captured dumps
+  devez dumps on|off         turn capture on or off
+  devez dumps clear          delete captured dumps and events
+  devez dumps page on|off    also show dump() output in the page or terminal (dd() always shows there)`,
 		Args: cobra.MaximumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			s, err := load()
@@ -180,7 +180,7 @@ other versions capture dumps only.
 				if s.cfg.DumpsInPage {
 					cmd.Println("dump() output also shows in the page or terminal")
 				} else {
-					cmd.Println("dump() output goes to Flock only (dd() still shows in the page)")
+					cmd.Println("dump() output goes to DevEz only (dd() still shows in the page)")
 				}
 				return nil
 			case len(args) == 2:
@@ -201,7 +201,7 @@ other versions capture dumps only.
 // printCaptureNotes says which kinds are switched off and which PHP versions only capture dumps.
 func printCaptureNotes(cmd *cobra.Command, s *state) {
 	if len(s.cfg.CaptureOff) > 0 {
-		cmd.Printf("not captured: %s (flock events on <kind>)\n", strings.Join(s.cfg.CaptureOff, ", "))
+		cmd.Printf("not captured: %s (devez events on <kind>)\n", strings.Join(s.cfg.CaptureOff, ", "))
 	}
 	installed, _ := php.Installed(s.root)
 	var only []string
@@ -211,7 +211,7 @@ func printCaptureNotes(cmd *cobra.Command, s *state) {
 		}
 	}
 	if len(only) > 0 {
-		cmd.Printf("PHP %s: dumps only — these builds don't have the %s extension yet (update them with flock php install)\n",
+		cmd.Printf("PHP %s: dumps only — these builds don't have the %s extension yet (update them with devez php install)\n",
 			strings.Join(only, ", "), capture.Extension)
 	}
 }
@@ -220,14 +220,14 @@ func newEventsCommand() *cobra.Command {
 	var limit int
 	cmd := &cobra.Command{
 		Use:   "events [kind...|clear|on <kind...>|off <kind...>]",
-		Short: "List the queries, logs, views, jobs and requests Flock captured, or choose which it captures",
-		Long: `While capture is on (flock dumps on), Flock's agent records what PHP apps do. Kinds: query, log,
+		Short: "List the queries, logs, views, jobs and requests DevEz captured, or choose which it captures",
+		Long: `While capture is on (devez dumps on), DevEz's agent records what PHP apps do. Kinds: query, log,
 view, job and request. Queue workers only report what happens inside their jobs.
 
-  flock events               the latest events, oldest first
-  flock events query log     only these kinds
-  flock events clear         delete captured events
-  flock events off view      stop capturing views (on: start again)`,
+  devez events               the latest events, oldest first
+  devez events query log     only these kinds
+  devez events clear         delete captured events
+  devez events off view      stop capturing views (on: start again)`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			s, err := load()
 			if err != nil {
@@ -270,7 +270,7 @@ view, job and request. Queue workers only report what happens inside their jobs.
 				return err
 			}
 			if !s.cfg.Dumps {
-				cmd.Println("capture is off — turn it on with flock dumps on")
+				cmd.Println("capture is off — turn it on with devez dumps on")
 			} else {
 				printCaptureNotes(cmd, s)
 			}

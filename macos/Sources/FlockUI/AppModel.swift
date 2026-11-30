@@ -102,38 +102,54 @@ final class AppModel {
         startPolling()
         settings.onChange = { [weak self] in await self?.refresh() }
 
-        if !needsSetup, installation.isSetUp {
-            if installation.needsUpdate(recorded: UserDefaults.standard.string(forKey: Self.installedFlockKey)) {
-                Task { await updateInstallation() }
-            } else {
-                Task { await start() }
-            }
+        isOff = Self.flockIsStopped
+        let relaunched = AppDelegate.takeRelaunch()
+        let update = !needsSetup && installation.needsUpdate(recorded: UserDefaults.standard.string(forKey: Self.installedFlockKey))
+        Task {
+            if update { await updateInstallation() }
+            if !needsSetup, installation.isSetUp, !isQuitting, !relaunched { await start() }
         }
         updater.start()
+        AppDelegate.stopFlock = { [weak self] in await self?.stopForQuit() ?? nil }
     }
 
     var isRunning: Bool { status != nil }
     var isDegraded: Bool { status?.isDegraded ?? false }
 
-    /// The logomark for the daemon's state: stopped is dimmed, a warning adds a badge.
+    /// The daemon doesn't answer because the user stopped Flock, not because something is wrong.
+    private(set) var isOff = false
+
+    /// Flock should run and doesn't: no answer for a while, though the user didn't stop it. Not at
+    /// once: a daemon that starts (at login, beside the app) answers only after its first reload.
+    private(set) var isDown = false
+
+    @ObservationIgnored private var unansweredSince: Date?
+    private static let downAfter: TimeInterval = 10
+
+    private static var flockIsStopped: Bool { FileManager.default.fileExists(atPath: FlockPaths.stopped.path) }
+
+    /// The logomark for the daemon's state: a dot says what isn't as usual (see LogoMark.Mode).
     var logoMark: LogoMark.Mode {
-        guard isRunning, !needsSetup else { return .stopped }
+        if needsSetup || isRestarting || isUpdating {
+            return isRunning ? .running : .off
+        }
+        guard isRunning else { return isDown ? .down : .off }
         return isDegraded ? .warning : .running
     }
 
     /// "Running · v1.2", "Needs attention · v1.2", "Not running" (or "Not set up", "Updating…").
     var headline: String {
         if isUpdating {
-            return "Updating…"
+            return String(localized: "common.updating")
         }
         // Before the setup is done, a daemon that answers is the setup's (it may still fail).
         if needsSetup {
-            return "Not set up"
+            return String(localized: "menu.status.not_set_up")
         }
         if let status {
-            return "\(status.isDegraded ? "Needs attention" : "Running") · v\(status.version)"
+            return "\(status.isDegraded ? String(localized: "menu.status.needs_attention") : String(localized: "sites.proxy.running")) · v\(status.version)"
         }
-        return "Not running"
+        return isOff ? String(localized: "menu.status.stopped") : String(localized: "sites.proxy.not_running")
     }
 
     private func startPolling() {
@@ -208,6 +224,14 @@ final class AppModel {
         } catch {
             status = nil
             self.error = error.localizedDescription
+            isOff = Self.flockIsStopped
+            if isOff || needsSetup || isRestarting || isUpdating {
+                // Nothing is expected to answer; the wait starts when one is.
+                unansweredSince = nil
+            } else if unansweredSince == nil {
+                unansweredSince = Date()
+            }
+            isDown = unansweredSince.map { Date().timeIntervalSince($0) >= Self.downAfter } ?? false
         }
     }
 
@@ -215,6 +239,9 @@ final class AppModel {
         let previous = status
         status = new
         error = nil
+        isOff = false
+        isDown = false
+        unansweredSince = nil
         worktreeNotifier.check(previous: previous, new: new)
         updater.channel = new.channel
         Task { await settings.refreshIfVisible() }
@@ -282,18 +309,49 @@ final class AppModel {
         }
     }
 
-    /// Starts the daemon after the app is reopened following Quit.
-    func start() async {
-        guard !isRestarting, !isUpdating else { return }
-        isRestarting = true
-        defer { isRestarting = false }
-        let result = await installation.startDaemon()
-        actionError = result.ok ? nil : result.output
-        await refresh()
-    }
-
     /// Restarts the daemon and its services while the app remains open.
     func restart() async {
+        guard !isQuitting else { return }
+        await run("restart")
+    }
+
+    /// Runs `flock start` after `stop`.
+    func start() async {
+        guard !isQuitting else { return }
+        await run("start")
+    }
+
+    /// Runs `flock stop`: the daemon and everything it runs stop until `start` or until the app is
+    /// opened again (also at login, when it opens then).
+    func stop() async {
+        await run("stop")
+    }
+
+    /// The user is quitting: nothing starts Flock any more.
+    private var isQuitting = false
+
+    /// Quitting Flock stops the daemon and everything it runs, as the switch does; the answer is why
+    /// it could not be stopped, nil when it was. Not before the setup, when there is nothing to stop,
+    /// but during it: `flock install` starts the daemon before its last steps.
+    func stopForQuit() async -> String? {
+        guard !needsSetup || isSettingUp, FileManager.default.fileExists(atPath: FlockPaths.flockBinary.path) else { return nil }
+        isQuitting = true
+        // A start or restart that runs finishes first, and the `flock install` of an update or the
+        // setup: stopping beside them could leave Flock running.
+        while isRestarting || isUpdating || isSettingUp {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        if await run("stop") {
+            return nil
+        }
+        // The quit may be cancelled: Flock is used on.
+        isQuitting = false
+        return actionError ?? String(localized: "app.not_running")
+    }
+
+    /// Whether the command succeeded; actionError says why not.
+    @discardableResult
+    private func run(_ command: String) async -> Bool {
         isRestarting = true
         defer { isRestarting = false }
 
@@ -302,11 +360,12 @@ final class AppModel {
             actionError = needsSetup
                 ? "DevEz is not set up for this user yet — click Set Up DevEz… first."
                 : "DevEz is not installed for this user (\(binary.path) is missing) — run `devez install` once."
-            return
+            return false
         }
-        let result = await Installation.run(binary, ["restart"])
+        let result = await Installation.run(binary, [command])
         actionError = result.ok ? nil : result.output
         await refresh()
+        return result.ok
     }
 
     /// Runs the bundled `flock install` after the app was updated. It restarts the daemon; macOS

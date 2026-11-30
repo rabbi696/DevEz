@@ -29,11 +29,11 @@ func newShareCommand() *cobra.Command {
 		Short: "Share a site at a temporary public URL (a Cloudflare quick tunnel) until you press Ctrl+C",
 		Long: "Share a site at a temporary https://<words>.trycloudflare.com address, to show work in progress.\n" +
 			"It's for previews, never for production: the share ends when you press Ctrl+C, after 8 hours, or\n" +
-			"when Flock stops. Visitors get the built assets (Flock runs `npm run build` when they're out of\n" +
+			"when DevEz stops. Visitors get the built assets (DevEz runs `npm run build` when they're out of\n" +
 			"date) and never debug pages, dumps, Telescope or the other dev tools.\n\n" +
 			"With --allow, Cloudflare asks visitors for a one-time code sent to an allowed address first.\n" +
 			"With --debug, visitors get the app's error pages with stack traces, for showing a bug to someone you trust.",
-		Example: "  flock share\n  flock share --allow colleague@acme.com --allow '*@client.com'\n  flock share --debug --allow colleague@acme.com",
+		Example: "  devez share\n  devez share --allow colleague@acme.com --allow '*@client.com'\n  devez share --debug --allow colleague@acme.com",
 		Args:    cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			s, err := load()

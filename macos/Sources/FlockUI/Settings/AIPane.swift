@@ -27,7 +27,7 @@ struct AIPane: View {
                         ProgressView().frame(maxWidth: .infinity)
                     }
                 } header: {
-                    Text("AI clients")
+                    Text("ai.clients")
                 } footer: {
                     Text("Added once, DevEz works in every project. Restart the client, or reload its MCP servers, after adding DevEz.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -35,9 +35,9 @@ struct AIPane: View {
                 Section {
                     CodeBlock(text: store.mcp?.snippet ?? "")
                 } header: {
-                    Text("Other clients")
+                    Text("ai.other_clients")
                 } footer: {
-                    Text("Add this to the client's MCP settings.")
+                    Text("ai.add_to_settings")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
@@ -55,9 +55,9 @@ struct AIPane: View {
                 }
                 switch client.state {
                 case .registered:
-                    Button("Remove") { change(client, add: false) }
+                    Button("common.remove") { change(client, add: false) }
                 case .available:
-                    Button("Add") { change(client, add: true) }
+                    Button("common.add") { change(client, add: true) }
                 case .missing:
                     EmptyView()
                 }

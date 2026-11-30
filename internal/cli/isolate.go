@@ -17,9 +17,9 @@ import (
 
 // The versions a site uses come, in this order, from (see package project):
 //
-//	isolate / unisolate   set for the site in Flock, on this machine only
+//	isolate / unisolate   set for the site in DevEz, on this machine only
 //	pin / unpin           written into the project (.flockrc, .nvmrc), committed with it
-//	                      and otherwise Flock's default
+//	                      and otherwise DevEz's default
 //
 // pin and unpin also take the document root (see docroot.go).
 
@@ -45,10 +45,10 @@ func newIsolateCommand() *cobra.Command {
 	var siteName string
 	cmd := &cobra.Command{
 		Use:   "isolate <php|node> <version>",
-		Short: "Use a PHP or Node.js version for a site on this machine (e.g. `flock isolate php 8.4`, `flock isolate node 22`)",
-		Long: "Sets the version for the site in Flock only, on this machine; it wins over the project's .flockrc / .nvmrc.\n" +
-			"To set it for everyone working on the project, use `flock pin` instead.\n" +
-			"`flock isolate 8.4` (without php) still isolates PHP.",
+		Short: "Use a PHP or Node.js version for a site on this machine (e.g. `devez isolate php 8.4`, `devez isolate node 22`)",
+		Long: "Sets the version for the site in DevEz only, on this machine; it wins over the project's .flockrc / .nvmrc.\n" +
+			"To set it for everyone working on the project, use `devez pin` instead.\n" +
+			"`devez isolate 8.4` (without php) still isolates PHP.",
 		Args: cobra.RangeArgs(1, 2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			tool, version := "", ""
@@ -56,13 +56,13 @@ func newIsolateCommand() *cobra.Command {
 			case len(args) == 2 && toolArg(args[0]) == nil:
 				tool, version = args[0], args[1]
 			case project.ValidVersion(project.PHP, args[0]) == nil:
-				// The older form: `flock isolate 8.4 [name]`.
+				// The older form: `devez isolate 8.4 [name]`.
 				tool, version = project.PHP, args[0]
 				if len(args) == 2 {
 					siteName = args[1]
 				}
 			default:
-				return fmt.Errorf("usage: flock isolate <php|node> <version> (e.g. flock isolate php 8.4)")
+				return fmt.Errorf("usage: devez isolate <php|node> <version> (e.g. devez isolate php 8.4)")
 			}
 			if err := project.ValidVersion(tool, version); err != nil {
 				return err
@@ -84,7 +84,7 @@ func newIsolateCommand() *cobra.Command {
 				site.PHP = version
 			case project.Node:
 				if _, _, err := node.Resolve(s.root, version); err != nil {
-					cmd.PrintErrf("note: Node.js %s isn't installed yet — `flock node install %s`, or run node there and Flock offers it\n", version, version)
+					cmd.PrintErrf("note: Node.js %s isn't installed yet — `devez node install %s`, or run node there and DevEz offers it\n", version, version)
 				}
 				site.Node = version
 			}
@@ -99,7 +99,7 @@ func newIsolateCommand() *cobra.Command {
 
 			cmd.Printf("%s now uses %s %s (isolated on this machine)\n", site.Name, toolName(tool), version)
 			if v := versionFor(s.cfg, &site, tool); v.Pinned != "" && v.Pinned != version {
-				cmd.Printf("note: the project pins %s %s in %s; the isolation wins until `flock unisolate %s`\n", toolName(tool), v.Pinned, filepath.Base(v.File), tool)
+				cmd.Printf("note: the project pins %s %s in %s; the isolation wins until `devez unisolate %s`\n", toolName(tool), v.Pinned, filepath.Base(v.File), tool)
 			}
 			return nil
 		},
@@ -178,8 +178,8 @@ func newPinCommand() *cobra.Command {
 		Long: "PHP goes into .flockrc; Node.js into the file the project already uses (.flockrc's node=,\n" +
 			".node-version or .nvmrc), else a new .nvmrc. Node.js is pinned by major, so patch updates just work.\n" +
 			"Without a version, the one the site uses now is pinned. A site's isolation for the tool is lifted.\n" +
-			"`flock pin root <folder>` writes the folder the site is served from (relative to the project,\n" +
-			"e.g. src/www) into .flockrc; the root set on this machine (`flock root`) is lifted.",
+			"`devez pin root <folder>` writes the folder the site is served from (relative to the project,\n" +
+			"e.g. src/www) into .flockrc; the root set on this machine (`devez root`) is lifted.",
 		Args: cobra.RangeArgs(1, 2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			tool := args[0]

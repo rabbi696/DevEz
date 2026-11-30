@@ -35,8 +35,8 @@ public sealed class SitesService : IAsyncDisposable
 
     public event Action? Changed;
 
-    public Task<OperationOutcome> LinkAsync(string path, CancellationToken token = default) =>
-        MutateAsync("link:" + path, path, (_, cancellationToken) => client.LinkSiteAsync(path, cancellationToken: cancellationToken), token);
+    public Task<OperationOutcome> LinkAsync(string path, string? domain = null, CancellationToken token = default) =>
+        MutateAsync("link:" + path, path, (_, cancellationToken) => client.LinkSiteAsync(path, domain: domain, cancellationToken: cancellationToken), token);
 
     public Task<OperationOutcome> UnlinkAsync(string site, CancellationToken token = default) =>
         MutateAsync(Key(site), site, (_, cancellationToken) => client.UnlinkSiteAsync(site, cancellationToken), token);
@@ -46,6 +46,9 @@ public sealed class SitesService : IAsyncDisposable
 
     public Task<OperationOutcome> RestartAsync(string site, CancellationToken token = default) =>
         MutateAsync(Key(site), site, (_, cancellationToken) => client.RestartSiteAsync(site, cancellationToken), token);
+
+    public Task<OperationOutcome> RestartReverbAsync(string site, CancellationToken token = default) =>
+        MutateAsync(Key(site), site, (_, cancellationToken) => client.RestartReverbAsync(site, cancellationToken), token);
 
     /// <summary>Adds a proxy, or changes its upstream (a port, host:port or URL). Site and proxy names never clash, so they share the site keys.</summary>
     public Task<OperationOutcome> ProxyAsync(string name, string upstream, CancellationToken token = default) =>
@@ -205,7 +208,7 @@ public sealed class SitesService : IAsyncDisposable
         }, token);
         if (outcome is OperationOutcome.Rejected or OperationOutcome.Canceled)
         {
-            return (null, outcome == OperationOutcome.Canceled ? "Extension request canceled." : null);
+            return (null, outcome == OperationOutcome.Canceled ? Strings.Sites_ExtensionCanceled : null);
         }
         return await SiteExtensionsAsync(site, token);
     }
@@ -259,8 +262,8 @@ public sealed class SitesService : IAsyncDisposable
         }
         return outcome switch
         {
-            OperationOutcome.Rejected => "Another change to this site is still running. Try again when it's done.",
-            OperationOutcome.Canceled => "Canceled.",
+            OperationOutcome.Rejected => Strings.Sites_ChangeRunning,
+            OperationOutcome.Canceled => Strings.Common_Canceled,
             _ => errors.Action,
         };
     }

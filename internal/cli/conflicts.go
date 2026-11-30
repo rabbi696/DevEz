@@ -17,12 +17,12 @@ import (
 	"flock/internal/ports"
 )
 
-// conflict is another program that keeps Flock from working while it runs: it listens on one of
-// Flock's ports, or answers for the TLD (macOS' resolver file).
+// conflict is another program that keeps DevEz from working while it runs: it listens on one of
+// DevEz's ports, or answers for the TLD (macOS' resolver file).
 type conflict struct {
 	Port    int    `json:"port,omitempty"`
 	File    string `json:"file,omitempty"` // the resolver file
-	Service string `json:"service"`        // what Flock needs it for: "HTTP", "*.test DNS"
+	Service string `json:"service"`        // what DevEz needs it for: "HTTP", "*.test DNS"
 	// Holder names the program ("Herd (nginx-arm64, pid 812)"), App what to quit ("Herd", or
 	// the holder when no app is known); the apps group the conflicts by it.
 	Holder  string `json:"holder"`
@@ -35,7 +35,7 @@ func newConflictsCommand() *cobra.Command {
 	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   "conflicts",
-		Short: "List other programs (e.g. another local PHP environment) that use the ports Flock needs",
+		Short: "List other programs (e.g. another local PHP environment) that use the ports DevEz needs",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			s, err := load()
@@ -52,7 +52,7 @@ func newConflictsCommand() *cobra.Command {
 				return enc.Encode(map[string]any{"conflicts": found})
 			}
 			if len(found) == 0 {
-				cmd.Println("✓ no other program uses Flock's ports")
+				cmd.Println("✓ no other program uses DevEz's ports")
 				return nil
 			}
 			return conflictsError(found)
@@ -62,8 +62,8 @@ func newConflictsCommand() *cobra.Command {
 	return cmd
 }
 
-// errConflicts is what the apps look for to tell conflicts from other failures of `flock install`.
-var errConflicts = errors.New("other programs use the ports Flock needs")
+// errConflicts is what the apps look for to tell conflicts from other failures of `devez install`.
+var errConflicts = errors.New("other programs use the ports DevEz needs")
 
 // conflictsError lists the conflicts and what to quit.
 func conflictsError(found []conflict) error {
@@ -92,7 +92,7 @@ type corePort struct {
 	service string
 }
 
-// corePorts are the ports Flock needs before any service is installed. The optional services
+// corePorts are the ports DevEz needs before any service is installed. The optional services
 // (PostgreSQL, MySQL, ...) are checked when they are installed. On Windows, DNS is left out: it
 // has to be port 53 there, and the hosts file works without it.
 func corePorts(cfg *config.Config) []corePort {
@@ -111,7 +111,7 @@ func corePorts(cfg *config.Config) []corePort {
 	return core
 }
 
-// findConflicts checks Flock's core ports and, on macOS, whether another program answers for the TLD.
+// findConflicts checks DevEz's core ports and, on macOS, whether another program answers for the TLD.
 func findConflicts(s *state) []conflict {
 	var found []conflict
 	seen := map[int]bool{}
@@ -154,7 +154,7 @@ func holderApp(h ports.Holder) string {
 
 // resolverConflict reports another program's resolver file for the TLD (macOS sends *.test
 // lookups wherever it says) while that program's DNS server runs. A leftover file of a program
-// that no longer runs is no conflict: `flock install` replaces it.
+// that no longer runs is no conflict: `devez install` replaces it.
 func resolverConflict(s *state) (conflict, bool) {
 	if runtime.GOOS != "darwin" {
 		return conflict{}, false

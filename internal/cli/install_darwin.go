@@ -32,10 +32,11 @@ const (
 	appExecutable = "DevEzBar"
 )
 
-// shellProfiles are the profiles addToShellPath writes to (~/.zshrc always, ~/.bash_profile if present).
+// shellProfiles are the profiles addToShellPath writes to (.zshrc always, in $ZDOTDIR if that is
+// set, and ~/.bash_profile if present).
 var shellProfiles = []string{".zshrc", ".bash_profile"}
 
-// addToShellPath prepends dirs, in this order, in ~/.zshrc (and ~/.bash_profile if present): a
+// addToShellPath prepends dirs, in this order, in .zshrc (and ~/.bash_profile if present): a
 // marked export line, appended once and rewritten when the directories change.
 func addToShellPath(dirs ...string) error {
 	home, err := os.UserHomeDir()
@@ -49,7 +50,7 @@ func addToShellPath(dirs ...string) error {
 	}
 	export := fmt.Sprintf("export PATH=%s:\"$PATH\"", strings.Join(quoted, ":"))
 	for _, name := range shellProfiles {
-		path := filepath.Join(home, name)
+		path := profilePath(home, name)
 		data, err := os.ReadFile(path)
 		if err != nil && name != ".zshrc" {
 			continue
@@ -103,8 +104,7 @@ func removeFromShellProfiles() (bool, error) {
 		return false, err
 	}
 	removed := false
-	for _, name := range shellProfiles {
-		path := filepath.Join(home, name)
+	for _, path := range profileFiles(home, shellProfiles) {
 		data, err := os.ReadFile(path)
 		if err != nil {
 			continue
@@ -227,8 +227,12 @@ func installService(root, bin string) error {
 			return err
 		}
 	}
+	return bootstrapService(domain, path)
+}
 
-	// bootout returns before launchd has fully released the job, so bootstrap can briefly fail with EIO.
+// bootstrapService loads the agent. bootout returns before launchd has fully released the job, so
+// bootstrap can briefly fail with EIO right after it.
+func bootstrapService(domain, path string) error {
 	var lastErr error
 	for range 20 {
 		out, err := exec.Command("launchctl", "bootstrap", domain, path).CombinedOutput()
@@ -559,31 +563,71 @@ func appDirs() []string {
 	}
 }
 
+// stayStopped unloads a launchd agent that was started while DevEz is stopped.
+func stayStopped(root string) {
+	if os.Getenv("XPC_SERVICE_NAME") != launchLabel || !isStopped(root) {
+		return
+	}
+	_ = exec.Command("launchctl", "bootout", "gui/"+strconv.Itoa(os.Getuid())+"/"+launchLabel).Run()
+}
+
+// serviceUnloaded reports whether launchd no longer has the DevEz daemon.
+func serviceUnloaded() bool {
+	domain := "gui/" + strconv.Itoa(os.Getuid()) + "/"
+	return exec.Command("launchctl", "print", domain+launchLabel).Run() != nil &&
+		exec.Command("launchctl", "print", domain+legacyLaunchLabel).Run() != nil
+}
+
+// stopDaemon unloads the agent, stopping the daemon and its managed services.
+func stopDaemon() error {
+	domain := "gui/" + strconv.Itoa(os.Getuid())
+	stopService(domain)
+	stopServiceLabel(domain, legacyLaunchLabel)
+	if !serviceUnloaded() {
+		return fmt.Errorf("launchd did not unload the DevEz daemon — see `devez logs daemon`")
+	}
+	return nil
+}
+
 // restartService makes launchd kill and relaunch the daemon.
 func restartService() error {
 	domain := "gui/" + strconv.Itoa(os.Getuid())
 	target := domain + "/" + launchLabel
-	if err := exec.Command("launchctl", "print", target).Run(); err != nil {
-		legacyTarget := domain + "/" + legacyLaunchLabel
-		if exec.Command("launchctl", "print", legacyTarget).Run() != nil {
-			path, err := installedPlistPath()
-			if err != nil {
-				return fmt.Errorf("the background daemon is not installed — run `devez install`")
-			}
-			var out []byte
-			for range 20 {
-				out, err = exec.Command("launchctl", "bootstrap", domain, path).CombinedOutput()
-				if err == nil {
-					return nil
-				}
-				if !strings.Contains(string(out), "Input/output error") {
-					break
-				}
-				time.Sleep(250 * time.Millisecond)
-			}
-			return fmt.Errorf("launchctl bootstrap: %v: %s", err, out)
+	path, err := plistPath()
+	if err != nil {
+		return err
+	}
+	legacyPaths, err := autoLoadedPlistPaths()
+	if err != nil {
+		return err
+	}
+	needsMigration := false
+	for _, old := range legacyPaths {
+		if _, err := os.Stat(old); err == nil {
+			needsMigration = true
+			break
 		}
-		target = legacyTarget
+	}
+	if needsMigration {
+		root, err := paths.Root()
+		if err != nil {
+			return err
+		}
+		bin := filepath.Join(root, "bin", "devez")
+		if _, err := os.Stat(bin); os.IsNotExist(err) {
+			bin = filepath.Join(root, "bin", "flock")
+		}
+		if _, err := os.Stat(bin); err != nil {
+			return fmt.Errorf("installed DevEz binary: %w", err)
+		}
+		return installService(root, bin)
+	}
+	if err := exec.Command("launchctl", "print", target).Run(); err != nil {
+		if _, err := os.Stat(path); err != nil {
+			return fmt.Errorf("the background daemon is not installed — run `devez install`")
+		}
+		stopServiceLabel(domain, legacyLaunchLabel)
+		return bootstrapService(domain, path)
 	}
 	if out, err := exec.Command("launchctl", "kickstart", "-k", target).CombinedOutput(); err != nil {
 		return fmt.Errorf("launchctl kickstart: %v: %s", err, out)

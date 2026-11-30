@@ -197,8 +197,12 @@ type SiteStatus struct {
 	// FrankenPHP is the state of the site's FrankenPHP process, when Server is "frankenphp". Until
 	// it runs, the site is served through FastCGI.
 	FrankenPHP *SiteFrankenPHP `json:"frankenphp,omitempty"`
+	// Reverb is the state of the site's Laravel Reverb server, when it's turned on. ReverbAvailable
+	// is set when the project has Laravel Reverb installed, so it can be turned on.
+	Reverb          *SiteReverb `json:"reverb,omitempty"`
+	ReverbAvailable bool        `json:"reverb_available"`
 	// Type is what the site is: "php" or "node" (see config.Site.Type). A Node.js site has
-	// NodeServer instead of the PHP settings (PHP, Root, Server, FrankenPHP).
+	// NodeServer instead of the PHP settings (PHP, Root, Server, FrankenPHP, Reverb).
 	Type       string          `json:"type"`
 	NodeServer *SiteNodeServer `json:"node_server,omitempty"`
 	// Boost is whether the project uses Laravel Boost and has Flock's guideline (see package boost):
@@ -245,6 +249,22 @@ type SiteFrankenPHP struct {
 	Log        string  `json:"log"` // name for /v1/logs/services/{name}
 }
 
+// Reverb states of a site.
+const (
+	ReverbRunning     = "running"
+	ReverbFailed      = "failed"      // see Problem
+	ReverbUnavailable = "unavailable" // the project has no Laravel Reverb; see Problem
+)
+
+// SiteReverb is a site's Laravel Reverb server.
+type SiteReverb struct {
+	State   string   `json:"state"`
+	Port    int      `json:"port"`          // loopback port the web server proxies to
+	Env     []string `json:"env,omitempty"` // the app's .env lines for reaching it through the web server
+	Problem string   `json:"problem,omitempty"`
+	Log     string   `json:"log"` // name for /v1/logs/services/{name}
+}
+
 // SiteDomain is one of a site's extra domains.
 type SiteDomain struct {
 	Entry   string `json:"entry"` // as stored and passed to the API: "tenant1" or "my-app-2.test"
@@ -285,6 +305,8 @@ type Settings struct {
 type Backend interface {
 	Status() Status
 	Reload() error
+	// Shutdown makes the daemon stop everything it runs and exit, as on a termination signal.
+	Shutdown()
 	Root() string
 	// Mutate loads config.json, applies change, saves it and reloads the daemon.
 	Mutate(change func(*config.Config) error) error
@@ -302,8 +324,10 @@ type Backend interface {
 	FrankenPHP() *frankenphp.Manager
 	// Binaries is the package manifest of the configured channel (nil when there is none).
 	Binaries() *binaries.Catalog
-	// RestartSite restarts a FrankenPHP site's process, e.g. so Octane's workers load changed code.
+	// RestartSite restarts a FrankenPHP site's process or a Node.js site's dev server, e.g. so it
+	// loads changed code; RestartReverb does the same for a site's Reverb server.
 	RestartSite(name string) error
+	RestartReverb(name string) error
 	// StopSite puts a Node.js site's dev server to sleep until the site's next request.
 	StopSite(name string) error
 	// StartProxy and StopProxy run a proxy's command and stop its server (see config.Proxy.Command).
@@ -345,6 +369,12 @@ func NewHandler(b Backend, token string) http.Handler {
 			return
 		}
 		writeJSON(w, http.StatusOK, b.Status())
+	})
+	// The graceful stop where the service manager can only kill (Windows). Answered before the
+	// daemon stops: its exit is what the caller waits for.
+	mux.HandleFunc("POST /v1/shutdown", func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, struct{}{})
+		b.Shutdown()
 	})
 	mux.HandleFunc("POST /v1/settings", func(w http.ResponseWriter, r *http.Request) {
 		var settings Settings
@@ -438,12 +468,19 @@ func (c *Client) Status(ctx context.Context) (Status, error) {
 	return status, err
 }
 
-// Reload asks the daemon to apply config.json and returns the resulting status.
+// Reload asks the daemon to apply config.json and returns the resulting status. It may start a
+// site's FrankenPHP or Reverb and wait for it (Octane up to 20 s), so it gets UpdateSite's minute.
 func (c *Client) Reload(ctx context.Context) (Status, error) {
 	var status Status
-	err := c.do(ctx, http.MethodPost, "/v1/reload", &status)
+	err := c.timeout(time.Minute).do(ctx, http.MethodPost, "/v1/reload", &status)
 
 	return status, err
+}
+
+// Shutdown asks the daemon to stop everything it runs and exit. It answers before it has.
+func (c *Client) Shutdown(ctx context.Context) error {
+	var out struct{}
+	return c.do(ctx, http.MethodPost, "/v1/shutdown", &out)
 }
 
 // UpdateSettings changes the given global settings and returns the resulting status.

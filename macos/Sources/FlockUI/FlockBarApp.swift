@@ -15,36 +15,43 @@ public struct FlockBarApp: App {
 
     public init() {}
 
+    /// Every scene gets the app's locale (AppLanguage.locale): the system's would format dates in
+    /// another language than the windows when Settings → General picks one.
     public var body: some Scene {
         MenuBarExtra {
             PanelView()
                 .environment(model)
+                .environment(\.locale, AppLanguage.locale)
         } label: {
             MenuBarLabel(model: model)
         }
         .menuBarExtraStyle(.window)
 
-        Window("Mail", id: WindowID.mail) {
+        Window("services.category.mail", id: WindowID.mail) {
             MailWindow()
                 .environment(model)
+                .environment(\.locale, AppLanguage.locale)
         }
         .defaultSize(width: 980, height: 640)
 
-        Window("Dumps", id: WindowID.dumps) {
+        Window("menu.dumps", id: WindowID.dumps) {
             DumpsWindow()
                 .environment(model)
+                .environment(\.locale, AppLanguage.locale)
         }
         .defaultSize(width: 900, height: 600)
 
-        Window("Logs", id: WindowID.logs) {
+        Window("dumps.event_kind.logs", id: WindowID.logs) {
             LogsWindow()
                 .environment(model)
+                .environment(\.locale, AppLanguage.locale)
         }
         .defaultSize(width: 980, height: 640)
 
         Window("DevEz", id: WindowID.settings) {
             SettingsWindow()
                 .environment(model)
+                .environment(\.locale, AppLanguage.locale)
         }
         .defaultSize(width: 1120, height: 760)
         .windowStyle(.hiddenTitleBar)
@@ -53,6 +60,7 @@ public struct FlockBarApp: App {
         Window("Set Up DevEz", id: WindowID.setup) {
             SetupWindow()
                 .environment(model)
+                .environment(\.locale, AppLanguage.locale)
         }
         .windowResizability(.contentSize)
         .defaultPosition(.center)
@@ -69,6 +77,55 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Whether the launch asked for the main window, until the menu bar label takes it. Decided here
     /// and kept, because the label can appear before or after the launch's Apple event arrives.
     private(set) static var pendingMain = false
+
+    /// Stops the daemon and everything it runs, and says why if it couldn't (AppModel.stopForQuit).
+    static var stopFlock: (@MainActor () async -> String?)?
+
+    /// Set before the app quits only to start again (an update, another language): Flock keeps
+    /// running, and one that is stopped stays stopped when the app is back (takeRelaunch).
+    static var keepsFlockRunning = false {
+        didSet {
+            if keepsFlockRunning {
+                UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: relaunchKey)
+            }
+        }
+    }
+
+    private static let relaunchKey = "relaunchingSince"
+
+    /// Whether this start is the second half of such a restart: asked for in the last minutes, and
+    /// only once (a restart that never came must not keep a later start from starting Flock).
+    static func takeRelaunch() -> Bool {
+        let since = UserDefaults.standard.double(forKey: relaunchKey)
+        UserDefaults.standard.removeObject(forKey: relaunchKey)
+        return since > 0 && Date().timeIntervalSince1970 - since < 300
+    }
+
+    /// Quitting Flock stops it, as quitting other local environments does: the daemon, the sites
+    /// and the databases. Not when macOS ends the session (log out, restart, shut down): Flock is
+    /// then still on at the next login. The quit waits for the daemon to stop its services, and
+    /// asks before it leaves a Flock running that could not be stopped.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        let sessionEnds = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: kAEQuitReason) != nil
+        guard !Self.keepsFlockRunning, !sessionEnds, let stop = Self.stopFlock else {
+            return .terminateNow
+        }
+        Task {
+            guard let problem = await stop() else {
+                sender.reply(toApplicationShouldTerminate: true)
+                return
+            }
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = String(localized: "app.could_not_be_stopped")
+            alert.informativeText = problem
+            alert.addButton(withTitle: String(localized: "app.quit_anyway"))
+            alert.addButton(withTitle: String(localized: "common.cancel"))
+            NSApp.activate()
+            sender.reply(toApplicationShouldTerminate: alert.runModal() == .alertFirstButtonReturn)
+        }
+        return .terminateLater
+    }
 
     static func takePendingMain() -> Bool {
         defer { pendingMain = false }
@@ -89,22 +146,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         NotificationCenter.default.post(name: Self.reopen, object: nil)
         return false
-    }
-
-    /// Quit is a service shutdown: unload the launchd job before the menu bar app exits.
-    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        Task {
-            let result = await Installation.current.stopDaemon()
-            if !result.ok {
-                let alert = NSAlert()
-                alert.alertStyle = .warning
-                alert.messageText = "DevEz services are still running"
-                alert.informativeText = result.output.isEmpty ? "Could not stop the background daemon. Try quitting again." : result.output
-                alert.runModal()
-            }
-            sender.reply(toApplicationShouldTerminate: result.ok)
-        }
-        return .terminateLater
     }
 
     static let openLink = Notification.Name("dev.flock.openLink")

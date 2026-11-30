@@ -20,7 +20,7 @@ func newLogsCommand() *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "logs [name]",
-		Short: "Show Flock's service logs (daemon, web, php8.5-fpm, postgres, ...)",
+		Short: "Show DevEz's service logs (daemon, web, php8.5-fpm, postgres, ...)",
 		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			s, err := load()
@@ -34,7 +34,7 @@ func newLogsCommand() *cobra.Command {
 				return err
 			}
 			if len(args) == 0 {
-				cmd.Println("available logs (flock logs <name> [-f]):")
+				cmd.Println("available logs (devez logs <name> [-f]):")
 				for _, n := range names {
 					cmd.Println("  " + n)
 				}
@@ -57,7 +57,7 @@ func newLogsCommand() *cobra.Command {
 	return cmd
 }
 
-// serverLogs are the prefixes of the logs of what Flock runs for a site or proxy, so `flock logs
+// serverLogs are the prefixes of the logs of what DevEz runs for a site or proxy, so `devez logs
 // <name>` finds them by the site's or proxy's name: its FrankenPHP, its Node.js dev server, or its
 // proxy's command.
 var serverLogs = []string{"frankenphp-", "node-", "proxy-"}

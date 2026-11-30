@@ -1,6 +1,7 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -22,6 +23,7 @@ import (
 	"flock/internal/php"
 	"flock/internal/ports"
 	"flock/internal/project"
+	"flock/internal/reverb"
 )
 
 // Service is one background service as shown in the Services settings.
@@ -246,8 +248,11 @@ func registerConfig(mux *http.ServeMux, b Backend) {
 
 	mux.HandleFunc("POST /v1/sites", func(w http.ResponseWriter, r *http.Request) {
 		var body struct {
-			Path    string `json:"path"`
-			Name    string `json:"name"`
+			Path string `json:"path"`
+			Name string `json:"name"`
+			// Domain is the name the site is served as ("filament.ui-playground"; see config.SetDomain),
+			// instead of Name.
+			Domain  string `json:"domain"`
 			PHP     string `json:"php"`
 			Secured bool   `json:"secured"`
 		}
@@ -262,11 +267,19 @@ func registerConfig(mux *http.ServeMux, b Backend) {
 			if info, err := os.Stat(body.Path); err != nil || !info.IsDir() {
 				return invalid("%s is not a directory", body.Path)
 			}
-			name := body.Name
-			if name == "" {
-				name = filepath.Base(body.Path)
+			site := config.Site{Path: filepath.Clean(body.Path), PHP: body.PHP, Secured: body.Secured}
+			if body.Domain != "" {
+				if err := cfg.SetDomain(&site, body.Domain); err != nil {
+					return invalid("%s", err)
+				}
+			} else {
+				site.Name = config.SiteName(cmp.Or(body.Name, filepath.Base(body.Path)))
+				// Linked again, the site keeps its domain, as with `flock link`.
+				if existing, ok := cfg.FindSite(site.Name); ok && !existing.Parked && existing.Path == site.Path {
+					site.Domain = existing.Domain
+				}
 			}
-			if err := cfg.Upsert(config.Site{Name: config.SiteName(name), Path: filepath.Clean(body.Path), PHP: body.PHP, Secured: body.Secured}); err != nil {
+			if err := cfg.Upsert(site); err != nil {
 				return invalid("%v", err)
 			}
 			return nil
@@ -282,6 +295,7 @@ func registerConfig(mux *http.ServeMux, b Backend) {
 			// Server is "fastcgi" or "frankenphp"; Worker "" (classic) or "octane" (FrankenPHP's worker mode).
 			Server *string `json:"server"`
 			Worker *string `json:"worker"`
+			Reverb *bool   `json:"reverb"`
 			// Root is the document root on this machine, relative to the project ("" lets the
 			// project's .flockrc or detection decide again).
 			Root *string `json:"root"`
@@ -339,6 +353,12 @@ func registerConfig(mux *http.ServeMux, b Backend) {
 				if err := setServer(b, cfg, &site, server, worker); err != nil {
 					return err
 				}
+			}
+			if body.Reverb != nil {
+				if *body.Reverb && !reverb.Installed(site.Path) {
+					return invalid("Laravel Reverb isn't installed in %s — run `php artisan install:broadcasting --reverb`", site.Path)
+				}
+				cfg.SetReverb(&site, *body.Reverb)
 			}
 			// A parked site becomes linked so its settings can be stored.
 			site.Parked = false
@@ -633,6 +653,7 @@ type SiteChange struct {
 	Node    *string `json:"node,omitempty"`
 	Server  *string `json:"server,omitempty"`
 	Worker  *string `json:"worker,omitempty"`
+	Reverb  *bool   `json:"reverb,omitempty"`
 	Root    *string `json:"root,omitempty"`
 }
 
@@ -661,10 +682,11 @@ func (c *Client) SetServiceRunning(ctx context.Context, id string, on bool) ([]S
 	return out, err
 }
 
-// LinkSite serves dir (absolute) as a site; name defaults to the directory's name.
-func (c *Client) LinkSite(ctx context.Context, dir, name string) (Status, error) {
+// LinkSite serves dir (absolute) as a site: as domain when it's set ("filament.ui-playground"),
+// otherwise as <name>.test; name defaults to the directory's name.
+func (c *Client) LinkSite(ctx context.Context, dir, name, domain string) (Status, error) {
 	var out Status
-	err := c.send(ctx, http.MethodPost, "/v1/sites", map[string]string{"path": dir, "name": name}, &out)
+	err := c.send(ctx, http.MethodPost, "/v1/sites", map[string]string{"path": dir, "name": name, "domain": domain}, &out)
 	return out, err
 }
 
@@ -715,7 +737,8 @@ func (c *Client) RemoveProxy(ctx context.Context, name string) (Status, error) {
 	return out, err
 }
 
-// UpdateSite changes a site's settings. Switching servers can take a while (FrankenPHP starts).
+// UpdateSite changes a site's settings. Switching servers or turning on Reverb can take a while
+// (the process starts).
 func (c *Client) UpdateSite(ctx context.Context, name string, change SiteChange) (Status, error) {
 	var out Status
 	err := c.timeout(time.Minute).send(ctx, http.MethodPatch, "/v1/sites/"+url.PathEscape(name), change, &out)

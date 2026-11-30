@@ -12,8 +12,8 @@ import (
 func newBoostCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "boost",
-		Short: "Add Flock's guideline to this project's Laravel Boost guidelines (CLAUDE.md, AGENTS.md, ...)",
-		Long: "Writes .ai/guidelines/flock.md, which tells AI agents that Flock serves the app and picks its PHP\n" +
+		Short: "Add DevEz's guideline to this project's Laravel Boost guidelines (CLAUDE.md, AGENTS.md, ...)",
+		Long: "Writes .ai/guidelines/flock.md, which tells AI agents that DevEz serves the app and picks its PHP\n" +
 			"version, and runs `php artisan boost:update` so Boost adds it to the agents' guideline files.\n" +
 			"Commit the file like the rest of .ai/guidelines.",
 		Args: cobra.NoArgs,
@@ -32,8 +32,8 @@ func newBoostCommand() *cobra.Command {
 
 			switch boost.State(dir) {
 			case boost.None:
-				cmd.Println("This project doesn't use Laravel Boost, so there is nothing to add: agents get Flock's guidance from")
-				cmd.Println("its MCP server (`flock mcp install` registers it with your AI clients).")
+				cmd.Println("This project doesn't use Laravel Boost, so there is nothing to add: agents get DevEz's guidance from")
+				cmd.Println("its MCP server (`devez mcp install` registers it with your AI clients).")
 				return nil
 			case boost.Custom:
 				return errors.New(boost.ErrCustom.Error() + ": " + boost.File(dir))
@@ -48,7 +48,7 @@ func newBoostCommand() *cobra.Command {
 			if _, err := boost.Apply(cmd.Context(), self, dir); err != nil {
 				return err
 			}
-			cmd.Println("Boost's guideline files now include Flock's guideline.")
+			cmd.Println("Boost's guideline files now include DevEz's guideline.")
 			return nil
 		},
 	}

@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"runtime"
@@ -19,7 +20,7 @@ import (
 func newStatusCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "status",
-		Short: "Show the state of the Flock daemon and its services",
+		Short: "Show the state of the DevEz daemon and its services",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			s, err := load()
 			if err != nil {
@@ -27,6 +28,9 @@ func newStatusCommand() *cobra.Command {
 			}
 
 			st, err := s.client().Status(cmd.Context())
+			if errors.Is(err, api.ErrDaemonNotRunning) && isStopped(s.root) {
+				return errors.New("DevEz is stopped — start it with `devez start`")
+			}
 			if err != nil {
 				return err
 			}
@@ -40,7 +44,7 @@ func newStatusCommand() *cobra.Command {
 				fmt.Fprintf(out, "dns       site domains and extra domains → 127.0.0.1 (hosts file); other *.%s subdomains don't resolve: %s\n",
 					st.DNS.TLD, st.DNS.WildcardProblem)
 			case st.DNS.TLD != "":
-				fmt.Fprintf(out, "dns       *.%s doesn't resolve to Flock: %s\n", st.DNS.TLD, st.DNS.WildcardProblem)
+				fmt.Fprintf(out, "dns       *.%s doesn't resolve to DevEz: %s\n", st.DNS.TLD, st.DNS.WildcardProblem)
 			}
 			fmt.Fprintf(out, "web       http :%d, https :%d\n", st.HTTPPort, st.HTTPSPort)
 			fmt.Fprintf(out, "mail      smtp://%s\n", st.Mail)
@@ -126,6 +130,9 @@ func newSitesCommand() *cobra.Command {
 						if site.Worker == "octane" {
 							version += " (Octane)"
 						}
+					}
+					if site.Reverb != nil {
+						version += " + Reverb"
 					}
 					if site.Type == config.TypeNode {
 						version, root = "Node.js "+site.Node, "-"

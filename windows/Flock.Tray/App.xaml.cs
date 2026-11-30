@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using Flock.Kit;
 using Flock.Tray.Infrastructure;
 using Flock.Tray.Settings;
@@ -19,6 +21,9 @@ public sealed partial class App : Application
 
     /// <summary>Command line argument of the sign-in autostart.</summary>
     public const string BackgroundArgument = "--background";
+
+    /// <summary>Command line argument of the start after an update (windows/installer/Flock.iss).</summary>
+    public const string UpdatedArgument = "--updated";
     private readonly AcceptedInstallTracker acceptedInstalls = new(Log);
     private DispatcherQueue? dispatcher;
 
@@ -32,6 +37,7 @@ public sealed partial class App : Application
     private IUiDispatcher? uiDispatcher;
     private Task? updateTask;
     private bool updatingTray;
+    private bool relaunching;
     private WindowManager? windowManager;
 
     /// <summary>Notifies of worktree setups that fail while no progress dialog follows them.</summary>
@@ -58,7 +64,7 @@ public sealed partial class App : Application
             }
             else
             {
-                Native.ShowError("Flock could not start", $"{args.Exception.Message}\n\nDetails are in %LocalAppData%\\Flock\\tray.log.");
+                Native.ShowError(Strings.App_CouldNotStart, Localization.Format(Strings.App_CouldNotStartDetails, args.Exception.Message));
             }
             // An unowned WinUI exception is fatal. Do not mark it handled just to keep the tray alive.
             args.Handled = false;
@@ -135,9 +141,19 @@ public sealed partial class App : Application
                 host.StartUpdateInstallation();
             }
             var arguments = Environment.GetCommandLineArgs();
+            // Not for a restart of the app only (another language, an update): a stopped Flock stays stopped over it.
+            if (!arguments.Contains(UpdatedArgument) && !arguments.Any(argument => argument.StartsWith(Program.RelaunchArgument, StringComparison.Ordinal)))
+            {
+                _ = State.StartIfStoppedAsync();
+            }
             if (arguments.FirstOrDefault(SecureLink.IsFlockLink) is { } link)
             {
                 OpenLink(link);
+            }
+            else if (arguments.Any(argument => argument.StartsWith(Program.RelaunchArgument, StringComparison.Ordinal)))
+            {
+                // Back where the restart was asked for (Settings → General, or the setup before Flock is set up).
+                Open(WindowKind.Settings, SettingsPane.General);
             }
             else if (!arguments.Contains(BackgroundArgument))
             {
@@ -147,7 +163,7 @@ public sealed partial class App : Application
         catch (Exception error)
         {
             Log(error);
-            Native.ShowError("Flock could not start", $"{error.Message}\n\nDetails are in %LocalAppData%\\Flock\\tray.log.");
+            Native.ShowError(Strings.App_CouldNotStart, Localization.Format(Strings.App_CouldNotStartDetails, error.Message));
             await QuitAsync();
         }
     }
@@ -161,7 +177,11 @@ public sealed partial class App : Application
     /// <param name="extension">.ico for the notification area; .png inside windows (WinUI scales up an .ico's smallest image).</param>
     public static string TrayIconPath(RuntimeService model, bool light, string extension = ".ico")
     {
-        var state = !model.IsRunning || model.NeedsSetup ? "TrayStopped" : model.IsDegraded ? "TrayWarning" : "Tray";
+        // A dot says what isn't as usual: grey while Flock is stopped (or starting, updating, not set
+        // up), red when it should run and doesn't, ember for what needs attention.
+        var state = model.IsRunning && !model.NeedsSetup ? model.IsDegraded ? "TrayWarning" : "Tray"
+            : model.IsDown ? "TrayDown"
+            : "TrayStopped";
         return Path.Combine(AppContext.BaseDirectory, "Assets", $"{state}.{(light ? "Light" : "Dark")}{extension}");
     }
 
@@ -280,16 +300,23 @@ public sealed partial class App : Application
             return;
         }
         // While an update is available it follows the first item; the rest keep their order.
-        var update = State.UpdateService.Available is { } available && !State.UpdateService.IsBusy ? $"Update to {available.Version}…" : null;
+        var update = State.UpdateService.Available is { } available && !State.UpdateService.IsBusy
+            ? Localization.Format(Strings.Menu_UpdateTo, available.Version) : null;
         // Before the setup there is nothing to open yet: Mail, Dumps, Logs and Settings all need the daemon.
+        var running = State.IsRunning;
         List<string?> items = State.NeedsSetup
-            ? ["Set Up Flock…", null, "Quit Flock"]
-            : ["Open Flock", null, "Mail", "Dumps", "Logs", "Settings…", null, State.IsRunning ? "Restart Flock" : "Start Flock", "Quit Flock"];
+            ? [Strings.Menu_SetUpFlock, null, Strings.Menu_QuitFlock]
+            : [Strings.Menu_OpenFlock, null, Strings.Menu_Mail, Strings.Menu_Dumps, Strings.Menu_Logs, Strings.Menu_Settings, null,
+                running ? Strings.Menu_RestartFlock : Strings.Menu_StartFlock, Strings.Menu_QuitFlock];
+        if (running && !State.NeedsSetup)
+        {
+            items.Insert(8, Strings.Menu_StopFlock);
+        }
         if (update is not null)
         {
             items.Insert(1, update);
         }
-        var choice = tray.ShowMenu([.. items], 0);
+        var choice = tray.ShowMenu(items, 0);
         if (update is not null && choice >= 1)
         {
             if (choice == 1)
@@ -315,8 +342,9 @@ public sealed partial class App : Application
             case 3: Open(WindowKind.Dumps); break;
             case 4: Open(WindowKind.Logs); break;
             case 5: Open(WindowKind.Settings); break;
-            case 7: _ = State.RestartAsync(); break;
-            case 8: Quit(); break;
+            case 7: _ = running ? State.RestartAsync() : State.StartAsync(); break;
+            case 8 when running: _ = State.StopAsync(); break;
+            case 8 or 9: QuitFlock(); break;
         }
     }
 
@@ -428,9 +456,75 @@ public sealed partial class App : Application
         }
     }
 
+    /// <summary>Quits the app only: the daemon keeps running (a restart of the app, an update, an uninstall).</summary>
     public void Quit()
     {
         _ = QuitAsync();
+    }
+
+    /// <summary>
+    /// The user's Quit: stops the daemon and everything it runs first, as quitting other local
+    /// environments does. Signing out or shutting down doesn't come here, so Flock is still on at the
+    /// next sign-in.
+    /// </summary>
+    public void QuitFlock()
+    {
+        _ = QuitFlockAsync();
+    }
+
+    private async Task QuitFlockAsync()
+    {
+        if (!State.NeedsSetup)
+        {
+            string? problem;
+            try
+            {
+                problem = await State.StopForQuitAsync();
+            }
+            catch (Exception error)
+            {
+                Log(error);
+                problem = error.Message;
+            }
+            // Flock could not be stopped: ask before leaving it running.
+            if (problem is not null && !Native.Confirm(Strings.App_CouldNotBeStopped, Localization.Format(Strings.App_QuitAnywayQuestion, problem)))
+            {
+                return;
+            }
+        }
+        await QuitAsync();
+    }
+
+    /// <summary>
+    /// Quits and starts again (a new language applies only to a new process), false when the new
+    /// process couldn't start. The new process waits for this one to exit, however long quitting takes,
+    /// before it takes the single-instance mutex; the daemon keeps running throughout.
+    /// </summary>
+    public bool Relaunch()
+    {
+        if (relaunching)
+        {
+            return true;
+        }
+        var start = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false };
+        start.ArgumentList.Add(Program.RelaunchArgument + Environment.ProcessId.ToString(CultureInfo.InvariantCulture));
+        if (Environment.GetCommandLineArgs().Contains("--dev"))
+        {
+            start.ArgumentList.Add("--dev");
+        }
+        try
+        {
+            using var process = Process.Start(start);
+        }
+        catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            Log(error);
+            State.ShowRuntimeError(Localization.Format(Strings.App_CouldNotRelaunch, error.Message));
+            return false;
+        }
+        relaunching = true;
+        Quit();
+        return true;
     }
 
     public Task QuitAsync()

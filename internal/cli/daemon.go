@@ -22,7 +22,7 @@ func newDaemonCommand() *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "daemon",
-		Short: "Run the Flock daemon in the foreground (normally started by `flock install`)",
+		Short: "Run the DevEz daemon in the foreground (normally started by `devez install`)",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			root, err := paths.Root()
 			if err != nil {
@@ -38,6 +38,13 @@ func newDaemonCommand() *cobra.Command {
 				cmd.SetOut(f)
 				cmd.SetErr(f)
 			}
+			// The system starts the daemon at login or with the computer; while the user has Flock
+			// stopped, it doesn't run, and the service manager is told not to start it again.
+			if isStopped(root) {
+				cmd.Printf("devez daemon %s — DevEz is stopped (`devez stop`), not starting; `devez start` starts it\n", Version)
+				stayStopped(root)
+				return nil
+			}
 			if watchdog {
 				return runWatchdog(cmd, logFile)
 			}
@@ -45,7 +52,7 @@ func newDaemonCommand() *cobra.Command {
 			ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 			defer stop()
 
-			cmd.Printf("flock daemon %s — API on %s\n", Version, paths.Socket(root))
+			cmd.Printf("devez daemon %s — API on %s\n", Version, paths.Socket(root))
 			refreshAfterUpgrade(cmd, root)
 
 			err = daemon.Run(ctx, daemon.Config{Root: root, Version: Version})

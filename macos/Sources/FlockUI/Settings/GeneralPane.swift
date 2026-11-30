@@ -269,18 +269,18 @@ struct GeneralPane: View {
             .frame(maxWidth: 720, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .confirmationDialog("Remove \(confirmUnpark.map { URL(fileURLWithPath: $0).lastPathComponent } ?? "") from project folders?",
+        .confirmationDialog("general.remove_project_folder_question \(confirmUnpark.map { URL(fileURLWithPath: $0).lastPathComponent } ?? "")",
                             isPresented: Binding(get: { confirmUnpark != nil }, set: { if !$0 { confirmUnpark = nil } }),
                             presenting: confirmUnpark) { path in
-            Button("Remove", role: .destructive) {
+            Button("common.remove", role: .destructive) {
                 if selectedParked == path {
                     selectedParked = nil
                 }
                 Task { await store.perform { _ = try await $0.unpark(path) } }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("common.cancel", role: .cancel) {}
         } message: { path in
-            Text("The sites in \(path) are no longer served. The folder and its projects are not touched.")
+            Text("general.sites_in_path_are_no \(path)")
         }
     }
 
@@ -306,13 +306,13 @@ struct GeneralPane: View {
 
     private func updateState(_ updater: Updater) -> String {
         if !updater.isEnabled {
-            return "Updates are off in development builds"
+            return String(localized: "general.updates_are_off_in_development")
         }
         if updater.isChecking {
             return "Checking for updates…"
         }
         if let version = updater.availableVersion {
-            return "\(version) is available"
+            return String(localized: "services.version_available \(version)")
         }
         return updater.upToDate ? "DevEz is up to date (v\(Updater.appVersion))" : "DevEz v\(Updater.appVersion)"
     }

@@ -65,12 +65,16 @@ struct SetupWindow: View {
                         Toggle("Open DevEz’s menu bar app at login", isOn: Binding(get: { launchAtLogin }, set: { launchAtLogin = $0 }))
                             .toggleStyle(.checkbox)
                     }
+                    // Settings → General has it too, but only once Flock is set up.
+                    Section {
+                        LanguagePicker()
+                    }
                 }
                 .formStyle(.grouped)
                 .scrollContentBackground(.hidden)
                 .scrollDisabled(true)
                 buttons {
-                    Button("Not now") { dismissWindow(id: WindowID.setup) }
+                    Button("setup.not_now") { dismissWindow(id: WindowID.setup) }
                         .keyboardShortcut(.cancelAction)
                     Button("Set Up DevEz") { Task { await run() } }
                         .keyboardShortcut(.defaultAction)
@@ -85,7 +89,7 @@ struct SetupWindow: View {
                 Form {
                     Section {
                         ForEach(conflicts) { app in
-                            item(app.title, app.detail, symbol: "exclamationmark.triangle.fill", color: .orange)
+                            item(Text(app.title), Text(app.detail), symbol: "exclamationmark.triangle.fill", color: .orange)
                         }
                     }
                 }
@@ -93,9 +97,9 @@ struct SetupWindow: View {
                 .scrollContentBackground(.hidden)
                 .scrollDisabled(true)
                 buttons {
-                    Button("Not now") { dismissWindow(id: WindowID.setup) }
+                    Button("setup.not_now") { dismissWindow(id: WindowID.setup) }
                         .keyboardShortcut(.cancelAction)
-                    Button("Check Again") { Task { await run() } }
+                    Button("setup.check_again_title_case") { Task { await run() } }
                         .keyboardShortcut(.defaultAction)
                 }
 
@@ -107,7 +111,7 @@ struct SetupWindow: View {
             case .done:
                 header("DevEz is ready", nil)
                 Form {
-                    Section("Next steps") {
+                    Section("setup.next_steps") {
                         if let loginProblem {
                             item("Open DevEz at login", loginProblem, symbol: "exclamationmark.triangle")
                         }
@@ -132,12 +136,12 @@ struct SetupWindow: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 32)
                 buttons {
-                    Button("Open Settings") {
+                    Button("setup.open_settings") {
                         dismissWindow(id: WindowID.setup)
                         showSettingsPane()
                         openWindow.activating(WindowID.settings)
                     }
-                    Button("Done") { dismissWindow(id: WindowID.setup) }
+                    Button("common.done") { dismissWindow(id: WindowID.setup) }
                         .keyboardShortcut(.defaultAction)
                 }
 
@@ -147,9 +151,9 @@ struct SetupWindow: View {
                     : "Something went wrong. The output below says what; you can try again.")
                 log
                 buttons {
-                    Button("Close") { dismissWindow(id: WindowID.setup) }
+                    Button("common.close") { dismissWindow(id: WindowID.setup) }
                         .keyboardShortcut(.cancelAction)
-                    Button("Try Again") { Task { await run() } }
+                    Button("setup.try_again") { Task { await run() } }
                         .keyboardShortcut(.defaultAction)
                 }
             }
@@ -185,11 +189,15 @@ struct SetupWindow: View {
     }
 
     private func header(_ title: String, _ text: String?) -> some View {
+        header(Text(verbatim: title), text.map { Text(verbatim: $0) })
+    }
+
+    private func header(_ title: Text, _ text: Text?) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             AppIconView(size: 60)
-            Text(title).font(.title.weight(.semibold))
+            title.font(.title.weight(.semibold))
             if let text {
-                Text(text).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                text.foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.horizontal, 32)
@@ -201,7 +209,7 @@ struct SetupWindow: View {
     private struct Runtime {
         let name: String
         /// The Settings pane that installs it again.
-        let pane: String
+        let pane: SettingsPane
         let install: Status.DefaultInstall
 
         /// "PHP 8.5", or "PHP" while the version isn't known yet.
@@ -214,13 +222,16 @@ struct SetupWindow: View {
     @ViewBuilder
     private var runtimes: some View {
         if let defaults = model.status?.defaults ?? seenDefaults.map(Self.finished) {
-            let all = [Runtime(name: "PHP", pane: "PHP", install: defaults.php), Runtime(name: "Node.js", pane: "Node", install: defaults.node)]
+            let all = [Runtime(name: "PHP", pane: .php, install: defaults.php), Runtime(name: "Node.js", pane: .node, install: defaults.node)]
             let pending = all.filter { $0.install.isPending }
             ForEach(all.filter { $0.install.state == .failed }, id: \.name) { runtime in
-                item("\(runtime.label) couldn't be installed",
-                     (runtime.install.error.isEmpty ? "" : "\(runtime.install.error). ") + "Try again in Settings → \(runtime.pane).",
+                item(Text("setup.name_couldnt_be_installed \(runtime.label)"),
+                     runtime.install.error.isEmpty
+                         ? Text("setup.try_again_in_settings_to \(runtime.pane.title)")
+                         : Text("setup.try_again_in_settings_to_macos \(runtime.install.error) \(runtime.pane.title)"),
                      symbol: "exclamationmark.triangle.fill", color: .orange)
             }
+            // One install or both (PHP and Node.js): the sentences differ in more than a word.
             if pending.contains(where: { $0.install.state == .installing }) {
                 row("Installing \(Self.names(pending))…", "DevEz makes \(pending.count > 1 ? "them" : "it") the default for your sites and terminal.") {
                     ProgressView().controlSize(.small)
@@ -231,7 +242,7 @@ struct SetupWindow: View {
                 }
             }
             if all.allSatisfy({ $0.install.state == .done }) {
-                item("\(Self.names(all)) are installed", "They're the defaults for your sites and terminal.", symbol: "checkmark.circle.fill", color: .green)
+                item(Text("setup.names_are_installed \(Self.names(all))"), Text("setup.theyre_the_defaults_for_your"), symbol: "checkmark.circle.fill", color: .green)
             }
         }
     }
@@ -257,20 +268,28 @@ struct SetupWindow: View {
 
     /// "PHP 8.5 and Node.js 24".
     private static func names(_ runtimes: [Runtime]) -> String {
-        runtimes.map(\.label).joined(separator: " and ")
+        runtimes.map(\.label).formatted(.list(type: .and).locale(AppLanguage.locale))
     }
 
     private func item(_ title: String, _ text: String, symbol: String, color: Color = .accentColor) -> some View {
+        item(Text(verbatim: title), Text(verbatim: text), symbol: symbol, color: color)
+    }
+
+    private func item(_ title: Text, _ text: Text, symbol: String, color: Color = .accentColor) -> some View {
         row(title, text) {
             Image(systemName: symbol).foregroundStyle(color)
         }
     }
 
     private func row(_ title: String, _ text: String, @ViewBuilder icon: () -> some View) -> some View {
+        row(Text(verbatim: title), Text(verbatim: text), icon: icon)
+    }
+
+    private func row(_ title: Text, _ text: Text, @ViewBuilder icon: () -> some View) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                Text(text).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                title
+                text.font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         } icon: {
             icon().frame(width: 22)
@@ -282,7 +301,7 @@ struct SetupWindow: View {
         ScrollViewReader { proxy in
             ScrollView([.vertical, .horizontal]) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(output.isEmpty ? " " : output)
+                    Text(verbatim: output.isEmpty ? " " : output)
                         .font(.system(.caption, design: .monospaced))
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)

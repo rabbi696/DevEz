@@ -20,6 +20,7 @@ public enum FlockPaths {
     }
 
     public static var apiJSON: URL { root.appendingPathComponent("api.json") }
+    public static var stopped: URL { root.appendingPathComponent("stopped") }
     public static var flockBinary: URL {
         let devezBin = root.appendingPathComponent("bin/devez")
         if FileManager.default.fileExists(atPath: devezBin.path) {
@@ -120,10 +121,11 @@ public actor FlockClient {
         try await decode([Service]?.self, "PATCH", "/v1/services/\(escape(id))", body: try JSONEncoder().encode(["port": port])) ?? []
     }
 
-    /// Links a directory as a site (name defaults to the directory name on the daemon side).
-    public func linkSite(path: String, name: String? = nil, php: String? = nil, secured: Bool = false) async throws -> Status {
-        struct Body: Encodable { var path: String; var name: String?; var php: String?; var secured: Bool }
-        return try await decode(Status.self, "POST", "/v1/sites", body: try JSONEncoder().encode(Body(path: path, name: name, php: php, secured: secured)))
+    /// Links a directory as a site (name defaults to the directory name on the daemon side). A domain
+    /// ("filament.ui-playground") serves it as that domain instead, and names the site after it.
+    public func linkSite(path: String, name: String? = nil, domain: String? = nil, php: String? = nil, secured: Bool = false) async throws -> Status {
+        struct Body: Encodable { var path: String; var name: String?; var domain: String?; var php: String?; var secured: Bool }
+        return try await decode(Status.self, "POST", "/v1/sites", body: try JSONEncoder().encode(Body(path: path, name: name, domain: domain, php: php, secured: secured)))
     }
 
     public func updateSite(_ name: String, _ change: SiteChange) async throws -> Status {
@@ -134,6 +136,11 @@ public actor FlockClient {
     /// Node.js site's dev server (starting it when it sleeps).
     public func restartSite(_ name: String) async throws -> Status {
         try await decode(Status.self, "POST", "/v1/sites/\(escape(name))/restart", timeout: Self.siteRestartTimeout)
+    }
+
+    /// Restarts only a site's Reverb server, e.g. so it loads changed code.
+    public func restartReverb(_ name: String) async throws -> Status {
+        try await decode(Status.self, "POST", "/v1/sites/\(escape(name))/reverb/restart", timeout: Self.siteRestartTimeout)
     }
 
     /// Puts a Node.js site's dev server to sleep until the site's next request.

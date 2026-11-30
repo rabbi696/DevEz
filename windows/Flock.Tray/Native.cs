@@ -109,6 +109,10 @@ internal static partial class Native
     /// <summary>A plain error dialog, for when WinUI itself could not start.</summary>
     public static void ShowError(string caption, string text) => MessageBox(IntPtr.Zero, text, caption, 0x10 /* MB_ICONERROR */);
 
+    /// <summary>Asks a yes/no question about something that went wrong; true for Yes.</summary>
+    public static bool Confirm(string caption, string text) =>
+        MessageBox(IntPtr.Zero, text, caption, 0x4 /* MB_YESNO */ | 0x30 /* MB_ICONWARNING */ | 0x100 /* MB_DEFBUTTON2 */) == 6 /* IDYES */;
+
     // Signatures
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -186,6 +190,30 @@ internal static partial class Native
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
             return key?.GetValue("SystemUsesLightTheme") is int value && value != 0;
         }
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool GetUserPreferredUILanguages(uint flags, out uint count, char[]? buffer, ref uint length);
+
+    /// <summary>
+    /// The user's preferred UI languages, most preferred first ("cs-CZ", "en-US"); empty when Windows
+    /// can't tell. Plain Win32, so it works before WinUI and its COM wrappers are set up.
+    /// </summary>
+    public static IReadOnlyList<string> PreferredUiLanguages()
+    {
+        const uint MUI_LANGUAGE_NAME = 0x8;
+        uint length = 0;
+        if (!GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, out _, null, ref length) || length == 0)
+        {
+            return [];
+        }
+        var buffer = new char[length];
+        if (!GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, out _, buffer, ref length))
+        {
+            return [];
+        }
+        // A list of null-terminated names that ends with an empty one.
+        return new string(buffer).Split('\0', StringSplitOptions.RemoveEmptyEntries);
     }
 
     // Start at sign-in

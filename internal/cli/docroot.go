@@ -13,7 +13,7 @@ import (
 
 // A site's document root comes, like its versions, from (see project.RootFor):
 //
-//	root / root --reset   set for the site in Flock, on this machine only
+//	root / root --reset   set for the site in DevEz, on this machine only
 //	pin root / unpin root written into the project's .flockrc, committed with it
 //	                      and otherwise detected: public/, www/, web/, webroot/, the project folder
 
@@ -22,11 +22,11 @@ func newRootCommand() *cobra.Command {
 	var reset bool
 	cmd := &cobra.Command{
 		Use:   "root [folder]",
-		Short: "Show or set the folder a site is served from, on this machine (e.g. `flock root src/www`)",
-		Long: "Flock serves a site from the first of public/, www/, web/ and webroot/ that has an index.php,\n" +
-			"else from the project folder. `flock root <folder>` sets another folder for the site on this\n" +
+		Short: "Show or set the folder a site is served from, on this machine (e.g. `devez root src/www`)",
+		Long: "DevEz serves a site from the first of public/, www/, web/ and webroot/ that has an index.php,\n" +
+			"else from the project folder. `devez root <folder>` sets another folder for the site on this\n" +
 			"machine only; it wins over the project's .flockrc. To set it for everyone working on the\n" +
-			"project, use `flock pin root <folder>` instead.\n" +
+			"project, use `devez pin root <folder>` instead.\n" +
 			"The folder is relative to the project (an absolute path must lie in it); . is the project folder.",
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -70,7 +70,7 @@ func newRootCommand() *cobra.Command {
 			r := project.RootFor(&site)
 			printRoot(cmd, site.Name, site.Path, r)
 			if r.Source == project.Isolated && r.Pinned != "" && r.Pinned != r.Rel {
-				cmd.Printf("note: the project sets root=%s in %s; this machine's root wins until `flock root --reset`\n", r.Pinned, filepath.Base(r.File))
+				cmd.Printf("note: the project sets root=%s in %s; this machine's root wins until `devez root --reset`\n", r.Pinned, filepath.Base(r.File))
 			}
 			return nil
 		},
@@ -80,22 +80,22 @@ func newRootCommand() *cobra.Command {
 	return cmd
 }
 
-// printRoot says where the site in path is served from or, when Flock can't serve it, why and
+// printRoot says where the site in path is served from or, when DevEz can't serve it, why and
 // which folders could be its root.
 func printRoot(cmd *cobra.Command, name, path string, r project.DocRoot) {
 	switch r.State {
 	case project.RootMissing:
-		cmd.Printf("%s isn't served: its document root %s (%s) doesn't exist, so Flock shows a page saying so\n", name, r.Rel, describeRoot(r))
+		cmd.Printf("%s isn't served: its document root %s (%s) doesn't exist, so DevEz shows a page saying so\n", name, r.Rel, describeRoot(r))
 	case project.RootNotFound:
-		cmd.Printf("%s isn't served: no public/, www/, web/ or webroot/ has an index.php, nor the project folder, so Flock shows a page saying so\n", name)
+		cmd.Printf("%s isn't served: no public/, www/, web/ or webroot/ has an index.php, nor the project folder, so DevEz shows a page saying so\n", name)
 	case project.RootEmpty:
-		cmd.Printf("%s isn't served: %s (%s) has no index.php or index.html, so Flock shows a page saying so\n", name, rootLabel(r.Rel), describeRoot(r))
+		cmd.Printf("%s isn't served: %s (%s) has no index.php or index.html, so DevEz shows a page saying so\n", name, rootLabel(r.Rel), describeRoot(r))
 	default:
 		cmd.Printf("%s is served from %s (%s)\n", name, rootLabel(r.Rel), describeRoot(r))
 		return
 	}
 	for _, s := range project.SuggestRoots(path) {
-		cmd.Printf("  found an index.php in %s: run `flock root %s` (this machine) or `flock pin root %s` (the project)\n", s, s, s)
+		cmd.Printf("  found an index.php in %s: run `devez root %s` (this machine) or `devez pin root %s` (the project)\n", s, s, s)
 	}
 }
 
@@ -118,7 +118,7 @@ func describeRoot(r project.DocRoot) string {
 	return "detected"
 }
 
-// rootColumn is a site's document root for `flock sites`: "www (detected)", "⚠ none found".
+// rootColumn is a site's document root for `devez sites`: "www (detected)", "⚠ none found".
 func rootColumn(r project.DocRoot) string {
 	switch r.State {
 	case project.RootMissing:
@@ -139,7 +139,7 @@ func docRootOf(st api.SiteStatus) project.DocRoot {
 	}
 }
 
-// pinRoot is `flock pin root [folder]`: it writes the folder (by default the root the site uses
+// pinRoot is `devez pin root [folder]`: it writes the folder (by default the root the site uses
 // now) into the project's .flockrc and lifts the root set for the site on this machine.
 func pinRoot(cmd *cobra.Command, siteName string, args []string) error {
 	s, err := load()

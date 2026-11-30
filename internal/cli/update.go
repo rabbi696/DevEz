@@ -7,7 +7,7 @@ import (
 func newUpdateCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "update",
-		Short: "Update Flock to its newest version, CLI and daemon included",
+		Short: "Update DevEz to its newest version, CLI and daemon included",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			return update(cmd)

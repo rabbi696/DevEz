@@ -21,16 +21,16 @@ func newMCPCommand() *cobra.Command {
 	var site string
 	cmd := &cobra.Command{
 		Use:   "mcp",
-		Short: "Run Flock's MCP server, which AI agents (Claude Code, Cursor, ...) start to work with Flock",
-		Long: "Runs Flock's MCP server over stdin/stdout. AI clients start it themselves once it is registered with them.\n\n" +
+		Short: "Run DevEz's MCP server, which AI agents (Claude Code, Cursor, ...) start to work with DevEz",
+		Long: "Runs DevEz's MCP server over stdin/stdout. AI clients start it themselves once it is registered with them.\n\n" +
 			"It finds the project from the folder the client starts it in; --site (or FLOCK_SITE) names a site or\n" +
 			"project folder instead.",
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			// Started by hand rather than by a client: there is nobody to talk JSON-RPC with.
 			if term.IsTerminal(int(os.Stdin.Fd())) {
-				cmd.Println("This is Flock's MCP server: AI clients like Claude Code and Cursor start it themselves.")
-				cmd.Println("Register it with them with `flock mcp install`, or in the Flock app (Settings → AI).")
+				cmd.Println("This is DevEz's MCP server: AI clients like Claude Code and Cursor start it themselves.")
+				cmd.Println("Register it with them with `devez mcp install`, or in the DevEz app (Settings → AI).")
 				return nil
 			}
 
@@ -68,7 +68,7 @@ func newMCPInstallCommand() *cobra.Command {
 	var only []string
 	cmd := &cobra.Command{
 		Use:   "install [--client <client>]",
-		Short: "Register Flock's MCP server with your AI clients (once for all projects)",
+		Short: "Register DevEz's MCP server with your AI clients (once for all projects)",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			env, err := mcpEnv()
@@ -80,7 +80,7 @@ func newMCPInstallCommand() *cobra.Command {
 				return err
 			}
 			if len(targets) == 0 {
-				cmd.Println("No AI client to register Flock with (supported: Claude Code, Cursor, VS Code, Windsurf and Codex).")
+				cmd.Println("No AI client to register DevEz with (supported: Claude Code, Cursor, VS Code, Windsurf and Codex).")
 				cmd.Println("For another client, add this to its MCP configuration:")
 				cmd.Println(mcpclients.Snippet(env))
 				return nil
@@ -90,7 +90,7 @@ func newMCPInstallCommand() *cobra.Command {
 				for i, c := range targets {
 					names[i] = c.Name
 				}
-				if !confirm("Register Flock with "+strings.Join(names, ", ")+"?", true) {
+				if !confirm("Register DevEz with "+strings.Join(names, ", ")+"?", true) {
 					return nil
 				}
 			}
@@ -102,7 +102,7 @@ func newMCPInstallCommand() *cobra.Command {
 					failed = errors.New("some clients could not be set up")
 					continue
 				}
-				cmd.Printf("%s: registered (restart it, or reload its MCP servers, to pick Flock up)\n", c.Name)
+				cmd.Printf("%s: registered (restart it, or reload its MCP servers, to pick DevEz up)\n", c.Name)
 			}
 			return failed
 		},
@@ -115,7 +115,7 @@ func newMCPUninstallCommand() *cobra.Command {
 	var only []string
 	cmd := &cobra.Command{
 		Use:   "uninstall [--client <client>]",
-		Short: "Remove Flock's MCP server from your AI clients",
+		Short: "Remove DevEz's MCP server from your AI clients",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			env, err := mcpEnv()
@@ -133,7 +133,7 @@ func newMCPUninstallCommand() *cobra.Command {
 				cmd.Printf("%s: removed\n", c.Name)
 			}
 			if len(targets) == 0 {
-				cmd.Println("Flock isn't registered with any AI client.")
+				cmd.Println("DevEz isn't registered with any AI client.")
 			}
 			return nil
 		},
@@ -145,7 +145,7 @@ func newMCPUninstallCommand() *cobra.Command {
 func newMCPStatusCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "status",
-		Short: "Show which AI clients Flock's MCP server is registered with",
+		Short: "Show which AI clients DevEz's MCP server is registered with",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			env, err := mcpEnv()
@@ -156,7 +156,7 @@ func newMCPStatusCommand() *cobra.Command {
 			fmt.Fprintln(w, "CLIENT\tID\tSTATE")
 			for _, c := range mcpclients.List(env) {
 				state := map[string]string{
-					mcpclients.Missing: "not installed", mcpclients.Available: "installed, Flock not registered", mcpclients.Registered: "registered",
+					mcpclients.Missing: "not installed", mcpclients.Available: "installed, DevEz not registered", mcpclients.Registered: "registered",
 				}[c.State]
 				if c.Problem != "" {
 					state += " — " + c.Problem
