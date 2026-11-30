@@ -56,7 +56,7 @@
         <value>Ptejte se, sdílejte zpětnou vazbu a sledujte, co chystáme.</value>
     </data>
     <data name="About_Documentation" xml:space="preserve">
-        <value>Dokumentace Flocku</value>
+        <value>Dokumentace DevEzu</value>
     </data>
     <data name="About_FoundBug" xml:space="preserve">
         <value>Našli jste chybu?</value>
@@ -74,7 +74,7 @@
         <value>Copyright © Guava s.r.o. Licencováno pod AGPL-3.0.</value>
     </data>
     <data name="About_NotInstalledWithSetup" xml:space="preserve">
-        <value>Toto sestavení Flocku nebylo nainstalováno pomocí Flock-Setup.exe. Spusťte v terminálu `flock uninstall` a smažte složku aplikace.</value>
+        <value>Toto sestavení DevEzu nebylo nainstalováno pomocí DevEz-Setup.exe. Spusťte v terminálu `flock uninstall` a smažte složku aplikace.</value>
     </data>
     <data name="About_ReportIssue" xml:space="preserve">
         <value>Nahlásit problém</value>
@@ -86,10 +86,10 @@
         <value>Dát hvězdičku na GitHubu</value>
     </data>
     <data name="About_Support" xml:space="preserve">
-        <value>Podpořte Flock</value>
+        <value>Podpořte DevEz</value>
     </data>
     <data name="About_SupportDescription" xml:space="preserve">
-        <value>Flock je zdarma a open source, navždy. Sponzorství pomáhá udržet jeho vývoj.</value>
+        <value>DevEz je zdarma a open source, navždy. Sponzorství pomáhá udržet jeho vývoj.</value>
     </data>
     <data name="About_Tagline" xml:space="preserve">
         <value>Nativní lokální vývojové prostředí pro Laravel.</value>
@@ -98,40 +98,40 @@
         <value>Odinstalace</value>
     </data>
     <data name="About_UninstallDescription" xml:space="preserve">
-        <value>Zastaví Flock a odebere ho z tohoto počítače. Vaše weby, databáze a nastavení zůstanou zachovány.</value>
+        <value>Zastaví DevEz a odebere ho z tohoto počítače. Vaše weby, databáze a nastavení zůstanou zachovány.</value>
     </data>
     <data name="About_UninstallDetails" xml:space="preserve">
-        <value>Flock se zastaví a odebere z proměnné PATH spolu se svými verzemi PHP a Node.js, certifikáty, logy a mezipamětí. Windows požádá o oprávnění k odebrání pomocníka pro soubor hosts a důvěryhodného certifikátu Flocku.</value>
+        <value>DevEz se zastaví a odebere z proměnné PATH spolu se svými verzemi PHP a Node.js, certifikáty, logy a mezipamětí. Windows požádá o oprávnění k odebrání pomocníka pro soubor hosts a důvěryhodného certifikátu DevEzu.</value>
     </data>
     <data name="About_UninstallFlock" xml:space="preserve">
-        <value>Odinstalovat Flock</value>
+        <value>Odinstalovat DevEz</value>
     </data>
     <data name="About_UninstallFlockEllipsis" xml:space="preserve">
-        <value>Odinstalovat Flock…</value>
+        <value>Odinstalovat DevEz…</value>
     </data>
     <data name="About_UninstallKeeps" xml:space="preserve">
         <value>Nastavení vašich webů a databáze PostgreSQL a Redis zůstanou v {0}, takže po přeinstalaci navážete, kde jste skončili — pokud je také nesmažete:</value>
     </data>
     <data name="About_UninstallQuestion" xml:space="preserve">
-        <value>Odinstalovat Flock?</value>
+        <value>Odinstalovat DevEz?</value>
     </data>
     <data name="Ai_AddToSettings" xml:space="preserve">
         <value>Přidejte toto do nastavení MCP daného klienta.</value>
     </data>
     <data name="Ai_AddedOnce" xml:space="preserve">
-        <value>Stačí přidat jednou a Flock funguje v každém projektu. Po přidání Flocku klienta restartujte nebo znovu načtěte jeho MCP servery.</value>
+        <value>Stačí přidat jednou a DevEz funguje v každém projektu. Po přidání DevEzu klienta restartujte nebo znovu načtěte jeho MCP servery.</value>
     </data>
     <data name="Ai_Clients" xml:space="preserve">
         <value>AI klienti</value>
     </data>
     <data name="Ai_FlockAdded" xml:space="preserve">
-        <value>Flock je přidán</value>
+        <value>DevEz je přidán</value>
     </data>
     <data name="Ai_OtherClients" xml:space="preserve">
         <value>Další klienti</value>
     </data>
     <data name="Ai_Subtitle" xml:space="preserve">
-        <value>Umožněte AI agentům jako Claude Code a Cursor pracovat s Flockem: s URL a verzemi PHP vašich webů, logy, dumpy a poštou i s instalací verzí a služeb.</value>
+        <value>Umožněte AI agentům jako Claude Code a Cursor pracovat s DevEzem: s URL a verzemi PHP vašich webů, logy, dumpy a poštou i s instalací verzí a služeb.</value>
     </data>
     <data name="App_CannotShowMessage" xml:space="preserve">
         <value>Tuto zprávu nelze zobrazit.</value>
@@ -155,7 +155,7 @@
         <value>používá {0}</value>
     </data>
     <data name="App_CouldNotBeStopped" xml:space="preserve">
-        <value>Flock se nepodařilo zastavit</value>
+        <value>DevEz se nepodařilo zastavit</value>
     </data>
     <data name="App_CouldNotOpen" xml:space="preserve">
         <value>Tuto položku se nepodařilo otevřít.</value>
@@ -167,10 +167,10 @@
         <value>Tento odkaz se nepodařilo otevřít.</value>
     </data>
     <data name="App_CouldNotRelaunch" xml:space="preserve">
-        <value>Flock se nepodařilo znovu spustit: {0}</value>
+        <value>DevEz se nepodařilo znovu spustit: {0}</value>
     </data>
     <data name="App_CouldNotRestart" xml:space="preserve">
-        <value>Flock se nepodařilo restartovat ({0}).</value>
+        <value>DevEz se nepodařilo restartovat ({0}).</value>
     </data>
     <data name="App_CouldNotReveal" xml:space="preserve">
         <value>Tuto položku se nepodařilo zobrazit v Průzkumníkovi.</value>
@@ -179,15 +179,15 @@
         <value>Nepodařilo se spustit {0}: {1}</value>
     </data>
     <data name="App_CouldNotStart" xml:space="preserve">
-        <value>Flock se nepodařilo spustit</value>
+        <value>DevEz se nepodařilo spustit</value>
     </data>
     <data name="App_CouldNotStartDetails" xml:space="preserve">
         <value>{0}
 
-Podrobnosti najdete v %LocalAppData%\Flock\tray.log.</value>
+Podrobnosti najdete v %LocalAppData%\DevEz\tray.log.</value>
     </data>
     <data name="App_CouldNotStop" xml:space="preserve">
-        <value>Flock se nepodařilo zastavit ({0}).</value>
+        <value>DevEz se nepodařilo zastavit ({0}).</value>
     </data>
     <data name="App_DidNotStart" xml:space="preserve">
         <value>Proces se nespustil.</value>
@@ -196,13 +196,13 @@ Podrobnosti najdete v %LocalAppData%\Flock\tray.log.</value>
         <value>prázdná odpověď z {0}</value>
     </data>
     <data name="App_HttpStatus" xml:space="preserve">
-        <value>Flock odpověděl kódem HTTP {0}</value>
+        <value>DevEz odpověděl kódem HTTP {0}</value>
     </data>
     <data name="App_NoWebView" xml:space="preserve">
         <value>HTML nelze zobrazit. Microsoft Edge WebView2 Runtime chybí nebo se nepodařilo spustit.</value>
     </data>
     <data name="App_NotRunning" xml:space="preserve">
-        <value>Flock neběží</value>
+        <value>DevEz neběží</value>
     </data>
     <data name="App_OutcomeUnknown" xml:space="preserve">
         <value>Spojení selhalo. Změna se možná provedla; před dalším pokusem obnovte její stav.</value>
@@ -210,13 +210,13 @@ Podrobnosti najdete v %LocalAppData%\Flock\tray.log.</value>
     <data name="App_QuitAnywayQuestion" xml:space="preserve">
         <value>{0}
 
-Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
+Chcete aplikaci přesto ukončit? DevEz poběží dál.</value>
     </data>
     <data name="App_Stopped" xml:space="preserve">
-        <value>Flock je zastavený</value>
+        <value>DevEz je zastavený</value>
     </data>
     <data name="App_Timeout" xml:space="preserve">
-        <value>Flock na {0} {1} neodpověděl včas</value>
+        <value>DevEz na {0} {1} neodpověděl včas</value>
     </data>
     <data name="App_UnexpectedAnswer" xml:space="preserve">
         <value>Neočekávaná odpověď z {0}: {1}</value>
@@ -249,7 +249,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>(prázdné)</value>
     </data>
     <data name="Common_FlockNotRunning" xml:space="preserve">
-        <value>Flock neběží</value>
+        <value>DevEz neběží</value>
     </data>
     <data name="Common_Hide" xml:space="preserve">
         <value>Skrýt</value>
@@ -354,7 +354,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Zkusit znovu</value>
     </data>
     <data name="Common_TurnFlockOnOrOff" xml:space="preserve">
-        <value>Zapnout nebo vypnout Flock</value>
+        <value>Zapnout nebo vypnout DevEz</value>
     </data>
     <data name="Common_Uninstall" xml:space="preserve">
         <value>Odinstalovat</value>
@@ -513,7 +513,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Spustit zachytávání</value>
     </data>
     <data name="Dumps_Subtitle" xml:space="preserve">
-        <value>Posílejte výstup dump() a dd() do Flocku místo do stránky nebo terminálu — bez úprav vašich projektů.</value>
+        <value>Posílejte výstup dump() a dd() do DevEzu místo do stránky nebo terminálu — bez úprav vašich projektů.</value>
     </data>
     <data name="Dumps_Timeline_Job" xml:space="preserve">
         <value>Úloha</value>
@@ -534,13 +534,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Jazyk aplikace</value>
     </data>
     <data name="General_AppLanguageDescription" xml:space="preserve">
-        <value>Jazyk oken, nabídek a oznámení Flocku.</value>
+        <value>Jazyk oken, nabídek a oznámení DevEzu.</value>
     </data>
     <data name="General_Beta" xml:space="preserve">
         <value>Beta verze</value>
     </data>
     <data name="General_BetaDescription" xml:space="preserve">
-        <value>Získávejte nové verze Flocku, PHP a služeb dříve, včetně předběžných verzí. Nemusí ještě fungovat.</value>
+        <value>Získávejte nové verze DevEzu, PHP a služeb dříve, včetně předběžných verzí. Nemusí ještě fungovat.</value>
     </data>
     <data name="General_CheckForUpdates" xml:space="preserve">
         <value>Vyhledat aktualizace</value>
@@ -564,7 +564,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Překládají se jen domény webů a domény k nim přidané (soubor hosts): {0}.</value>
     </data>
     <data name="General_DomainWildcard" xml:space="preserve">
-        <value>Všechny názvy včetně libovolných subdomén překládá DNS server Flocku. Domény webů jsou navíc i v souboru hosts.</value>
+        <value>Všechny názvy včetně libovolných subdomén překládá DNS server DevEzu. Domény webů jsou navíc i v souboru hosts.</value>
     </data>
     <data name="General_Experimental" xml:space="preserve">
         <value>Experimentální kanál: nabízí i balíčky, které ještě nebyly vydány. Zpět přepnete příkazem `flock channel stable`.</value>
@@ -576,7 +576,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Jazyk</value>
     </data>
     <data name="General_LanguageRestartNote" xml:space="preserve">
-        <value>Flock použije nový jazyk po restartu.</value>
+        <value>DevEz použije nový jazyk po restartu.</value>
     </data>
     <data name="General_LanguageSystem" xml:space="preserve">
         <value>Podle systému</value>
@@ -588,10 +588,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Žádné složky projektů</value>
     </data>
     <data name="General_OpenAtSignIn" xml:space="preserve">
-        <value>Spouštět Flock po přihlášení</value>
+        <value>Spouštět DevEz po přihlášení</value>
     </data>
     <data name="General_OpenAtSignInDescription" xml:space="preserve">
-        <value>Po přihlášení zobrazí ikonu Flocku v oznamovací oblasti. Samotný démon se po přihlášení spouští vždy.</value>
+        <value>Po přihlášení zobrazí ikonu DevEzu v oznamovací oblasti. Samotný démon se po přihlášení spouští vždy.</value>
     </data>
     <data name="General_Pid" xml:space="preserve">
         <value>PID {0}</value>
@@ -609,7 +609,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Každá složka uvnitř složky projektů se obsluhuje jako &lt;složka&gt;.{0} — stejně jako po `flock park`.</value>
     </data>
     <data name="General_RelaunchFlock" xml:space="preserve">
-        <value>Znovu spustit Flock</value>
+        <value>Znovu spustit DevEz</value>
     </data>
     <data name="General_ReleaseNotes" xml:space="preserve">
         <value>Poznámky k verzi</value>
@@ -639,7 +639,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Stav</value>
     </data>
     <data name="General_Subtitle" xml:space="preserve">
-        <value>Démon Flocku provozuje na pozadí vaše weby, PHP a služby.</value>
+        <value>Démon DevEzu provozuje na pozadí vaše weby, PHP a služby.</value>
     </data>
     <data name="General_Title" xml:space="preserve">
         <value>Obecné</value>
@@ -669,7 +669,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Už je nainstalováno: {0}</value>
     </data>
     <data name="Links_Install_InstallMessage" xml:space="preserve">
-        <value>Odkaz žádá Flock o instalaci {0} {1}. {2}</value>
+        <value>Odkaz žádá DevEz o instalaci {0} {1}. {2}</value>
     </data>
     <data name="Links_Install_InstallTitle" xml:space="preserve">
         <value>Nainstalovat {0} {1}?</value>
@@ -681,10 +681,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>{0} se už instaluje</value>
     </data>
     <data name="Links_Install_NewerFlock" xml:space="preserve">
-        <value>Odkaz je možná určený pro novější Flock. Aktualizujte Flock a zkuste to znovu.</value>
+        <value>Odkaz je možná určený pro novější DevEz. Aktualizujte DevEz a zkuste to znovu.</value>
     </data>
     <data name="Links_Install_NoBuild" xml:space="preserve">
-        <value>Pro tento počítač není k dispozici žádné sestavení, nebo je odkaz určený pro novější Flock.</value>
+        <value>Pro tento počítač není k dispozici žádné sestavení, nebo je odkaz určený pro novější DevEz.</value>
     </data>
     <data name="Links_Install_PurposeNode" xml:space="preserve">
         <value>Projekty, které ho používají, dostanou node, npm a npx hned po instalaci.</value>
@@ -696,13 +696,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Běží na 127.0.0.1 pro vaše weby.</value>
     </data>
     <data name="Links_Install_UnavailableMessage" xml:space="preserve">
-        <value>Flock ho na této platformě nedokáže spustit.</value>
+        <value>DevEz ho na této platformě nedokáže spustit.</value>
     </data>
     <data name="Links_Install_UnavailableTitle" xml:space="preserve">
         <value>{0} není na tomto počítači k dispozici</value>
     </data>
     <data name="Links_Install_UnknownTitle" xml:space="preserve">
-        <value>Flock nenabízí {0}</value>
+        <value>DevEz nenabízí {0}</value>
     </data>
     <data name="Links_Secure_AlreadySecuredMessage" xml:space="preserve">
         <value>Web běží na https://{0}.</value>
@@ -711,7 +711,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Web {0} už je zabezpečený</value>
     </data>
     <data name="Links_Secure_SecureMessage" xml:space="preserve">
-        <value>Odkaz žádá Flock o zabezpečení {0}. Web dostane certifikát, kterému tento počítač už důvěřuje.</value>
+        <value>Odkaz žádá DevEz o zabezpečení {0}. Web dostane certifikát, kterému tento počítač už důvěřuje.</value>
     </data>
     <data name="Links_Secure_SecureTitle" xml:space="preserve">
         <value>Obsluhovat web {0} přes HTTPS?</value>
@@ -720,7 +720,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Nejdřív web přidejte v Nastavení → Weby.</value>
     </data>
     <data name="Links_Secure_UnknownTitle" xml:space="preserve">
-        <value>Flock nemá web s názvem {0}</value>
+        <value>DevEz nemá web s názvem {0}</value>
     </data>
     <data name="Logs_AutoRefresh" xml:space="preserve">
         <value>Automaticky obnovovat</value>
@@ -861,7 +861,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Server SMTP</value>
     </data>
     <data name="Mail_Subtitle" xml:space="preserve">
-        <value>Flock zachytí každý e-mail, který vaše aplikace odešlou — nic neopustí váš počítač.</value>
+        <value>DevEz zachytí každý e-mail, který vaše aplikace odešlou — nic neopustí váš počítač.</value>
     </data>
     <data name="Mail_UsernameInbox" xml:space="preserve">
         <value>MAIL_USERNAME určuje schránku, takže každý projekt má svou vlastní.</value>
@@ -876,7 +876,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Dumpy</value>
     </data>
     <data name="Menu_Failure" xml:space="preserve">
-        <value>Ikona Flocku v oznamovací oblasti nemohla dokončit operaci {0}.</value>
+        <value>Ikona DevEzu v oznamovací oblasti nemohla dokončit operaci {0}.</value>
     </data>
     <data name="Menu_HideWorktrees" xml:space="preserve">
         <value>Skrýt worktrees</value>
@@ -891,25 +891,25 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Zatím žádné weby — spusťte `flock link` nebo `flock park`, nebo přidejte web v Nastavení.</value>
     </data>
     <data name="Menu_NotSetUp" xml:space="preserve">
-        <value>Flock zatím není pro tohoto uživatele nastavený.</value>
+        <value>DevEz zatím není pro tohoto uživatele nastavený.</value>
     </data>
     <data name="Menu_OpenFlock" xml:space="preserve">
-        <value>Otevřít Flock</value>
+        <value>Otevřít DevEz</value>
     </data>
     <data name="Menu_QuitFlock" xml:space="preserve">
-        <value>Ukončit Flock</value>
+        <value>Ukončit DevEz</value>
     </data>
     <data name="Menu_Restart" xml:space="preserve">
         <value>Restartovat</value>
     </data>
     <data name="Menu_RestartFlock" xml:space="preserve">
-        <value>Restartovat Flock</value>
+        <value>Restartovat DevEz</value>
     </data>
     <data name="Menu_Restarted" xml:space="preserve">
         <value>(restartováno {0}×)</value>
     </data>
     <data name="Menu_SetUpFlock" xml:space="preserve">
-        <value>Nastavit Flock…</value>
+        <value>Nastavit DevEz…</value>
     </data>
     <data name="Menu_Settings" xml:space="preserve">
         <value>Nastavení…</value>
@@ -930,7 +930,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>jen domény webů</value>
     </data>
     <data name="Menu_StartFlock" xml:space="preserve">
-        <value>Spustit Flock</value>
+        <value>Spustit DevEz</value>
     </data>
     <data name="Menu_Status_NeedsAttention" xml:space="preserve">
         <value>Vyžaduje pozornost</value>
@@ -951,7 +951,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Aktualizuje se…</value>
     </data>
     <data name="Menu_StopFlock" xml:space="preserve">
-        <value>Zastavit Flock</value>
+        <value>Zastavit DevEz</value>
     </data>
     <data name="Menu_Stopped" xml:space="preserve">
         <value>zastaveno</value>
@@ -960,13 +960,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>běží</value>
     </data>
     <data name="Menu_UpdateAvailable" xml:space="preserve">
-        <value>K dispozici je Flock {0}</value>
+        <value>K dispozici je DevEz {0}</value>
     </data>
     <data name="Menu_UpdateTo" xml:space="preserve">
         <value>Aktualizovat na {0}…</value>
     </data>
     <data name="Menu_Updating" xml:space="preserve">
-        <value>Flock se aktualizuje…</value>
+        <value>DevEz se aktualizuje…</value>
     </data>
     <data name="Menu_VersionOnPort" xml:space="preserve">
         <value>{0} na 127.0.0.1:{1}</value>
@@ -981,7 +981,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Stahuje se a instaluje…</value>
     </data>
     <data name="Node_Footnote" xml:space="preserve">
-        <value>Oficiální sestavení Node.js, nejnovější vydání každé hlavní verze. Projektu, který má verzi uvedenou v .nvmrc, Flock tuto hlavní verzi nabídne, když v něm spustíte node, npm nebo npx. Globální balíčky patří k řadě Node a přečkají její aktualizace; balíčky výchozí verze jsou v proměnné PATH.</value>
+        <value>Oficiální sestavení Node.js, nejnovější vydání každé hlavní verze. Projektu, který má verzi uvedenou v .nvmrc, DevEz tuto hlavní verzi nabídne, když v něm spustíte node, npm nebo npx. Globální balíčky patří k řadě Node a přečkají její aktualizace; balíčky výchozí verze jsou v proměnné PATH.</value>
     </data>
     <data name="Node_NoVersions" xml:space="preserve">
         <value>Zatím nejsou k zobrazení žádné verze Node.js.</value>
@@ -1029,7 +1029,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Smazat také jeho data</value>
     </data>
     <data name="Services_CannotRunOnWindows" xml:space="preserve">
-        <value>Flock nedokáže ve Windows spustit {0}.</value>
+        <value>DevEz nedokáže ve Windows spustit {0}.</value>
     </data>
     <data name="Services_Catalog_NoLongerInstalled" xml:space="preserve">
         <value>{0} už není nainstalováno.</value>
@@ -1071,7 +1071,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Připojení</value>
     </data>
     <data name="Services_DaemonDoesNotOffer" xml:space="preserve">
-        <value>Tento démon Flocku nenabízí {0}. Aktualizujte Flock a zkuste to znovu.</value>
+        <value>Tento démon DevEzu nenabízí {0}. Aktualizujte DevEz a zkuste to znovu.</value>
     </data>
     <data name="Services_DataComesBack" xml:space="preserve">
         <value>Jeho data tu stále jsou a vrátí se.</value>
@@ -1098,13 +1098,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Stáhne nejnovější vydání.</value>
     </data>
     <data name="Services_FilterTooltip" xml:space="preserve">
-        <value>Zobrazit jen nainstalované služby, nebo všechny, které Flock nabízí</value>
+        <value>Zobrazit jen nainstalované služby, nebo všechny, které DevEz nabízí</value>
     </data>
     <data name="Services_HostsInstalled" xml:space="preserve">
-        <value>Pomocník Flocku pro soubor hosts do něj zapisuje doménu každého webu i přidané domény.</value>
+        <value>Pomocník DevEzu pro soubor hosts do něj zapisuje doménu každého webu i přidané domény.</value>
     </data>
     <data name="Services_HostsMissing" xml:space="preserve">
-        <value>Pomocník pro soubor hosts není nainstalovaný, takže domény webů místo toho používají DNS pravidlo Flocku.</value>
+        <value>Pomocník pro soubor hosts není nainstalovaný, takže domény webů místo toho používají DNS pravidlo DevEzu.</value>
     </data>
     <data name="Services_InstallEllipsis" xml:space="preserve">
         <value>Nainstalovat…</value>
@@ -1146,13 +1146,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Neobsahuje žádná data.</value>
     </data>
     <data name="Services_NoDetails" xml:space="preserve">
-        <value>Flock neuvedl žádné podrobnosti; víc možná prozradí log.</value>
+        <value>DevEz neuvedl žádné podrobnosti; víc možná prozradí log.</value>
     </data>
     <data name="Services_NoServices" xml:space="preserve">
         <value>Žádné služby</value>
     </data>
     <data name="Services_NoVersions" xml:space="preserve">
-        <value>Flock pro tento počítač nenabízí žádné verze {0}.</value>
+        <value>DevEz pro tento počítač nenabízí žádné verze {0}.</value>
     </data>
     <data name="Services_NotOnThisComputer" xml:space="preserve">
         <value>{0} není na tomto počítači k dispozici.</value>
@@ -1170,7 +1170,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Port {0}</value>
     </data>
     <data name="Services_PortTaken" xml:space="preserve">
-        <value>Port {0} je obsazený, proto Flock navrhuje {1}.</value>
+        <value>Port {0} je obsazený, proto DevEz navrhuje {1}.</value>
     </data>
     <data name="Services_PortTitle" xml:space="preserve">
         <value>Port služby {0}</value>
@@ -1182,7 +1182,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Smazat také jeho databáze ({0})</value>
     </data>
     <data name="Services_Postgres_ClientTools" xml:space="preserve">
-        <value>psql, pg_dump a další nástroje příkazové řádky jsou součástí PostgreSQL. V terminálu Flock používá ty z nejnovější nainstalované verze, které fungují se všemi verzemi výše i se vzdálenými servery.</value>
+        <value>psql, pg_dump a další nástroje příkazové řádky jsou součástí PostgreSQL. V terminálu DevEz používá ty z nejnovější nainstalované verze, které fungují se všemi verzemi výše i se vzdálenými servery.</value>
     </data>
     <data name="Services_Postgres_CreatingCluster" xml:space="preserve">
         <value>Stahuje se a vytváří databázový cluster…</value>
@@ -1251,7 +1251,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Toto sestavení bylo vyřazeno: {0}</value>
     </data>
     <data name="Services_Postgres_WithdrawnTooltip" xml:space="preserve">
-        <value>Flock ho nahradí, jakmile vyjde opravené sestavení.</value>
+        <value>DevEz ho nahradí, jakmile vyjde opravené sestavení.</value>
     </data>
     <data name="Services_Reinstall" xml:space="preserve">
         <value>Přeinstalovat {0}</value>
@@ -1380,13 +1380,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Dokud webový server neběží, weby se neotevřou. Proč, může prozradit jeho log; `flock restart` ho znovu spustí.</value>
     </data>
     <data name="Services_WebRunning" xml:space="preserve">
-        <value>Caddy obsluhuje každý web přes HTTPS (https://app.{0}) s certifikáty od místní certifikační autority Flocku, kterou `flock install` přidá mezi důvěryhodné.</value>
+        <value>Caddy obsluhuje každý web přes HTTPS (https://app.{0}) s certifikáty od místní certifikační autority DevEzu, kterou `flock install` přidá mezi důvěryhodné.</value>
     </data>
     <data name="Services_Withdrawn" xml:space="preserve">
         <value>Vyřazeno: {0}</value>
     </data>
     <data name="Services_WithdrawnTooltip" xml:space="preserve">
-        <value>Toto sestavení bylo vyřazeno. Flock ho nahradí, jakmile vyjde opravené sestavení.</value>
+        <value>Toto sestavení bylo vyřazeno. DevEz ho nahradí, jakmile vyjde opravené sestavení.</value>
     </data>
     <data name="Services_WithdrawnUpdate" xml:space="preserve">
         <value>Vyřazeno: {0} — nahraďte ho aktualizací</value>
@@ -1428,10 +1428,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Uložení předvoleb bylo zrušeno.</value>
     </data>
     <data name="Settings_StartDaemonToChange" xml:space="preserve">
-        <value>Pro změnu nastavení spusťte Flock.</value>
+        <value>Pro změnu nastavení spusťte DevEz.</value>
     </data>
     <data name="Settings_WindowTitle" xml:space="preserve">
-        <value>Nastavení Flocku</value>
+        <value>Nastavení DevEzu</value>
     </data>
     <data name="Setup_AdminPrompt" xml:space="preserve">
         <value>Windows za chvíli požádá o oprávnění správce.</value>
@@ -1440,7 +1440,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Běží na pozadí</value>
     </data>
     <data name="Setup_BackgroundDescription" xml:space="preserve">
-        <value>Démon Flocku obsluhuje vaše weby a služby a spouští se při každém přihlášení.</value>
+        <value>Démon DevEzu obsluhuje vaše weby a služby a spouští se při každém přihlášení.</value>
     </data>
     <data name="Setup_BothInstalled" xml:space="preserve">
         <value>{0} a {1} jsou nainstalované</value>
@@ -1449,7 +1449,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Zkontrolovat znovu</value>
     </data>
     <data name="Setup_CheckingPorts" xml:space="preserve">
-        <value>Kontrolují se porty Flocku…</value>
+        <value>Kontrolují se porty DevEzu…</value>
     </data>
     <data name="Setup_CouldNotChangeStartup" xml:space="preserve">
         <value>Nastavení spouštění se nepodařilo změnit: {0}. Najdete ho také v Nastavení → Obecné.</value>
@@ -1461,7 +1461,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>{0} se nepodařilo nainstalovat: {1}. Zkuste to znovu v Nastavení → {2}.</value>
     </data>
     <data name="Setup_Declined" xml:space="preserve">
-        <value>Žádost Windows o oprávnění byla zamítnuta. Flock běží, ale dokud ji nepovolíte, weby *.test se nebudou překládat a HTTPS nebude důvěryhodné.</value>
+        <value>Žádost Windows o oprávnění byla zamítnuta. DevEz běží, ale dokud ji nepovolíte, weby *.test se nebudou překládat a HTTPS nebude důvěryhodné.</value>
     </data>
     <data name="Setup_DidNotFinish" xml:space="preserve">
         <value>Nastavení nebylo dokončeno</value>
@@ -1470,16 +1470,16 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Něco se pokazilo. Co přesně, uvádí výstup níže; můžete to zkusit znovu.</value>
     </data>
     <data name="Setup_InstalledWhenDownloadable" xml:space="preserve">
-        <value>{0} se nainstaluje, jakmile ho Flock bude moci stáhnout.</value>
+        <value>{0} se nainstaluje, jakmile ho DevEz bude moci stáhnout.</value>
     </data>
     <data name="Setup_InstalledWhenDownloadableBoth" xml:space="preserve">
-        <value>{0} se nainstalují, jakmile je Flock bude moci stáhnout.</value>
+        <value>{0} se nainstalují, jakmile je DevEz bude moci stáhnout.</value>
     </data>
     <data name="Setup_Installing" xml:space="preserve">
         <value>Instaluje se {0}…</value>
     </data>
     <data name="Setup_Intro" xml:space="preserve">
-        <value>Flock na tomto počítači provozuje vaše weby v Laravelu, PHP, poštu a databáze. Nastavení zabere jen chvilku:</value>
+        <value>DevEz na tomto počítači provozuje vaše weby v Laravelu, PHP, poštu a databáze. Nastavení zabere jen chvilku:</value>
     </data>
     <data name="Setup_LinkProject" xml:space="preserve">
         <value>Propojte projekt</value>
@@ -1497,13 +1497,13 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Další kroky</value>
     </data>
     <data name="Setup_NoBundledCli" xml:space="preserve">
-        <value>Toto sestavení Flocku neobsahuje CLI — spusťte v terminálu `flock install`.</value>
+        <value>Toto sestavení DevEzu neobsahuje CLI — spusťte v terminálu `flock install`.</value>
     </data>
     <data name="Setup_NotNow" xml:space="preserve">
         <value>Teď ne</value>
     </data>
     <data name="Setup_OpenAtSignIn" xml:space="preserve">
-        <value>Otevírat Flock po přihlášení</value>
+        <value>Otevírat DevEz po přihlášení</value>
     </data>
     <data name="Setup_OpenSettings" xml:space="preserve">
         <value>Otevřít nastavení</value>
@@ -1512,31 +1512,31 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>PHP a Node.js</value>
     </data>
     <data name="Setup_PhpAndNodeDescription" xml:space="preserve">
-        <value>Flock jako výchozí nainstaluje nejnovější PHP a Node.js LTS. Další verze nainstalujete v Nastavení → PHP a Node.</value>
+        <value>DevEz jako výchozí nainstaluje nejnovější PHP a Node.js LTS. Další verze nainstalujete v Nastavení → PHP a Node.</value>
     </data>
     <data name="Setup_QuitOthers" xml:space="preserve">
         <value>Nejdřív ukončete jiná lokální prostředí</value>
     </data>
     <data name="Setup_QuitOthersDescription" xml:space="preserve">
-        <value>Flock tyto porty potřebuje pro sebe, ale používají je jiné programy. Kdyby běžely oba, nefungoval by ani jeden.</value>
+        <value>DevEz tyto porty potřebuje pro sebe, ale používají je jiné programy. Kdyby běžely oba, nefungoval by ani jeden.</value>
     </data>
     <data name="Setup_Ready" xml:space="preserve">
-        <value>Flock je připravený</value>
+        <value>DevEz je připravený</value>
     </data>
     <data name="Setup_SetUpFlock" xml:space="preserve">
-        <value>Nastavit Flock</value>
+        <value>Nastavit DevEz</value>
     </data>
     <data name="Setup_SettingUp" xml:space="preserve">
-        <value>Nastavuje se Flock…</value>
+        <value>Nastavuje se DevEz…</value>
     </data>
     <data name="Setup_Star" xml:space="preserve">
-        <value>Flock je zdarma a open source. Pokud se vám líbí, [hvězdička na GitHubu](https://github.com/flock-php/flock) pomůže ostatním ho najít.</value>
+        <value>DevEz je zdarma a open source. Pokud se vám líbí, [hvězdička na GitHubu](https://github.com/rabbi696/DevEz) pomůže ostatním ho najít.</value>
     </data>
     <data name="Setup_Terminal" xml:space="preserve">
         <value>Terminál</value>
     </data>
     <data name="Setup_TerminalDescription" xml:space="preserve">
-        <value>Verze z Flocku budou v PATH na prvním místě. Po nastavení otevřete nový terminál.</value>
+        <value>Verze z DevEzu budou v PATH na prvním místě. Po nastavení otevřete nový terminál.</value>
     </data>
     <data name="Setup_TerminalTitle" xml:space="preserve">
         <value>php, composer a node v terminálu</value>
@@ -1545,7 +1545,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Důvěryhodné HTTPS</value>
     </data>
     <data name="Setup_TrustedHttpsDescription" xml:space="preserve">
-        <value>Windows jednou požádá o oprávnění správce: pro malou službu, která přidává vaše weby do souboru hosts, a pro důvěryhodnost certifikátu Flocku.</value>
+        <value>Windows jednou požádá o oprávnění správce: pro malou službu, která přidává vaše weby do souboru hosts, a pro důvěryhodnost certifikátu DevEzu.</value>
     </data>
     <data name="Setup_TrustedHttpsTitle" xml:space="preserve">
         <value>Weby *.test s důvěryhodným HTTPS</value>
@@ -1566,7 +1566,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Upozornění</value>
     </data>
     <data name="Setup_Welcome" xml:space="preserve">
-        <value>Vítejte ve Flocku</value>
+        <value>Vítejte ve DevEzu</value>
     </data>
     <data name="Sites_AddDomain" xml:space="preserve">
         <value>Přidat doménu…</value>
@@ -1608,10 +1608,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Doména</value>
     </data>
     <data name="Sites_AddSiteHelp" xml:space="preserve">
-        <value>Flock ho bude obsluhovat jako {0}, nebo jako doménu podle vašeho výběru, například {1}.</value>
+        <value>DevEz ho bude obsluhovat jako {0}, nebo jako doménu podle vašeho výběru, například {1}.</value>
     </data>
     <data name="Sites_AddSiteServedAs" xml:space="preserve">
-        <value>Flock ho bude obsluhovat jako {0}.</value>
+        <value>DevEz ho bude obsluhovat jako {0}.</value>
     </data>
     <data name="Sites_AddSiteTitle" xml:space="preserve">
         <value>Přidat {0}</value>
@@ -1623,25 +1623,25 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>{0} (alias)</value>
     </data>
     <data name="Sites_BoostAdd" xml:space="preserve">
-        <value>Přidat Flock do pokynů…</value>
+        <value>Přidat DevEz do pokynů…</value>
     </data>
     <data name="Sites_BoostAddQuestion" xml:space="preserve">
-        <value>Přidat Flock do pokynů Boost webu {0}?</value>
+        <value>Přidat DevEz do pokynů Boost webu {0}?</value>
     </data>
     <data name="Sites_BoostDetails" xml:space="preserve">
-        <value>Zapíše .ai\guidelines\flock.md do {0} a spustí php artisan boost:update, aby AI agenti věděli, že aplikaci obsluhuje Flock a vybírá její verzi PHP. Commitněte ho se zbytkem .ai\guidelines. Tím se změní soubory ve vašem projektu.</value>
+        <value>Zapíše .ai\guidelines\flock.md do {0} a spustí php artisan boost:update, aby AI agenti věděli, že aplikaci obsluhuje DevEz a vybírá její verzi PHP. Commitněte ho se zbytkem .ai\guidelines. Tím se změní soubory ve vašem projektu.</value>
     </data>
     <data name="Sites_BoostMissing" xml:space="preserve">
-        <value>Projekt používá Laravel Boost. Přidáním Flocku do jeho pokynů se AI agenti dozvědí, že aplikaci obsluhuje Flock a vybírá její verzi PHP.</value>
+        <value>Projekt používá Laravel Boost. Přidáním DevEzu do jeho pokynů se AI agenti dozvědí, že aplikaci obsluhuje DevEz a vybírá její verzi PHP.</value>
     </data>
     <data name="Sites_BoostOutdated" xml:space="preserve">
-        <value>Pokyn Flocku v pokynech Boost projektu je zastaralý.</value>
+        <value>Pokyn DevEzu v pokynech Boost projektu je zastaralý.</value>
     </data>
     <data name="Sites_BoostUpdate" xml:space="preserve">
         <value>Aktualizovat…</value>
     </data>
     <data name="Sites_BoostUpdateQuestion" xml:space="preserve">
-        <value>Aktualizovat pokyn Flocku ve webu {0}?</value>
+        <value>Aktualizovat pokyn DevEzu ve webu {0}?</value>
     </data>
     <data name="Sites_Change" xml:space="preserve">
         <value>Změnit…</value>
@@ -1689,10 +1689,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Vývojový server</value>
     </data>
     <data name="Sites_DevServerFirstVisit" xml:space="preserve">
-        <value>Flock spustí vývojový server při první návštěvě webu.</value>
+        <value>DevEz spustí vývojový server při první návštěvě webu.</value>
     </data>
     <data name="Sites_DevServerFootnote" xml:space="preserve">
-        <value>Flock spustí skript dev projektu s jeho verzí Node.js, když někdo web navštíví, a po 30 minutách bez návštěv ho zastaví.</value>
+        <value>DevEz spustí skript dev projektu s jeho verzí Node.js, když někdo web navštíví, a po 30 minutách bez návštěv ho zastaví.</value>
     </data>
     <data name="Sites_DocumentRoot" xml:space="preserve">
         <value>Kořenová složka webu</value>
@@ -1710,7 +1710,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Požadavek na rozšíření byl zrušen.</value>
     </data>
     <data name="Sites_ExtensionMissing" xml:space="preserve">
-        <value>PHP {0} z Flocku ho neobsahuje</value>
+        <value>PHP {0} z DevEzu ho neobsahuje</value>
     </data>
     <data name="Sites_ExtensionRequiredBy" xml:space="preserve">
         <value>Vyžadováno balíčky: {0}</value>
@@ -1782,7 +1782,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Připnout verze a kořenovou složku k projektu</value>
     </data>
     <data name="Sites_PinNodeDetails" xml:space="preserve">
-        <value>Zapíše {0} do {1} v {2}. Commitněte ho a Flock, nvm i další nástroje pro Node budou pro tento projekt používat Node {0}.</value>
+        <value>Zapíše {0} do {1} v {2}. Commitněte ho a DevEz, nvm i další nástroje pro Node budou pro tento projekt používat Node {0}.</value>
     </data>
     <data name="Sites_PinNodeItem" xml:space="preserve">
         <value>Připnout Node {0} k projektu…</value>
@@ -1791,7 +1791,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Připnout Node {0} k webu {1}?</value>
     </data>
     <data name="Sites_PinPhpDetails" xml:space="preserve">
-        <value>Zapíše php={0} do .flockrc v {1}. Commitněte ho a každý, kdo na tomto projektu používá Flock, dostane PHP {0}.</value>
+        <value>Zapíše php={0} do .flockrc v {1}. Commitněte ho a každý, kdo na tomto projektu používá DevEz, dostane PHP {0}.</value>
     </data>
     <data name="Sites_PinPhpItem" xml:space="preserve">
         <value>Připnout PHP {0} k projektu…</value>
@@ -1800,7 +1800,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Připnout PHP {0} k webu {1}?</value>
     </data>
     <data name="Sites_PinRootDetails" xml:space="preserve">
-        <value>Zapíše root={0} do .flockrc v {1}. Commitněte ho a každý, kdo na tomto projektu používá Flock, ho bude obsluhovat z {2}.</value>
+        <value>Zapíše root={0} do .flockrc v {1}. Commitněte ho a každý, kdo na tomto projektu používá DevEz, ho bude obsluhovat z {2}.</value>
     </data>
     <data name="Sites_PinRootItem" xml:space="preserve">
         <value>Připnout kořenovou složku ({0}) k projektu…</value>
@@ -1821,7 +1821,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Každý požadavek se předá cíli i s hlavičkou Host, včetně přechodu na WebSocket (hot reload). Dokud neodpovídá, {0} zobrazuje stránku s touto informací.</value>
     </data>
     <data name="Sites_ProxyFootnoteNoCommands" xml:space="preserve">
-        <value>Každý požadavek se předá cíli i s hlavičkou Host, včetně přechodu na WebSocket (hot reload). Flock server nespouští, takže ho spusťte jako obvykle, nebo mu níže zadejte příkazy. Dokud neodpovídá, {0} zobrazuje stránku s touto informací.</value>
+        <value>Každý požadavek se předá cíli i s hlavičkou Host, včetně přechodu na WebSocket (hot reload). DevEz server nespouští, takže ho spusťte jako obvykle, nebo mu níže zadejte příkazy. Dokud neodpovídá, {0} zobrazuje stránku s touto informací.</value>
     </data>
     <data name="Sites_ProxyName" xml:space="preserve">
         <value>Název</value>
@@ -1833,7 +1833,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Přidat příkazy k {0}</value>
     </data>
     <data name="Sites_Proxy_CommandHelp" xml:space="preserve">
-        <value>Flock spustí spouštěcí příkaz, když kliknete na Spustit, a zobrazí jeho výstup. U příkazu, který spouští server na pozadí, jako docker compose up -d, přidejte příkaz, který ho zastaví.</value>
+        <value>DevEz spustí spouštěcí příkaz, když kliknete na Spustit, a zobrazí jeho výstup. U příkazu, který spouští server na pozadí, jako docker compose up -d, přidejte příkaz, který ho zastaví.</value>
     </data>
     <data name="Sites_Proxy_Commands" xml:space="preserve">
         <value>Příkazy</value>
@@ -1869,7 +1869,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Odebrat proxy</value>
     </data>
     <data name="Sites_RemoveProxyDetails" xml:space="preserve">
-        <value>Flock přestane obsluhovat {0}. Server na {1} poběží dál.</value>
+        <value>DevEz přestane obsluhovat {0}. Server na {1} poběží dál.</value>
     </data>
     <data name="Sites_RemoveSite" xml:space="preserve">
         <value>Odebrat web</value>
@@ -1893,10 +1893,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Soubor .env aplikace potřebuje:</value>
     </data>
     <data name="Sites_Reverb_Explanation" xml:space="preserve">
-        <value>Flock pro web spouští php artisan reverb:start. Prohlížeče se k němu připojí na {0}, bez vlastního portu či certifikátu.</value>
+        <value>DevEz pro web spouští php artisan reverb:start. Prohlížeče se k němu připojí na {0}, bez vlastního portu či certifikátu.</value>
     </data>
     <data name="Sites_Reverb_Footnote" xml:space="preserve">
-        <value>Spojení WebSocket pod /app a broadcasty Laravelu pod /apps jdou do Reverbu; všechny ostatní požadavky zůstávají aplikaci. Flock soubor .env projektu nemění. Po jeho změně znovu sestavte front-end.</value>
+        <value>Spojení WebSocket pod /app a broadcasty Laravelu pod /apps jdou do Reverbu; všechny ostatní požadavky zůstávají aplikaci. DevEz soubor .env projektu nemění. Po jeho změně znovu sestavte front-end.</value>
     </data>
     <data name="Sites_Reverb_Install" xml:space="preserve">
         <value>Pro spouštění nainstalujte do projektu Laravel Reverb (php artisan install:broadcasting --reverb).</value>
@@ -1923,10 +1923,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Automaticky (nic nenalezeno)</value>
     </data>
     <data name="Sites_RootDefault" xml:space="preserve">
-        <value>Flock obsluhuje první ze složek public\, www\, web\ a webroot\, která obsahuje index.php, jinak složku projektu.</value>
+        <value>DevEz obsluhuje první ze složek public\, www\, web\ a webroot\, která obsahuje index.php, jinak složku projektu.</value>
     </data>
     <data name="Sites_RootFootnote" xml:space="preserve">
-        <value>Složka, ze které Flock web obsluhuje. Volba zde platí jen na tomto počítači; připnutím (…) ji zapíšete do .flockrc pro všechny.</value>
+        <value>Složka, ze které DevEz web obsluhuje. Volba zde platí jen na tomto počítači; připnutím (…) ji zapíšete do .flockrc pro všechny.</value>
     </data>
     <data name="Sites_RootIsolated" xml:space="preserve">
         <value>{0} je pro tento web nastaveno na tomto počítači.</value>
@@ -1935,10 +1935,10 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Vyberte složku se souborem index.php aplikace, nebo vytvořte {0}.</value>
     </data>
     <data name="Sites_RootNoIndex" xml:space="preserve">
-        <value>{0} neobsahuje index.php ani index.html, takže Flock místo webu zobrazuje informační stránku, dokud tam nebudou.</value>
+        <value>{0} neobsahuje index.php ani index.html, takže DevEz místo webu zobrazuje informační stránku, dokud tam nebudou.</value>
     </data>
     <data name="Sites_RootNotFound" xml:space="preserve">
-        <value>Nebyla nalezena žádná složka public\, www\, web\ ani webroot\ se souborem index.php, takže Flock místo webu zobrazuje informační stránku. Vyberte složku se souborem index.php aplikace.</value>
+        <value>Nebyla nalezena žádná složka public\, www\, web\ ani webroot\ se souborem index.php, takže DevEz místo webu zobrazuje informační stránku. Vyberte složku se souborem index.php aplikace.</value>
     </data>
     <data name="Sites_RootPinned" xml:space="preserve">
         <value>Projekt nastavuje {0} v .flockrc.</value>
@@ -2091,7 +2091,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Odepnout</value>
     </data>
     <data name="Sites_UnpinNodeDetails" xml:space="preserve">
-        <value>Odebere verzi Node.js z .flockrc a smaže .nvmrc / .node-version v {0}. Web pak bude používat výchozí Node.js Flocku.</value>
+        <value>Odebere verzi Node.js z .flockrc a smaže .nvmrc / .node-version v {0}. Web pak bude používat výchozí Node.js DevEzu.</value>
     </data>
     <data name="Sites_UnpinNodeItem" xml:space="preserve">
         <value>Odepnout Node ({0})…</value>
@@ -2100,7 +2100,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Odepnout Node od webu {0}?</value>
     </data>
     <data name="Sites_UnpinPhpDetails" xml:space="preserve">
-        <value>Odebere verzi PHP z {0}. Web pak bude používat výchozí PHP Flocku.</value>
+        <value>Odebere verzi PHP z {0}. Web pak bude používat výchozí PHP DevEzu.</value>
     </data>
     <data name="Sites_UnpinPhpItem" xml:space="preserve">
         <value>Odepnout PHP ({0})…</value>
@@ -2109,7 +2109,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Odepnout PHP od webu {0}?</value>
     </data>
     <data name="Sites_UnpinRootDetails" xml:space="preserve">
-        <value>Odebere root= z .flockrc v {0}. Flock pak kořenovou složku najde sám.</value>
+        <value>Odebere root= z .flockrc v {0}. DevEz pak kořenovou složku najde sám.</value>
     </data>
     <data name="Sites_UnpinRootItem" xml:space="preserve">
         <value>Odepnout kořenovou složku (.flockrc)…</value>
@@ -2139,7 +2139,7 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Podle {0} ({1})</value>
     </data>
     <data name="Sites_VersionDefault" xml:space="preserve">
-        <value>Web se řídí výchozí verzí {0} ve Flocku.</value>
+        <value>Web se řídí výchozí verzí {0} ve DevEzu.</value>
     </data>
     <data name="Sites_VersionIsolated" xml:space="preserve">
         <value>{0} je pro tento web nastaveno na tomto počítači (izolovaně).</value>
@@ -2160,18 +2160,18 @@ Chcete aplikaci přesto ukončit? Flock poběží dál.</value>
         <value>Stažený soubor neodpovídá kontrolnímu součtu.</value>
     </data>
     <data name="Updates_CouldNotUpdate" xml:space="preserve">
-        <value>Flock se nepodařilo aktualizovat</value>
+        <value>DevEz se nepodařilo aktualizovat</value>
     </data>
     <data name="Updates_CouldNotUpdateDetails" xml:space="preserve">
         <value>{0}
 
-Můžete v terminálu spustit `flock install`, nebo Flock znovu nainstalovat.</value>
+Můžete v terminálu spustit `flock install`, nebo DevEz znovu nainstalovat.</value>
     </data>
     <data name="Updates_Downloading" xml:space="preserve">
         <value>Stahuje se… {0}</value>
     </data>
     <data name="Updates_FileAccess" xml:space="preserve">
-        <value>Flock nemá přístup k souboru aktualizace.</value>
+        <value>DevEz nemá přístup k souboru aktualizace.</value>
     </data>
     <data name="Updates_InstallerNotStarted" xml:space="preserve">
         <value>Ověřený instalátor se nepodařilo spustit.</value>
@@ -2312,13 +2312,13 @@ Můžete v terminálu spustit `flock install`, nebo Flock znovu nainstalovat.</v
         <value>Každý git worktree projektu se obsluhuje na &lt;větev&gt;.{0} s vlastními závislostmi a souborem .env.</value>
     </data>
     <data name="Worktrees_GiveCopyDetails" xml:space="preserve">
-        <value>Flock zkopíruje databázi webu a spustí na ní nové migrace z větve.</value>
+        <value>DevEz zkopíruje databázi webu a spustí na ní nové migrace z větve.</value>
     </data>
     <data name="Worktrees_GiveCopyQuestion" xml:space="preserve">
         <value>Dát worktree {0} kopii databáze webu {1}?</value>
     </data>
     <data name="Worktrees_GiveFreshDetails" xml:space="preserve">
-        <value>Flock vytvoří prázdnou databázi a spustí migrace.</value>
+        <value>DevEz vytvoří prázdnou databázi a spustí migrace.</value>
     </data>
     <data name="Worktrees_GiveFreshQuestion" xml:space="preserve">
         <value>Dát worktree {0} prázdnou databázi?</value>
@@ -2344,7 +2344,7 @@ Můžete v terminálu spustit `flock install`, nebo Flock znovu nainstalovat.</v
         <value>Zatím žádný log.</value>
     </data>
     <data name="Worktrees_Job_NoPath" xml:space="preserve">
-        <value>Flock neuvedl, kde worktree je.</value>
+        <value>DevEz neuvedl, kde worktree je.</value>
     </data>
     <data name="Worktrees_Job_Ready" xml:space="preserve">
         <value>Připraveno</value>
@@ -2389,13 +2389,13 @@ Můžete v terminálu spustit `flock install`, nebo Flock znovu nainstalovat.</v
         <value>{0} (výchozí)</value>
     </data>
     <data name="Worktrees_New_ExplainExisting" xml:space="preserve">
-        <value>Větev {0} už existuje, takže ji worktree použije. Flock ho vytvoří vedle webu {1}, připraví ho a bude ho obsluhovat na {2}.</value>
+        <value>Větev {0} už existuje, takže ji worktree použije. DevEz ho vytvoří vedle webu {1}, připraví ho a bude ho obsluhovat na {2}.</value>
     </data>
     <data name="Worktrees_New_ExplainNew" xml:space="preserve">
-        <value>Flock vytvoří worktree vedle webu {0} na nové větvi {1}, připraví ho a bude ho obsluhovat na {2}.</value>
+        <value>DevEz vytvoří worktree vedle webu {0} na nové větvi {1}, připraví ho a bude ho obsluhovat na {2}.</value>
     </data>
     <data name="Worktrees_New_ExplainUnnamed" xml:space="preserve">
-        <value>Flock vytvoří worktree vedle webu {0} na nové větvi s vlastním názvem, připraví ho a bude ho obsluhovat na vlastní adrese.</value>
+        <value>DevEz vytvoří worktree vedle webu {0} na nové větvi s vlastním názvem, připraví ho a bude ho obsluhovat na vlastní adrese.</value>
     </data>
     <data name="Worktrees_New_StartFrom" xml:space="preserve">
         <value>Vycházet z</value>
@@ -2404,7 +2404,7 @@ Můžete v terminálu spustit `flock install`, nebo Flock znovu nainstalovat.</v
         <value>Žádný</value>
     </data>
     <data name="Worktrees_NotSetUp" xml:space="preserve">
-        <value>Flock tento worktree obsluhuje, ale nepřipravil ho: jeho závislosti, .env a databáze jsou tak, jak byly.</value>
+        <value>DevEz tento worktree obsluhuje, ale nepřipravil ho: jeho závislosti, .env a databáze jsou tak, jak byly.</value>
     </data>
     <data name="Worktrees_Off" xml:space="preserve">
         <value>Vypnuto</value>
@@ -2428,10 +2428,10 @@ Můžete v terminálu spustit `flock install`, nebo Flock znovu nainstalovat.</v
         <value>Přesto odebrat</value>
     </data>
     <data name="Worktrees_RemoveDetails" xml:space="preserve">
-        <value>Flock spustí jeho hook before_delete a smaže {0}.</value>
+        <value>DevEz spustí jeho hook before_delete a smaže {0}.</value>
     </data>
     <data name="Worktrees_RemoveDetailsDatabase" xml:space="preserve">
-        <value>Flock spustí jeho hook before_delete a smaže {0} i jeho databázi {1}.</value>
+        <value>DevEz spustí jeho hook before_delete a smaže {0} i jeho databázi {1}.</value>
     </data>
     <data name="Worktrees_RunAgain" xml:space="preserve">
         <value>Znovu spustit přípravu</value>

@@ -67,94 +67,6 @@
         }
       }
     },
-    "about.data_folder_title_case" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Složka s daty"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data Folder"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carpeta de datos"
-          }
-        }
-      }
-    },
-    "about.flock_docs" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dokumentace DevEzu"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz Docs"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Documentación de DevEz"
-          }
-        }
-      }
-    },
-    "about.flock_stops_and_is_removed" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz se zastaví a odebere se z PATH spolu se svými verzemi PHP a Node.js, certifikáty, logy a mezipamětí. macOS si vyžádá heslo, aby mohl odebrat nastavení DNS pro *.test a důvěryhodný certifikát DevEzu. Pak se tato aplikace přesune do Koše."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz stops and is removed from your PATH, together with its PHP and Node.js versions, certificates, logs and caches. macOS asks for your password to remove the *.test DNS setup and DevEz's trusted certificate. Then this app moves itself to the Trash."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz se detiene y se quita de tu PATH, junto con sus versiones de PHP y Node.js, certificados, registros y cachés. macOS te pide la contraseña para quitar la configuración DNS de *.test y el certificado de confianza de DevEz. Después, esta app se mueve a la Papelera."
-          }
-        }
-      }
-    },
-    "about.flock_was_uninstalled" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz byl odinstalován"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz was uninstalled"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz se desinstaló"
-          }
-        }
-      }
-    },
     "about.found_a_bug_report_an" : {
       "localizations" : {
         "cs" : {
@@ -173,248 +85,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Encontraste un error? Infórmalo"
-          }
-        }
-      }
-    },
-    "about.license" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licence"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "License"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licencia"
-          }
-        }
-      }
-    },
-    "about.license_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copyright © Guava s.r.o. Licencováno pod AGPL-3.0."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copyright © Guava s.r.o. Licensed under the AGPL-3.0."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copyright © Guava s.r.o. Con licencia AGPL-3.0."
-          }
-        }
-      }
-    },
-    "about.password_prompt_was_cancelled_so" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Výzva k zadání hesla byla zrušena, takže nastavení DNS i certifikát zůstaly na místě."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The password prompt was cancelled, so the DNS setup and the certificate are still in place."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se canceló la solicitud de contraseña, así que la configuración DNS y el certificado siguen en su sitio."
-          }
-        }
-      }
-    },
-    "about.quitting_moves_flock_app_to" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončením se DevEz.app přesune do Koše. Otevřete nový terminál: DevEz už v jeho PATH není."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitting moves DevEz.app to the Trash. Open a new terminal: DevEz is no longer on its PATH."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Al salir, DevEz.app se mueve a la Papelera. Abre una terminal nueva: DevEz ya no está en su PATH."
-          }
-        }
-      }
-    },
-    "about.sponsor" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sponzorovat"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sponsor"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Patrocinar"
-          }
-        }
-      }
-    },
-    "about.star_on_github" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dát hvězdičku na GitHubu"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Star on GitHub"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dar una estrella en GitHub"
-          }
-        }
-      }
-    },
-    "about.stops_flock_and_removes_it" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zastaví DevEz a odebere ho z tohoto Macu. Vaše weby, databáze a nastavení zůstanou zachované."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stops DevEz and removes it from this Mac. Your sites, databases and settings are kept."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detiene DevEz y lo quita de este Mac. Tus sitios, bases de datos y ajustes se conservan."
-          }
-        }
-      }
-    },
-    "about.support_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz je zdarma a open source, navždy. Sponzorství pomáhá udržet jeho vývoj."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is free and open source, forever. Sponsoring helps keep it maintained."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz es gratuito y de código abierto, para siempre. Patrocinarlo ayuda a mantenerlo."
-          }
-        }
-      }
-    },
-    "about.tagline" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nativní lokální vývojové prostředí pro Laravel."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A native local development environment for Laravel."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un entorno de desarrollo local nativo para Laravel."
-          }
-        }
-      }
-    },
-    "about.this_copy_of_the_app" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tato kopie aplikace není ve složce Aplikace, takže zůstane, kde je; smažte ji sami. Otevřete nový terminál: DevEz už v jeho PATH není."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This copy of the app isn't in an Applications folder, so it stays where it is; delete it yourself. Open a new terminal: DevEz is no longer on its PATH."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta copia de la app no está en una carpeta Aplicaciones, así que se queda donde está; elimínala tú. Abre una terminal nueva: DevEz ya no está en su PATH."
-          }
-        }
-      }
-    },
-    "about.uninstall_flock_ellipsis" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odinstalovat DevEz…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uninstall DevEz…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desinstalar DevEz…"
           }
         }
       }
@@ -442,72 +112,6 @@
         }
       }
     },
-    "about.uninstall_question" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odinstalovat DevEz?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uninstall DevEz?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Desinstalar DevEz?"
-          }
-        }
-      }
-    },
-    "about.uninstalling_didnt_finish" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odinstalace nebyla dokončena"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uninstalling didn't finish"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La desinstalación no terminó"
-          }
-        }
-      }
-    },
-    "about.uninstalling_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odinstalovává se DevEz…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uninstalling DevEz…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desinstalando DevEz…"
-          }
-        }
-      }
-    },
     "ai.add_to_settings" : {
       "localizations" : {
         "cs" : {
@@ -526,28 +130,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añade esto a la configuración MCP del cliente."
-          }
-        }
-      }
-    },
-    "ai.added_once" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stačí přidat jednou a DevEz funguje v každém projektu. Po přidání DevEzu klienta restartujte nebo znovu načtěte jeho MCP servery."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Added once, DevEz works in every project. Restart the client, or reload its MCP servers, after adding DevEz."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una vez añadido, DevEz funciona en todos los proyectos. Después de añadir DevEz, reinicia el cliente o vuelve a cargar sus servidores MCP."
           }
         }
       }
@@ -574,28 +156,6 @@
         }
       }
     },
-    "ai.flock_added" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz je přidán"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is added"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz está añadido"
-          }
-        }
-      }
-    },
     "ai.other_clients" : {
       "localizations" : {
         "cs" : {
@@ -614,28 +174,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otros clientes"
-          }
-        }
-      }
-    },
-    "ai.subtitle" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umožněte AI agentům jako Claude Code a Cursor pracovat s DevEzem: s URL a verzemi PHP vašich webů, logy, dumpy a poštou i s instalací verzí a služeb."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let AI agents like Claude Code and Cursor work with DevEz: your sites' URLs and PHP versions, logs, dumps and mail, and installing versions and services."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deja que agentes de IA como Claude Code y Cursor trabajen con DevEz: las URL y versiones de PHP de tus sitios, registros, dumps y correo, y la instalación de versiones y servicios."
           }
         }
       }
@@ -685,7 +223,7 @@
       }
     },
     "app.conflict.port %@ %@" : {
-      "comment" : "{port}: the port, {service}: what Flock needs it for (\"HTTP\")",
+      "comment" : "{port}: the port, {service}: what DevEz needs it for (\"HTTP\")",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -731,7 +269,7 @@
       }
     },
     "app.could_not_be_stopped" : {
-      "comment" : "Title of the question asked when quitting Flock couldn't stop it",
+      "comment" : "Title of the question asked when quitting DevEz couldn't stop it",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -772,95 +310,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo ejecutar %1$@: %2$@"
-          }
-        }
-      }
-    },
-    "app.flock_is_not_installed_for %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz pro tohoto uživatele není nainstalovaný (chybí %@) — jednou spusťte `devez install`."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is not installed for this user (%@ is missing) — run `devez install` once."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no está instalado para este usuario (falta %@): ejecuta `devez install` una vez."
-          }
-        }
-      }
-    },
-    "app.flock_is_not_set_up" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz pro tohoto uživatele ještě není nastavený — nejdřív klikněte na Nastavit DevEz…."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is not set up for this user yet — click Set Up DevEz… first."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz aún no está configurado para este usuario: primero haz clic en Configurar DevEz…."
-          }
-        }
-      }
-    },
-    "app.flocks_cli_is_not_installed" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CLI DevEzu není nainstalované — není co odinstalovat."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz's CLI is not installed — there is nothing to uninstall."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La CLI de DevEz no está instalada: no hay nada que desinstalar."
-          }
-        }
-      }
-    },
-    "app.http_status %@" : {
-      "comment" : "{status}: the HTTP status code",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz odpověděl kódem HTTP %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz answered with HTTP %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz respondió con HTTP %@"
           }
         }
       }
@@ -980,7 +429,7 @@
       }
     },
     "app.quit_anyway" : {
-      "comment" : "Button: quit the app although Flock keeps running",
+      "comment" : "Button: quit the app although DevEz keeps running",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -998,29 +447,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salir de todos modos"
-          }
-        }
-      }
-    },
-    "app.stopped" : {
-      "comment" : "Title where a window can't show its content because the user turned Flock off",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz je zastavený"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is stopped"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz está detenido"
           }
         }
       }
@@ -1043,28 +469,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ usa %2$@ y responde para %3$@."
-          }
-        }
-      }
-    },
-    "app.you_can_run_flock_install" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Můžete v terminálu spustit `devez install`, nebo DevEz přeinstalovat."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can run `devez install` in a terminal, or reinstall DevEz."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puedes ejecutar `devez install` en una terminal o reinstalar DevEz."
           }
         }
       }
@@ -1220,28 +624,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo actualizar %@"
-          }
-        }
-      }
-    },
-    "common.discord" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discord"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discord"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discord"
           }
         }
       }
@@ -2303,28 +1685,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizando…"
-          }
-        }
-      }
-    },
-    "common.wildcard_domain %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.%@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.%@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.%@"
           }
         }
       }
@@ -3433,28 +2793,6 @@
         }
       }
     },
-    "dumps.send_dump_and_dd_output" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posílejte výstup dump() a dd(), dotazy, logy, pohledy a úlohy do DevEzu místo na stránku nebo do terminálu — bez úprav vašich projektů."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send dump() and dd() output, queries, logs, views and jobs to DevEz instead of the page or terminal — no changes to your projects."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envía la salida de dump() y dd(), las consultas, los registros, las vistas y los trabajos a DevEz en lugar de a la página o la terminal, sin cambiar tus proyectos."
-          }
-        }
-      }
-    },
     "dumps.show_dump_in_page_too" : {
       "localizations" : {
         "cs" : {
@@ -3653,72 +2991,6 @@
         }
       }
     },
-    "general.allow_flock_in_system_settings" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolte DevEz v Nastavení systému → Obecné → Položky po přihlášení."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow DevEz in System Settings → General → Login Items."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite DevEz en Ajustes del Sistema → General → Ítems de inicio de sesión."
-          }
-        }
-      }
-    },
-    "general.beta" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beta verze"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beta versions"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versiones beta"
-          }
-        }
-      }
-    },
-    "general.beta_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Získávejte nové verze DevEzu, PHP a služeb dříve, včetně předběžných verzí. Nemusí ještě fungovat."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get new versions of DevEz, PHP and services earlier, including pre-releases. They may not work yet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recibe antes las nuevas versiones de DevEz, PHP y los servicios, incluidas las preliminares. Puede que aún no funcionen."
-          }
-        }
-      }
-    },
     "general.check_for_updates" : {
       "localizations" : {
         "cs" : {
@@ -3781,138 +3053,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demonio"
-          }
-        }
-      }
-    },
-    "general.data" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datos"
-          }
-        }
-      }
-    },
-    "general.doesnt_resolve_macos_has_no %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.%1$@ se nepřekládá: %2$@. macOS nemá záložní řešení přes soubor hosts, takže se weby neotevřou, dokud se to neopraví; `devez install` znovu nastaví /etc/resolver/%3$@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.%1$@ doesn't resolve: %2$@. macOS has no hosts-file fallback, so sites don't open until it does; `devez install` sets /etc/resolver/%3$@ up again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.%1$@ no se resuelve: %2$@. macOS no recurre al archivo hosts, así que los sitios no se abren hasta que se resuelva; `devez install` vuelve a configurar /etc/resolver/%3$@."
-          }
-        }
-      }
-    },
-    "general.domain" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Doména"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Domain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dominio"
-          }
-        }
-      }
-    },
-    "general.every_name_any_subdomain_included %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Každé jméno včetně libovolné subdomény překládá DNS server DevEzu (/etc/resolver/%@)."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every name, any subdomain included, is resolved by DevEz's DNS server (/etc/resolver/%@)."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El servidor DNS de DevEz resuelve cualquier nombre, incluido cualquier subdominio (/etc/resolver/%@)."
-          }
-        }
-      }
-    },
-    "general.experimental_channel_packages_that_arent" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Experimentální kanál: nabízí se i dosud nevydané balíčky. Zpět přepnete příkazem `devez channel stable`."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Experimental channel: packages that aren’t released yet are offered. `devez channel stable` switches back."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Canal experimental: se ofrecen paquetes que aún no se han publicado. `devez channel stable` vuelve al canal estable."
-          }
-        }
-      }
-    },
-    "general.flocks_dns_server_isnt_running" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DNS server DevEzu neběží"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz's DNS server isn't running"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El servidor DNS de DevEz no está en ejecución"
           }
         }
       }
@@ -4005,162 +3145,6 @@
         }
       }
     },
-    "general.network" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Síť"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Red"
-          }
-        }
-      }
-    },
-    "general.no_project_folders" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žádné složky projektů"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No project folders"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay carpetas de proyectos"
-          }
-        }
-      }
-    },
-    "general.open_flocks_menu_bar_app" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spouštět aplikaci DevEz v řádku nabídek po přihlášení"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open DevEz’s menu bar app at login"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir la app de la barra de menús de DevEz al iniciar sesión"
-          }
-        }
-      }
-    },
-    "general.ports %@ %@" : {
-      "comment" : "{http}: the HTTP port, {https}: the HTTPS port",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weby používají porty %1$@ (HTTP) a %2$@ (HTTPS) nastavené v config.json, takže jejich adresy obsahují port."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sites use ports %1$@ (HTTP) and %2$@ (HTTPS), set in config.json, so their addresses include the port."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los sitios usan los puertos %1$@ (HTTP) y %2$@ (HTTPS), definidos en config.json, así que sus direcciones incluyen el puerto."
-          }
-        }
-      }
-    },
-    "general.process" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proces"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Process"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proceso"
-          }
-        }
-      }
-    },
-    "general.project_folders" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Složky projektů"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Project folders"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carpetas de proyectos"
-          }
-        }
-      }
-    },
-    "general.project_folders_description %@" : {
-      "comment" : "{tld}: the TLD (\"test\")",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Každá složka uvnitř složky projektů se obsluhuje jako <složka>.%@ — stejně jako po `devez park`."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every folder inside a project folder is served as <folder>.%@ — the same as `devez park`."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada carpeta dentro de una carpeta de proyectos se sirve como <carpeta>.%@, igual que con `devez park`."
-          }
-        }
-      }
-    },
     "general.relaunch_flock" : {
       "comment" : "Restarts only the app, the daemon keeps running",
       "localizations" : {
@@ -4203,50 +3187,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Quitar %@ de las carpetas de proyectos?"
-          }
-        }
-      }
-    },
-    "general.restart_daemon" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restartovat démona"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restart Daemon"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reiniciar el demonio"
-          }
-        }
-      }
-    },
-    "general.restarting" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restartuje se…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restarting…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reiniciando…"
           }
         }
       }
@@ -4295,28 +3235,6 @@
         }
       }
     },
-    "general.startup" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spouštění"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Startup"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inicio"
-          }
-        }
-      }
-    },
     "general.status" : {
       "localizations" : {
         "cs" : {
@@ -4335,50 +3253,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estado"
-          }
-        }
-      }
-    },
-    "general.subtitle" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Démon DevEzu provozuje na pozadí vaše weby, PHP a služby."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The DevEz daemon runs your sites, PHP and services in the background."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El demonio de DevEz ejecuta tus sitios, PHP y servicios en segundo plano."
-          }
-        }
-      }
-    },
-    "general.title" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obecné"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "General"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "General"
           }
         }
       }
@@ -4402,28 +3276,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizar a %@"
-          }
-        }
-      }
-    },
-    "general.updates" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizace"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updates"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualizaciones"
           }
         }
       }
@@ -4468,480 +3320,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión"
-          }
-        }
-      }
-    },
-    "general.version_number %@" : {
-      "comment" : "{0}: the version",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verze %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versión %@"
-          }
-        }
-      }
-    },
-    "links.install.already_installed_message %@" : {
-      "comment" : "{pane}: the Settings pane",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Najdete ho v Nastavení → %@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You'll find it in Settings → %@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lo encontrarás en Ajustes → %@."
-          }
-        }
-      }
-    },
-    "links.install.already_installed_title %@" : {
-      "comment" : "{name}: the name and version (\"PHP 8.4\")",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Už je nainstalováno: %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is already installed"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ya está instalado"
-          }
-        }
-      }
-    },
-    "links.install.flock_doesnt_offer_name_version %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz nenabízí %1$@ %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz doesn't offer %1$@ %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no ofrece %1$@ %2$@"
-          }
-        }
-      }
-    },
-    "links.install.install_title %@ %@" : {
-      "comment" : "{name}: the name, {version}: the version line",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nainstalovat %1$@ %2$@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install %1$@ %2$@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Instalar %1$@ %2$@?"
-          }
-        }
-      }
-    },
-    "links.install.installing_title %@" : {
-      "comment" : "{name}: the name and version (\"PHP 8.4\")",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se už instaluje"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is already being installed"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ya se está instalando"
-          }
-        }
-      }
-    },
-    "links.install.its_ready_in_a_moment" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Za chvilku bude připraveno; už není třeba nic dělat."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It's ready in a moment; there's nothing more to do."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estará listo en un momento; no tienes que hacer nada más."
-          }
-        }
-      }
-    },
-    "links.install.link_asked_flock_to_install %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odkaz žádá DevEz o instalaci %@. Poběží na 127.0.0.1 pro vaše weby."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A link asked DevEz to install %@. It runs on 127.0.0.1 for your sites."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un enlace ha pedido a DevEz que instale %@. Se ejecuta en 127.0.0.1 para tus sitios."
-          }
-        }
-      }
-    },
-    "links.install.link_asked_flock_to_install_projects %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odkaz žádá DevEz o instalaci %@. Projekty, které ho používají, ho budou moci spustit hned po instalaci."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A link asked DevEz to install %@. Projects that use it can run it as soon as it's installed."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un enlace ha pedido a DevEz que instale %@. Los proyectos que lo usan podrán ejecutarlo en cuanto esté instalado."
-          }
-        }
-      }
-    },
-    "links.install.link_asked_flock_to_install_sites %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odkaz žádá DevEz o instalaci %@. Weby, které ho používají, poběží hned po instalaci."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A link asked DevEz to install %@. Sites that use it are served as soon as it's installed."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un enlace ha pedido a DevEz que instale %@. Los sitios que lo usan se sirven en cuanto esté instalado."
-          }
-        }
-      }
-    },
-    "links.install.newer_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odkaz je možná určený pro novější DevEz. Aktualizujte DevEz a zkuste to znovu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The link may be meant for a newer DevEz. Update DevEz, then try again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puede que el enlace sea para una versión más reciente de DevEz. Actualiza DevEz y vuelve a intentarlo."
-          }
-        }
-      }
-    },
-    "links.install.no_build" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro tento počítač není k dispozici žádné sestavení, nebo je odkaz určený pro novější DevEz."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There's no build of it for this computer, or the link is meant for a newer DevEz."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay ninguna compilación para este equipo, o el enlace es para una versión más reciente de DevEz."
-          }
-        }
-      }
-    },
-    "links.install.unavailable_message" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz ho na této platformě nedokáže spustit."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz can't run it on this platform."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no puede ejecutarlo en esta plataforma."
-          }
-        }
-      }
-    },
-    "links.install.unavailable_title %@" : {
-      "comment" : "{name}: the service",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ není na tomto počítači k dispozici"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ isn't available on this computer"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ no está disponible en este equipo"
-          }
-        }
-      }
-    },
-    "links.install.unknown_title %@" : {
-      "comment" : "{name}: the service, with the version when the link names one",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz nenabízí %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz doesn't offer %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no ofrece %@"
-          }
-        }
-      }
-    },
-    "links.secure.already_secured_message %@" : {
-      "comment" : "{domain}: the site's domain",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Web běží na https://%@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It's served at https://%@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se sirve en https://%@."
-          }
-        }
-      }
-    },
-    "links.secure.already_secured_title %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Web %@ už je zabezpečený"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is already secured"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ya está protegido"
-          }
-        }
-      }
-    },
-    "links.secure.secure_message %@" : {
-      "comment" : "{domain}: the site's domain",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odkaz žádá DevEz o zabezpečení %@. Web dostane certifikát, kterému tento počítač už důvěřuje."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A link asked DevEz to secure %@. It gets a certificate this computer already trusts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un enlace pidió a DevEz proteger %@. Recibirá un certificado en el que este equipo ya confía."
-          }
-        }
-      }
-    },
-    "links.secure.secure_title %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obsluhovat web %@ přes HTTPS?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Serve %@ over HTTPS?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Servir %@ por HTTPS?"
-          }
-        }
-      }
-    },
-    "links.secure.unknown_message" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nejdřív web přidejte v Nastavení → Weby."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add the site in Settings → Sites first."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primero añade el sitio en Ajustes → Sitios."
-          }
-        }
-      }
-    },
-    "links.secure.unknown_title %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz nemá web s názvem %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz has no site called %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no tiene ningún sitio llamado %@"
           }
         }
       }
@@ -5673,28 +4051,6 @@
         }
       }
     },
-    "mail.flock_catches_every_email_your" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz zachytí každý e-mail, který vaše aplikace odešlou — nic neopustí váš Mac."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz catches every email your apps send — nothing leaves your Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz captura cada correo que envían tus apps: nada sale de tu Mac."
-          }
-        }
-      }
-    },
     "mail.host" : {
       "localizations" : {
         "cs" : {
@@ -6091,28 +4447,6 @@
         }
       }
     },
-    "menu.flock_isnt_set_up_on" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz na tomto Macu ještě není nastavený. Nastavení nainstaluje démona, přidá php, composer a node do PATH a zprovozní weby *.test s důvěryhodným HTTPS."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz isn't set up on this Mac yet. Setup installs the daemon, puts php, composer and node on your PATH, and makes *.test sites work with trusted HTTPS."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz aún no está configurado en este Mac. La configuración instala el demonio, añade php, composer y node a tu PATH y hace que los sitios *.test funcionen con HTTPS de confianza."
-          }
-        }
-      }
-    },
     "menu.fresh_db" : {
       "localizations" : {
         "cs" : {
@@ -6201,28 +4535,6 @@
         }
       }
     },
-    "menu.no_sites_yet_run_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zatím žádné weby — spusťte `devez link` nebo `devez park`."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No sites yet — run `devez link` or `devez park`."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aún no hay sitios: ejecuta `devez link` o `devez park`."
-          }
-        }
-      }
-    },
     "menu.opens_settings_to_services" : {
       "localizations" : {
         "cs" : {
@@ -6267,28 +4579,6 @@
         }
       }
     },
-    "menu.quit_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončit DevEz"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quit DevEz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de DevEz"
-          }
-        }
-      }
-    },
     "menu.restart" : {
       "localizations" : {
         "cs" : {
@@ -6307,50 +4597,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reiniciar"
-          }
-        }
-      }
-    },
-    "menu.set_up_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavit DevEz…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set Up DevEz…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurar DevEz…"
-          }
-        }
-      }
-    },
-    "menu.settings" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavení…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes…"
           }
         }
       }
@@ -6470,28 +4716,6 @@
         }
       }
     },
-    "menu.start_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spustit DevEz"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start DevEz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar DevEz"
-          }
-        }
-      }
-    },
     "menu.status.needs_attention" : {
       "localizations" : {
         "cs" : {
@@ -6537,7 +4761,7 @@
       }
     },
     "menu.status.stopped" : {
-      "comment" : "Flock's state after the user turned it off (the switch, Quit or `flock stop`)",
+      "comment" : "DevEz's state after the user turned it off (the switch, Quit or `flock stop`)",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -6621,29 +4845,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "activo (reiniciado %@×)"
-          }
-        }
-      }
-    },
-    "menu.update_available %@" : {
-      "comment" : "{0}: the version",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "K dispozici je DevEz %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz %@ is available"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz %@ está disponible"
           }
         }
       }
@@ -7511,28 +5712,6 @@
         }
       }
     },
-    "services.catalog.flock_cant_run_on_this %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz nemůže na tomto Macu spustit %@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz can't run %@ on this Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no puede ejecutar %@ en este Mac."
-          }
-        }
-      }
-    },
     "services.catalog.install %@ %@" : {
       "localizations" : {
         "cs" : {
@@ -7551,28 +5730,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instalar %1$@ %2$@"
-          }
-        }
-      }
-    },
-    "services.catalog.isnt_offered %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ není v nabídce"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ isn't offered"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ no está disponible"
           }
         }
       }
@@ -7881,28 +6038,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Cambiar a %1$@ %2$@?"
-          }
-        }
-      }
-    },
-    "services.catalog.this_flock_daemon_doesnt_know %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento démon DevEzu %@ nezná. Aktualizujte DevEz a zkuste to znovu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This DevEz daemon doesn't know %@. Update DevEz, then try again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este demonio de DevEz no conoce %@. Actualiza DevEz y vuelve a intentarlo."
           }
         }
       }
@@ -8222,50 +6357,6 @@
         }
       }
     },
-    "services.dns_server_isnt_running" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DNS server neběží"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "the DNS server isn't running"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "el servidor DNS no está en ejecución"
-          }
-        }
-      }
-    },
-    "services.filter_tooltip" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobrazit jen nainstalované služby, nebo všechny, které DevEz nabízí"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show only installed services, or every service DevEz offers"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar solo los servicios instalados o todos los que ofrece DevEz"
-          }
-        }
-      }
-    },
     "services.install_ellipsis" : {
       "localizations" : {
         "cs" : {
@@ -8397,28 +6488,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registro"
-          }
-        }
-      }
-    },
-    "services.macos_sends_every_name_under %@ %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS sem posílá každé jméno pod .%1$@ (/etc/resolver/%2$@, nastavuje `devez install`), takže libovolná subdoména webu funguje (tenant1.app.%3$@, a.b.app.%4$@), aniž byste ji museli přidávat."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS sends every name under .%1$@ here (/etc/resolver/%2$@, set up by `devez install`), so any subdomain of a site works (tenant1.app.%3$@, a.b.app.%4$@) without adding it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS envía aquí cada nombre bajo .%1$@ (/etc/resolver/%2$@, lo configura `devez install`), así que cualquier subdominio de un sitio funciona (tenant1.app.%3$@, a.b.app.%4$@) sin añadirlo."
           }
         }
       }
@@ -8574,29 +6643,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · definido por `devez install`"
-          }
-        }
-      }
-    },
-    "services.port_taken %@ %@" : {
-      "comment" : "{0}: the usual port, {1}: the suggested port",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Port %1$@ je obsazený, proto DevEz navrhuje %2$@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Port %1$@ is taken, so DevEz suggests %2$@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El puerto %1$@ está ocupado, así que DevEz sugiere %2$@."
           }
         }
       }
@@ -9526,28 +7572,6 @@
         }
       }
     },
-    "services.postgres.postgresql_version_stops_and_flock %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PostgreSQL %1$@ se zastaví a DevEz se přepne na PostgreSQL %2$@ s jeho vlastními databázemi."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PostgreSQL %1$@ stops and DevEz switches to PostgreSQL %2$@ with its own databases."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PostgreSQL %1$@ se detiene y DevEz cambia a PostgreSQL %2$@ con sus propias bases de datos."
-          }
-        }
-      }
-    },
     "services.postgres.postgresql_version_stops_and_your %@" : {
       "localizations" : {
         "cs" : {
@@ -9588,28 +7612,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PostgreSQL %@ usa sus propias bases de datos."
-          }
-        }
-      }
-    },
-    "services.postgres.psql_pg_dump_and_the" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "psql, pg_dump a další nástroje příkazové řádky jsou součástí PostgreSQL. V Terminálu DevEz používá ty z nejnovější nainstalované verze, které fungují se všemi verzemi výše i se vzdálenými servery."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "psql, pg_dump and the other command-line tools come with PostgreSQL. In Terminal, DevEz uses those of the newest installed version, which work with every version above and with remote servers."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "psql, pg_dump y las demás herramientas de línea de comandos vienen con PostgreSQL. En Terminal, DevEz usa las de la versión instalada más reciente, que funcionan con todas las versiones de arriba y con servidores remotos."
           }
         }
       }
@@ -9764,28 +7766,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambiando a PostgreSQL %@…"
-          }
-        }
-      }
-    },
-    "services.postgres.this_build_was_withdrawn_flock %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toto sestavení bylo vyřazeno: %@. DevEz ho nahradí, jakmile vyjde opravené sestavení."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This build was withdrawn: %@. DevEz replaces it as soon as a fixed build is published."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta compilación se ha retirado: %@. DevEz la sustituye en cuanto se publique una compilación corregida."
           }
         }
       }
@@ -10034,28 +8014,6 @@
         }
       }
     },
-    "services.postgres.withdrawn_tooltip" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz ho nahradí, jakmile vyjde opravené sestavení."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz replaces it as soon as a fixed build is published."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz la sustituye en cuanto se publique una compilación corregida."
-          }
-        }
-      }
-    },
     "services.postgres.your_databases %@" : {
       "localizations" : {
         "cs" : {
@@ -10118,28 +8076,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus bases de datos se conservan; PostgreSQL se reinicia un momento."
-          }
-        }
-      }
-    },
-    "services.postgres.your_own_extensions_for_postgresql %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vaše vlastní rozšíření pro PostgreSQL %@. Jejich knihovnu dejte do lib/ a soubory .control a .sql do extension/; DevEz je zachová i při aktualizacích."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your own extensions for PostgreSQL %@. Put their library in lib/ and their .control and .sql files in extension/; DevEz keeps them across updates."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus propias extensiones para PostgreSQL %@. Pon su biblioteca en lib/ y sus archivos .control y .sql en extension/; DevEz las conserva en las actualizaciones."
           }
         }
       }
@@ -10366,28 +8302,6 @@
         }
       }
     },
-    "services.show_every_service_flock_offers" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobrazit všechny služby, které DevEz nabízí: MySQL, Redis, Meilisearch a další"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show every service DevEz offers: MySQL, Redis, Meilisearch and more"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar todos los servicios que ofrece DevEz: MySQL, Redis, Meilisearch y más"
-          }
-        }
-      }
-    },
     "services.show_last_log" : {
       "localizations" : {
         "cs" : {
@@ -10566,51 +8480,6 @@
         }
       }
     },
-    "services.web_down" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dokud webový server neběží, weby se neotevřou. Proč, může prozradit jeho log; `devez restart` ho znovu spustí."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sites don't open while the web server is down. Its log may tell why; `devez restart` starts it again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los sitios no se abren mientras el servidor web está caído. Su registro puede indicar por qué; `devez restart` lo vuelve a iniciar."
-          }
-        }
-      }
-    },
-    "services.web_running %@" : {
-      "comment" : "{tld}: the TLD",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caddy obsluhuje každý web přes HTTPS (https://app.%@) s certifikáty od místní certifikační autority DevEzu, kterou `devez install` přidá mezi důvěryhodné."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caddy serves every site over HTTPS (https://app.%@) with certificates from DevEz's local certificate authority, which `devez install` trusts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caddy sirve cada sitio por HTTPS (https://app.%@) con certificados de la autoridad de certificación local de DevEz, en la que `devez install` hace confiar al sistema."
-          }
-        }
-      }
-    },
     "services.withdrawn %@" : {
       "comment" : "{reason}: why (from the manifest)",
       "localizations" : {
@@ -10630,28 +8499,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirada: %@"
-          }
-        }
-      }
-    },
-    "services.withdrawn_tooltip" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toto sestavení bylo vyřazeno. DevEz ho nahradí, jakmile vyjde opravené sestavení."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This build was withdrawn. DevEz replaces it as soon as a fixed build is published."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta compilación se ha retirado. DevEz la sustituye en cuanto se publique una compilación corregida."
           }
         }
       }
@@ -10724,72 +8571,6 @@
         }
       }
     },
-    "settings.flock_isnt_set_up_yet" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz ještě není nastavený"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz isn't set up yet"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz aún no está configurado"
-          }
-        }
-      }
-    },
-    "settings.pane.about" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O aplikaci"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acerca de"
-          }
-        }
-      }
-    },
-    "settings.pane.ai" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IA"
-          }
-        }
-      }
-    },
     "settings.pane.debugger" : {
       "localizations" : {
         "cs" : {
@@ -10857,94 +8638,6 @@
         }
       }
     },
-    "settings.set_flock_up_to_run" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavte DevEz, abyste mohli provozovat své weby a měnit jeho nastavení."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set DevEz up to run your sites and change its settings."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configura DevEz para ejecutar tus sitios y cambiar sus ajustes."
-          }
-        }
-      }
-    },
-    "settings.start_daemon_to_change" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro změnu nastavení spusťte DevEz."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start DevEz to change its settings."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inicia DevEz para cambiar sus ajustes."
-          }
-        }
-      }
-    },
-    "settings.window_title" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavení DevEzu"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz Settings"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes de DevEz"
-          }
-        }
-      }
-    },
-    "setup.background" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Běží na pozadí"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runs in the background"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se ejecuta en segundo plano"
-          }
-        }
-      }
-    },
     "setup.check_again_title_case" : {
       "localizations" : {
         "cs" : {
@@ -10963,228 +8656,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volver a comprobar"
-          }
-        }
-      }
-    },
-    "setup.checking_ports" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontrolují se porty DevEzu…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checking DevEz's ports…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comprobando los puertos de DevEz…"
-          }
-        }
-      }
-    },
-    "setup.did_not_finish" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavení nebylo dokončeno"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setup didn't finish"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La configuración no terminó"
-          }
-        }
-      }
-    },
-    "setup.failed" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Něco se pokazilo. Co přesně, uvádí výstup níže; můžete to zkusit znovu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Something went wrong. The output below says what; you can try again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algo salió mal. La salida de abajo indica qué; puedes volver a intentarlo."
-          }
-        }
-      }
-    },
-    "setup.flock_daemon_serves_your_sites" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Démon DevEzu obsluhuje vaše weby a služby a spouští se po každém přihlášení."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The DevEz daemon serves your sites and services, and starts whenever you log in."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El demonio de DevEz sirve tus sitios y servicios, y se inicia cada vez que inicias sesión."
-          }
-        }
-      }
-    },
-    "setup.flock_makes_it_the_default" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz ho nastaví jako výchozí pro vaše weby a terminál."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz makes it the default for your sites and terminal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz lo convierte en el predeterminado para tus sitios y tu terminal."
-          }
-        }
-      }
-    },
-    "setup.flock_makes_them_the_default_macos" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz je nastaví jako výchozí pro vaše weby a terminál."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz makes them the default for your sites and terminal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz los convierte en los predeterminados para tus sitios y tu terminal."
-          }
-        }
-      }
-    },
-    "setup.flock_needs_these_ports_and %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz potřebuje tyto porty a *.%@ pro sebe, ale používají je jiné programy. Pokud by běželo obojí, nefungovalo by ani jedno."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz needs these ports and *.%@ for itself, but other programs use them. Running both would leave neither working."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz necesita estos puertos y *.%@ para sí, pero otros programas los usan. Si se ejecutaran ambos, ninguno funcionaría."
-          }
-        }
-      }
-    },
-    "setup.flock_runs_your_laravel_sites" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz na tomto Macu provozuje vaše weby v Laravelu, PHP, poštu a databáze. Nastavení zabere jen chvilku:"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz runs your Laravel sites, PHP, mail and databases on this Mac. Setting it up takes a moment:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz ejecuta en este Mac tus sitios Laravel, PHP, el correo y las bases de datos. Configurarlo lleva un momento:"
-          }
-        }
-      }
-    },
-    "setup.installed_when_downloadable %@" : {
-      "comment" : "{0}: PHP or Node.js with its version",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se nainstaluje, jakmile ho DevEz bude moci stáhnout."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is installed as soon as DevEz can download it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se instalará en cuanto DevEz pueda descargarlo."
-          }
-        }
-      }
-    },
-    "setup.installed_when_downloadable_both %@" : {
-      "comment" : "{0}: \"PHP 8.5 and Node.js 24\"",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se nainstalují, jakmile je DevEz bude moci stáhnout."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ are installed as soon as DevEz can download them."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se instalarán en cuanto DevEz pueda descargarlos."
           }
         }
       }
@@ -11208,94 +8679,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instalando %@…"
-          }
-        }
-      }
-    },
-    "setup.link_project" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Propojte projekt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Link a project"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vincula un proyecto"
-          }
-        }
-      }
-    },
-    "setup.link_project_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V projektu v Laravelu spusťte `devez link`: web pak najdete na http://<složka>.test. `devez secure` přidá HTTPS."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In a Laravel project, run `devez link`: the site is then at http://<folder>.test. `devez secure` adds HTTPS."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En un proyecto de Laravel, ejecuta `devez link`: el sitio estará en http://<carpeta>.test. `devez secure` añade HTTPS."
-          }
-        }
-      }
-    },
-    "setup.macos_asks_for_your_password" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS si za chvilku vyžádá heslo a potom ještě jednou."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS asks for your password in a moment, and then once more."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS te pedirá la contraseña en un momento, y después una vez más."
-          }
-        }
-      }
-    },
-    "setup.macos_asks_for_your_password_twice" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS si dvakrát vyžádá heslo: jednou kvůli překladu *.test přes DevEz (/etc/resolver), podruhé kvůli důvěře v certifikát DevEzu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS asks for your password twice: once to resolve *.test through DevEz (/etc/resolver), once to trust DevEz's certificate."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS te pide la contraseña dos veces: una para resolver *.test a través de DevEz (/etc/resolver) y otra para confiar en el certificado de DevEz."
           }
         }
       }
@@ -11344,50 +8727,6 @@
         }
       }
     },
-    "setup.new_terminal" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otevřete nový terminál"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open a new terminal"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre una terminal nueva"
-          }
-        }
-      }
-    },
-    "setup.new_terminal_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminály, které už byly otevřené, mají stále starou PATH."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminals that were already open still have the old PATH."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las terminales que ya estaban abiertas siguen con el PATH anterior."
-          }
-        }
-      }
-    },
     "setup.next_steps" : {
       "localizations" : {
         "cs" : {
@@ -11406,28 +8745,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Próximos pasos"
-          }
-        }
-      }
-    },
-    "setup.no_bundled_cli" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toto sestavení DevEzu neobsahuje CLI — spusťte v terminálu `devez install`."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This build of DevEz has no bundled CLI — run `devez install` in a terminal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta compilación de DevEz no incluye la CLI: ejecuta `devez install` en una terminal."
           }
         }
       }
@@ -11454,28 +8771,6 @@
         }
       }
     },
-    "setup.open_flock_at_login" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otevírat DevEz po přihlášení"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open DevEz at login"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir DevEz al iniciar sesión"
-          }
-        }
-      }
-    },
     "setup.open_settings" : {
       "localizations" : {
         "cs" : {
@@ -11498,205 +8793,6 @@
         }
       }
     },
-    "setup.password_prompt_was_cancelled_flock" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Výzva k zadání hesla byla zrušena. DevEz běží, ale weby *.test se nebudou překládat a HTTPS nebude důvěryhodné, dokud to nepovolíte."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The password prompt was cancelled. DevEz runs, but *.test sites won't resolve and HTTPS isn't trusted until you allow it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se canceló la solicitud de contraseña. DevEz se ejecuta, pero los sitios *.test no se resolverán y HTTPS no será de confianza hasta que lo permitas."
-          }
-        }
-      }
-    },
-    "setup.php_and_node" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP a Node.js"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP and Node.js"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP y Node.js"
-          }
-        }
-      }
-    },
-    "setup.php_and_node_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz jako výchozí nainstaluje nejnovější PHP a Node.js LTS. Další verze nainstalujete v Nastavení → PHP a Node."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz installs the newest PHP and Node.js LTS as the defaults. Settings → PHP and Node install other versions."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz instala como predeterminados el PHP y el Node.js LTS más recientes. En Ajustes → PHP y Node puedes instalar otras versiones."
-          }
-        }
-      }
-    },
-    "setup.quit_others" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nejdřív ukončete jiná lokální prostředí"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quit other local environments first"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primero cierra los otros entornos locales"
-          }
-        }
-      }
-    },
-    "setup.ready" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz je připravený"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is ready"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz está listo"
-          }
-        }
-      }
-    },
-    "setup.setting_up" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavuje se DevEz…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setting up DevEz…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurando DevEz…"
-          }
-        }
-      }
-    },
-    "setup.star" : {
-      "comment" : "Keep the Markdown link: [label](url)",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz je zdarma a open source. Pokud se vám líbí, [hvězdička na GitHubu](https://github.com/rabbi696/DevEz) pomůže ostatním ho najít."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz is free and open source. If you like it, [a star on GitHub](https://github.com/rabbi696/DevEz) helps others find it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz es gratuito y de código abierto. Si te gusta, [una estrella en GitHub](https://github.com/rabbi696/DevEz) ayuda a que otros lo encuentren."
-          }
-        }
-      }
-    },
-    "setup.terminal_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verze z DevEzu budou v PATH na prvním místě. Po nastavení otevřete nový terminál."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz's versions come first on your PATH. Open a new terminal after setup."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las versiones de DevEz van primero en tu PATH. Abre una terminal nueva después de la configuración."
-          }
-        }
-      }
-    },
-    "setup.terminal_title" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php, composer a node v terminálu"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php, composer and node in your terminal"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "php, composer y node en tu terminal"
-          }
-        }
-      }
-    },
     "setup.theyre_the_defaults_for_your" : {
       "localizations" : {
         "cs" : {
@@ -11715,28 +8811,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Son los predeterminados para tus sitios y tu terminal."
-          }
-        }
-      }
-    },
-    "setup.trusted_https_title" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weby *.test s důvěryhodným HTTPS"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "*.test sites with trusted HTTPS"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sitios *.test con HTTPS de confianza"
           }
         }
       }
@@ -11807,72 +8881,6 @@
         }
       }
     },
-    "setup.waiting_to_install_names %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čeká se na instalaci %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting to install %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esperando para instalar %@"
-          }
-        }
-      }
-    },
-    "setup.welcome" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vítejte ve DevEzu"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome to DevEz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te damos la bienvenida a DevEz"
-          }
-        }
-      }
-    },
-    "setup.window_title" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nastavit DevEz"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set Up DevEz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurar DevEz"
-          }
-        }
-      }
-    },
     "sites.add_domain" : {
       "localizations" : {
         "cs" : {
@@ -11918,28 +8926,6 @@
         }
       }
     },
-    "sites.add_proxy" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přidat proxy…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Proxy…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir proxy…"
-          }
-        }
-      }
-    },
     "sites.add_proxy_title" : {
       "localizations" : {
         "cs" : {
@@ -11958,28 +8944,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir un proxy"
-          }
-        }
-      }
-    },
-    "sites.add_site" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přidat web…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Site…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir sitio…"
           }
         }
       }
@@ -12071,140 +9035,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ (alias)"
-          }
-        }
-      }
-    },
-    "sites.boost_add" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přidat DevEz do pokynů…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add DevEz to its guidelines…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir DevEz a sus directrices…"
-          }
-        }
-      }
-    },
-    "sites.boost_add_question %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přidat DevEz do pokynů Boost webu %@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add DevEz to %@'s Boost guidelines?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Añadir DevEz a las directrices de Boost de %@?"
-          }
-        }
-      }
-    },
-    "sites.boost_missing" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Projekt používá Laravel Boost. Přidáním DevEzu do jeho pokynů se AI agenti dozvědí, že aplikaci obsluhuje DevEz a vybírá její verzi PHP."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The project uses Laravel Boost. Adding DevEz to its guidelines tells AI agents that DevEz serves the app and picks its PHP version."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El proyecto usa Laravel Boost. Añadir DevEz a sus directrices indica a los agentes de IA que DevEz sirve la app y elige su versión de PHP."
-          }
-        }
-      }
-    },
-    "sites.boost_outdated" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokyn DevEzu v pokynech Boost projektu je zastaralý."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz's guideline in the project's Boost guidelines is outdated."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La directriz de DevEz en las directrices de Boost del proyecto está desactualizada."
-          }
-        }
-      }
-    },
-    "sites.boost_update" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizovat…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update it…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualizarla…"
-          }
-        }
-      }
-    },
-    "sites.boost_update_question %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualizovat pokyn DevEzu ve webu %@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update DevEz's guideline in %@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Actualizar la directriz de DevEz en %@?"
           }
         }
       }
@@ -12454,28 +9284,6 @@
         }
       }
     },
-    "sites.default_tool_version %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Výchozí (%1$@ %2$@)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Default (%1$@ %2$@)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Predeterminada (%1$@ %2$@)"
-          }
-        }
-      }
-    },
     "sites.dev_server" : {
       "comment" : "Heading: a Node.js site's dev server",
       "localizations" : {
@@ -12680,75 +9488,6 @@
         }
       }
     },
-    "sites.extension_missing %@" : {
-      "comment" : "{0}: PHP version",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP %@ z DevEzu ho neobsahuje"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz's PHP %@ doesn't include it"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "el PHP %@ de DevEz no la incluye"
-          }
-        }
-      }
-    },
-    "sites.extension_required_by %@" : {
-      "comment" : "{packages}: packages",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyžadováno balíčky: %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Required by %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Requerida por %@"
-          }
-        }
-      }
-    },
-    "sites.extension_used %@" : {
-      "comment" : "{hint}: where (from the daemon)",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Není vyžadováno, ale používá se: %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not required, but used: %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No es obligatoria, pero se usa: %@"
-          }
-        }
-      }
-    },
     "sites.extensions_footnote" : {
       "localizations" : {
         "cs" : {
@@ -12861,95 +9600,6 @@
         }
       }
     },
-    "sites.flock_serves_the_first_of" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz použije první ze složek public/, www/, web/ a webroot/, která obsahuje index.php, jinak složku projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz serves the first of public/, www/, web/ and webroot/ with an index.php, else the project folder."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz sirve la primera de public/, www/, web/ y webroot/ que tenga un index.php; si no, la carpeta del proyecto."
-          }
-        }
-      }
-    },
-    "sites.flock_stops_serving_domain_and %@" : {
-      "comment" : "{domain}: the domain",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz přestane obsluhovat %@ a zastaví jeho server, pokud ho spustil DevEz."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz stops serving %@, and stops its server if DevEz started it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz deja de servir %@ y detiene su servidor si lo inició DevEz."
-          }
-        }
-      }
-    },
-    "sites.flock_stops_serving_domain_the %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz přestane obsluhovat %1$@. Projekt ve složce %2$@ se nezmění."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz stops serving %1$@. The project in %2$@ is not touched."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz deja de servir %1$@. El proyecto en %2$@ no se toca."
-          }
-        }
-      }
-    },
-    "sites.folder_flock_serves_the_site %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Složka, ze které DevEz web obsluhuje. Složka zvolená zde platí jen na tomto počítači; připnutím (%@) ji zapíšete do .flockrc pro všechny."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The folder DevEz serves the site from. One picked here applies on this machine only; pin it (%@) to write it into .flockrc for everyone."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La carpeta desde la que DevEz sirve el sitio. La que elijas aquí solo se aplica en este equipo; fíjala (%@) para escribirla en .flockrc para todos."
-          }
-        }
-      }
-    },
     "sites.frankenphp_needs_php_8_2" : {
       "localizations" : {
         "cs" : {
@@ -13013,72 +9663,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejecutando FrankenPHP %1$@ con PHP %2$@"
-          }
-        }
-      }
-    },
-    "sites.no_public_www_web_or" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nebyla nalezena složka public/, www/, web/ ani webroot/ se souborem index.php, takže DevEz místo webu zobrazuje informační stránku. Vyberte složku se souborem index.php aplikace."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No public/, www/, web/ or webroot/ with an index.php was found, so DevEz shows a page instead of the site. Choose the folder with the app's index.php."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se encontró public/, www/, web/ ni webroot/ con un index.php, así que DevEz muestra una página en lugar del sitio. Elige la carpeta con el index.php de la app."
-          }
-        }
-      }
-    },
-    "sites.no_sites" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žádné weby"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No sites"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay sitios"
-          }
-        }
-      }
-    },
-    "sites.no_sites_description" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přidejte sem jednotlivý web, nebo přidejte složku projektů v části Obecné."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a single site here, or add a project folder in General."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añade aquí un sitio suelto o añade una carpeta de proyectos en General."
           }
         }
       }
@@ -13306,28 +9890,6 @@
         }
       }
     },
-    "sites.pin" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Připnout"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pin"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fijar"
-          }
-        }
-      }
-    },
     "sites.pin_menu_tooltip" : {
       "localizations" : {
         "cs" : {
@@ -13373,29 +9935,6 @@
         }
       }
     },
-    "sites.pin_node_question %@ %@" : {
-      "comment" : "{version}: version, {site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Připnout Node %1$@ k webu %2$@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pin Node %1$@ to %2$@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Fijar Node %1$@ en %2$@?"
-          }
-        }
-      }
-    },
     "sites.pin_php_item %@" : {
       "comment" : "{version}: version",
       "localizations" : {
@@ -13415,29 +9954,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fijar PHP %@ en el proyecto…"
-          }
-        }
-      }
-    },
-    "sites.pin_php_question %@ %@" : {
-      "comment" : "{version}: version, {site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Připnout PHP %1$@ k webu %2$@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pin PHP %1$@ to %2$@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Fijar PHP %1$@ en %2$@?"
           }
         }
       }
@@ -13465,29 +9981,6 @@
         }
       }
     },
-    "sites.pin_root_question %@ %@" : {
-      "comment" : "{root}: the folder, {site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Připnout kořenovou složku %1$@ k webu %2$@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pin the document root %1$@ to %2$@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Fijar la raíz de documentos %1$@ en %2$@?"
-          }
-        }
-      }
-    },
     "sites.project_folder_badge" : {
       "localizations" : {
         "cs" : {
@@ -13506,28 +9999,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpeta del proyecto"
-          }
-        }
-      }
-    },
-    "sites.project_pins_tool_version_in %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Projekt připíná %1$@ %2$@ v %3$@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The project pins %1$@ %2$@ in %3$@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El proyecto fija %1$@ %2$@ en %3$@."
           }
         }
       }
@@ -13594,28 +10065,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir comandos…"
-          }
-        }
-      }
-    },
-    "sites.proxy.command_help" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz spustí spouštěcí příkaz, když kliknete na Spustit, a zobrazí jeho výstup. U příkazu, který spouští server na pozadí, jako docker compose up -d, přidejte příkaz, který ho zastaví."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz runs the start command when you click Start and shows its output. For a command that starts the server in the background, like docker compose up -d, add the command that stops it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz ejecuta el comando de inicio cuando haces clic en Iniciar y muestra su salida. Para un comando que inicia el servidor en segundo plano, como docker compose up -d, añade el comando que lo detiene."
           }
         }
       }
@@ -13801,52 +10250,6 @@
         }
       }
     },
-    "sites.proxy_footnote_commands %@" : {
-      "comment" : "{domain}: the domain",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Každý požadavek se předá cíli i s hlavičkou Host, včetně přechodu na WebSocket (hot reload). Dokud neodpovídá, %@ zobrazuje stránku s touto informací."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every request passes to the upstream with its Host header, WebSocket upgrades (hot reload) included. Until it answers, %@ shows a page saying so."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). Hasta que responda, %@ muestra una página que lo indica."
-          }
-        }
-      }
-    },
-    "sites.proxy_footnote_no_commands %@" : {
-      "comment" : "{domain}: the domain",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Každý požadavek se předá cíli i s hlavičkou Host, včetně přechodu na WebSocket (hot reload). DevEz server nespouští, takže ho spusťte jako obvykle, nebo mu níže zadejte příkazy. Dokud neodpovídá, %@ zobrazuje stránku s touto informací."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every request passes to the upstream with its Host header, WebSocket upgrades (hot reload) included. DevEz doesn't start the server, so start it as usual, or give it commands below. Until it answers, %@ shows a page saying so."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). DevEz no inicia el servidor, así que inícialo como siempre o dale comandos abajo. Hasta que responda, %@ muestra una página que lo indica."
-          }
-        }
-      }
-    },
     "sites.proxy_name" : {
       "localizations" : {
         "cs" : {
@@ -13935,29 +10338,6 @@
         }
       }
     },
-    "sites.remove_proxy_details %@ %@" : {
-      "comment" : "{domain}: the domain, {upstream}: the upstream",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz přestane obsluhovat %1$@. Server na %2$@ poběží dál."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz stops serving %1$@. The server at %2$@ keeps running."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz deja de servir %1$@. El servidor en %2$@ sigue en ejecución."
-          }
-        }
-      }
-    },
     "sites.remove_site" : {
       "localizations" : {
         "cs" : {
@@ -13976,72 +10356,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quitar sitio"
-          }
-        }
-      }
-    },
-    "sites.removes_root_from_flockrc_in %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odebere root= z .flockrc ve složce %@. DevEz pak kořenovou složku najde sám. Tím se změní soubory ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removes root= from .flockrc in %@. DevEz then finds the document root itself. This changes files in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quita root= de .flockrc en %@. DevEz buscará entonces la raíz de documentos por sí mismo. Esto cambia archivos de tu proyecto."
-          }
-        }
-      }
-    },
-    "sites.removes_the_node_js_version %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odebere verzi Node.js z .flockrc a smaže .nvmrc / .node-version ve složce %@. Web pak použije výchozí Node.js DevEzu. Tím se změní soubory ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removes the Node.js version from .flockrc and deletes .nvmrc / .node-version in %@. The site then uses DevEz's default Node.js. This changes files in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quita la versión de Node.js de .flockrc y elimina .nvmrc / .node-version en %@. Después, el sitio usa el Node.js predeterminado de DevEz. Esto cambia archivos de tu proyecto."
-          }
-        }
-      }
-    },
-    "sites.removes_the_php_version_from %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odebere verzi PHP z %@. Web pak použije výchozí PHP DevEzu. Tím se změní soubory ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removes the PHP version from %@. The site then uses DevEz's default PHP. This changes files in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quita la versión de PHP de %@. Después, el sitio usa el PHP predeterminado de DevEz. Esto cambia archivos de tu proyecto."
           }
         }
       }
@@ -14249,7 +10563,7 @@
       }
     },
     "sites.reverb.run" : {
-      "comment" : "A switch: Flock runs the site's Laravel Reverb server",
+      "comment" : "A switch: DevEz runs the site's Laravel Reverb server",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -14406,29 +10720,6 @@
         }
       }
     },
-    "sites.root_isolated %@" : {
-      "comment" : "{0}: the folder",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ je pro tento web nastaveno na tomto počítači."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is set for this site on this machine."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ está definido para este sitio en este equipo."
-          }
-        }
-      }
-    },
     "sites.root_missing %@" : {
       "comment" : "{root}: the configured folder",
       "localizations" : {
@@ -14448,52 +10739,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige la carpeta con el index.php de la app o crea %@."
-          }
-        }
-      }
-    },
-    "sites.root_no_index %@" : {
-      "comment" : "{root}: the folder",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ neobsahuje index.php ani index.html, takže DevEz místo webu zobrazuje informační stránku, dokud tam nebudou."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ has no index.php or index.html, so DevEz shows a page instead of the site until it does."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ no tiene index.php ni index.html, así que DevEz muestra una página en lugar del sitio hasta que los tenga."
-          }
-        }
-      }
-    },
-    "sites.root_pinned %@" : {
-      "comment" : "{0}: the folder",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Projekt nastavuje %@ v .flockrc."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The project sets %@ in .flockrc."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El proyecto define %@ en .flockrc."
           }
         }
       }
@@ -14609,29 +10854,6 @@
         }
       }
     },
-    "sites.serve_a_server_of_its %@" : {
-      "comment" : "{tld}: the TLD",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obsluhovat vlastní server, např. dashboard, úložiště objektů, kontejner Dockeru nebo aplikaci v Go či Pythonu, na doméně .%@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Serve a server of its own, e.g. a dashboard, an object store, a Docker container or a Go or Python app, at a .%@ domain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Servir un servidor propio, p. ej. un panel, un almacén de objetos, un contenedor de Docker o una app de Go o Python, en un dominio .%@"
-          }
-        }
-      }
-    },
     "sites.served_over_https" : {
       "localizations" : {
         "cs" : {
@@ -14740,28 +10962,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falló: %@"
-          }
-        }
-      }
-    },
-    "sites.server.flock_starts_the_dev_server" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz spustí vývojový server při první návštěvě webu a zastaví ho po 30 minutách bez požadavků. Otevřená karta s hot reloadem ho udržuje v běhu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz starts the dev server when the site is first visited, and stops it after 30 minutes without requests. An open tab with hot reload keeps it running."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz inicia el servidor de desarrollo cuando se visita el sitio por primera vez y lo detiene tras 30 minutos sin solicitudes. Una pestaña abierta con recarga en caliente lo mantiene en ejecución."
           }
         }
       }
@@ -15413,28 +11613,6 @@
         }
       }
     },
-    "sites.subtitle" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weby přidané jednotlivě a každá složka uvnitř vašich složek projektů."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sites you added one by one, plus every folder inside your project folders."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los sitios que añadiste uno a uno, más cada carpeta dentro de tus carpetas de proyectos."
-          }
-        }
-      }
-    },
     "sites.tenant1_a_b_or_site %@ %@" : {
       "localizations" : {
         "cs" : {
@@ -15453,28 +11631,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tenant1, a.b o %1$@-2.%2$@"
-          }
-        }
-      }
-    },
-    "sites.tool_version_is_set_for %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro tento web je na tomto počítači nastavena verze %1$@ %2$@ (izolovaně)."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@ is set for this site on this machine (isolated)."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@ está definido para este sitio en este equipo (aislado)."
           }
         }
       }
@@ -15502,28 +11658,6 @@
         }
       }
     },
-    "sites.unpin" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odepnout"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unpin"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dejar de fijar"
-          }
-        }
-      }
-    },
     "sites.unpin_node_item %@" : {
       "comment" : "{file}: the file",
       "localizations" : {
@@ -15543,29 +11677,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dejar de fijar Node (%@)…"
-          }
-        }
-      }
-    },
-    "sites.unpin_node_question %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odepnout Node od webu %@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unpin Node from %@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Dejar de fijar Node en %@?"
           }
         }
       }
@@ -15593,29 +11704,6 @@
         }
       }
     },
-    "sites.unpin_php_question %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odepnout PHP od webu %@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unpin PHP from %@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Dejar de fijar PHP en %@?"
-          }
-        }
-      }
-    },
     "sites.unpin_root_item" : {
       "localizations" : {
         "cs" : {
@@ -15634,29 +11722,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dejar de fijar la raíz de documentos (.flockrc)…"
-          }
-        }
-      }
-    },
-    "sites.unpin_root_question %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odepnout kořenovou složku od webu %@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unpin the document root from %@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Dejar de fijar la raíz de documentos en %@?"
           }
         }
       }
@@ -15774,28 +11839,6 @@
         }
       }
     },
-    "sites.use_file_tool_version %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Použít %1$@ (%2$@ %3$@)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use %1$@ (%2$@ %3$@)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar %1$@ (%2$@ %3$@)"
-          }
-        }
-      }
-    },
     "sites.use_flockrc" : {
       "localizations" : {
         "cs" : {
@@ -15836,29 +11879,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar .flockrc (%@)"
-          }
-        }
-      }
-    },
-    "sites.version_default %@" : {
-      "comment" : "{tool}: PHP or Node",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Web se řídí výchozí verzí %@ ve DevEzu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The site follows DevEz's default %@ version."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El sitio sigue la versión predeterminada de %@ de DevEz."
           }
         }
       }
@@ -15948,116 +11968,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "modo worker"
-          }
-        }
-      }
-    },
-    "sites.writes_ai_guidelines_flock_md %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapíše .ai/guidelines/flock.md do %@ a spustí php artisan boost:update, aby AI agenti věděli, že aplikaci obsluhuje DevEz a vybírá její verzi PHP. Commitněte ho se zbytkem .ai/guidelines. Tím se změní soubory ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Writes .ai/guidelines/flock.md in %@ and runs php artisan boost:update, so AI agents know DevEz serves the app and picks its PHP version. Commit it with the rest of .ai/guidelines. This changes files in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe .ai/guidelines/flock.md en %@ y ejecuta php artisan boost:update para que los agentes de IA sepan que DevEz sirve la app y elige su versión de PHP. Haz commit junto con el resto de .ai/guidelines. Esto cambia archivos de tu proyecto."
-          }
-        }
-      }
-    },
-    "sites.writes_php_version_to_flockrc %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapíše php=%1$@ do .flockrc ve složce %2$@. Commitněte ho a každý, kdo na tomto projektu používá DevEz, dostane PHP %3$@. Tím se změní soubor ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Writes php=%1$@ to .flockrc in %2$@. Commit it, and everyone using DevEz on this project gets PHP %3$@. This changes a file in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe php=%1$@ en .flockrc en %2$@. Haz commit y todos los que usen DevEz en este proyecto tendrán PHP %3$@. Esto cambia un archivo de tu proyecto."
-          }
-        }
-      }
-    },
-    "sites.writes_root_value_to_flockrc %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapíše root=%1$@ do .flockrc ve složce %2$@. Commitněte ho a každý, kdo na tomto projektu používá DevEz, ho bude obsluhovat z %3$@. Tím se změní soubor ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Writes root=%1$@ to .flockrc in %2$@. Commit it, and everyone using DevEz on this project serves it from %3$@. This changes a file in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe root=%1$@ en .flockrc en %2$@. Haz commit y todos los que usen DevEz en este proyecto lo servirán desde %3$@. Esto cambia un archivo de tu proyecto."
-          }
-        }
-      }
-    },
-    "sites.writes_version_to_file_in %@ %@ %@ %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapíše %1$@ do %2$@ ve složce %3$@. Commitněte ho a DevEz, nvm i další nástroje pro Node použijí pro tento projekt Node %4$@. Tím se změní soubor ve vašem projektu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Writes %1$@ to %2$@ in %3$@. Commit it, and DevEz, nvm and other Node tools use Node %4$@ for this project. This changes a file in your project."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe %1$@ en %2$@ en %3$@. Haz commit y DevEz, nvm y otras herramientas de Node usarán Node %4$@ para este proyecto. Esto cambia un archivo de tu proyecto."
-          }
-        }
-      }
-    },
-    "updates.could_not_update" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz se nepodařilo aktualizovat"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz could not update"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo actualizar DevEz"
           }
         }
       }
@@ -16596,72 +12506,6 @@
         }
       }
     },
-    "worktrees.flock_copies_s_database_for %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz pro něj zkopíruje databázi webu %@ a spustí migrace."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz copies %@'s database for it and runs the migrations."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz le copia la base de datos de %@ y ejecuta las migraciones."
-          }
-        }
-      }
-    },
-    "worktrees.flock_creates_an_empty_database" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz pro něj vytvoří prázdnou databázi a spustí migrace."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz creates an empty database for it and runs the migrations."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz le crea una base de datos vacía y ejecuta las migraciones."
-          }
-        }
-      }
-    },
-    "worktrees.flock_hasnt_set_this_worktree" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz tento worktree nepřipravil: buď existoval dřív, než to DevEz stihl, nebo přípravu vypíná flock.yml."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz hasn't set this worktree up: it existed before DevEz could, or flock.yml turns setting up off."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz no ha preparado este worktree: ya existía antes de que DevEz pudiera hacerlo, o flock.yml desactiva la preparación."
-          }
-        }
-      }
-    },
     "worktrees.give_a_new_empty_database %@" : {
       "localizations" : {
         "cs" : {
@@ -16747,28 +12591,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usa la base de datos de %@: las migraciones que ejecutes en el worktree también la cambian."
-          }
-        }
-      }
-    },
-    "worktrees.it_will_use_s_database %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bude používat databázi webu %@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It will use %@'s database."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usará la base de datos de %@."
           }
         }
       }
@@ -17103,75 +12925,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ (predeterminada)"
-          }
-        }
-      }
-    },
-    "worktrees.new.explain_existing %@ %@ %@" : {
-      "comment" : "{branch}: the branch, {site}: the site, {address}: the address",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Větev %1$@ už existuje, takže ji worktree použije. DevEz ho vytvoří vedle webu %2$@, připraví ho a bude ho obsluhovat na %3$@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ exists, so the worktree checks it out. DevEz creates it next to %2$@, sets it up and serves it at %3$@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ ya existe, así que el worktree la usa. DevEz lo crea junto a %2$@, lo prepara y lo sirve en %3$@."
-          }
-        }
-      }
-    },
-    "worktrees.new.explain_new %@ %@ %@" : {
-      "comment" : "{branch}: the branch, {site}: the site, {address}: the address",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz vytvoří worktree vedle webu %1$@ na nové větvi %2$@, připraví ho a bude ho obsluhovat na %3$@."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz creates the worktree next to %1$@ on the new branch %2$@, sets it up and serves it at %3$@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz crea el worktree junto a %1$@ en la rama nueva %2$@, lo prepara y lo sirve en %3$@."
-          }
-        }
-      }
-    },
-    "worktrees.new.explain_unnamed %@" : {
-      "comment" : "{site}: the site",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz vytvoří worktree vedle webu %@ na nové větvi s vlastním názvem, připraví ho a bude ho obsluhovat na vlastní adrese."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz creates the worktree next to %@ on a new branch with a name of its own, sets it up and serves it at its own address."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DevEz crea el worktree junto a %@ en una rama nueva con nombre propio, lo prepara y lo sirve en su propia dirección."
           }
         }
       }
@@ -17531,28 +13284,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo preparar %@"
-          }
-        }
-      }
-    },
-    "worktrees.setup_goes_on_flock_tells" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Příprava pokračuje; pokud selže, DevEz vám dá vědět"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The setup goes on; DevEz tells you if it fails"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La preparación continúa; DevEz te avisa si falla"
           }
         }
       }

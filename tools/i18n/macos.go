@@ -66,6 +66,12 @@ func stringUnit(value string) map[string]any {
 	return map[string]any{"stringUnit": map[string]any{"state": "translated", "value": value}}
 }
 
+// The macOS DevEz bundle installs the devez command. Other platforms still use flock/flk,
+// so their generated translations retain those command names.
+func macCommand(value string) string {
+	return strings.ReplaceAll(value, "`flock ", "`devez ")
+}
+
 // macos/Resources/Localizable.xcstrings: the texts the macOS app uses, in every language it
 // offers. A text a language lacks is there in English, as macOS doesn't fall back by itself.
 func generateMacOS(c *Catalog) file {
@@ -75,12 +81,12 @@ func generateMacOS(c *Catalog) file {
 		localizations := map[string]any{}
 		for _, language := range c.shipped() {
 			if !e.Plural() {
-				localizations[language.Code] = stringUnit(f.render(e.plain(language, MacOS)))
+				localizations[language.Code] = stringUnit(macCommand(f.render(e.plain(language, MacOS))))
 				continue
 			}
 			plural := map[string]any{}
 			for _, form := range append(append([]string{}, language.Forms...), language.Extra...) {
-				plural[form] = stringUnit(f.render(e.form(language, MacOS, form)))
+				plural[form] = stringUnit(macCommand(f.render(e.form(language, MacOS, form))))
 			}
 			localizations[language.Code] = map[string]any{"variations": map[string]any{"plural": plural}}
 		}

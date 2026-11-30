@@ -56,7 +56,7 @@
         <value>Haz preguntas, comparte tus comentarios y descubre lo que viene.</value>
     </data>
     <data name="About_Documentation" xml:space="preserve">
-        <value>Documentación de Flock</value>
+        <value>Documentación de DevEz</value>
     </data>
     <data name="About_FoundBug" xml:space="preserve">
         <value>¿Has encontrado un error?</value>
@@ -74,7 +74,7 @@
         <value>Copyright © Guava s.r.o. Con licencia AGPL-3.0.</value>
     </data>
     <data name="About_NotInstalledWithSetup" xml:space="preserve">
-        <value>Esta compilación de Flock no se instaló con Flock-Setup.exe. Ejecuta `flock uninstall` en una terminal y elimina la carpeta de la app.</value>
+        <value>Esta compilación de DevEz no se instaló con DevEz-Setup.exe. Ejecuta `flock uninstall` en una terminal y elimina la carpeta de la app.</value>
     </data>
     <data name="About_ReportIssue" xml:space="preserve">
         <value>Informar de un problema</value>
@@ -86,10 +86,10 @@
         <value>Dar una estrella en GitHub</value>
     </data>
     <data name="About_Support" xml:space="preserve">
-        <value>Apoya a Flock</value>
+        <value>Apoya a DevEz</value>
     </data>
     <data name="About_SupportDescription" xml:space="preserve">
-        <value>Flock es gratuito y de código abierto, para siempre. Patrocinarlo ayuda a mantenerlo.</value>
+        <value>DevEz es gratuito y de código abierto, para siempre. Patrocinarlo ayuda a mantenerlo.</value>
     </data>
     <data name="About_Tagline" xml:space="preserve">
         <value>Un entorno de desarrollo local nativo para Laravel.</value>
@@ -98,40 +98,40 @@
         <value>Desinstalación</value>
     </data>
     <data name="About_UninstallDescription" xml:space="preserve">
-        <value>Detiene Flock y lo quita de este equipo. Tus sitios, bases de datos y ajustes se conservan.</value>
+        <value>Detiene DevEz y lo quita de este equipo. Tus sitios, bases de datos y ajustes se conservan.</value>
     </data>
     <data name="About_UninstallDetails" xml:space="preserve">
-        <value>Flock se detiene y se quita de tu PATH, junto con sus versiones de PHP y Node.js, certificados, registros y cachés. Windows pide permiso para quitar el asistente del archivo hosts y el certificado de confianza de Flock.</value>
+        <value>DevEz se detiene y se quita de tu PATH, junto con sus versiones de PHP y Node.js, certificados, registros y cachés. Windows pide permiso para quitar el asistente del archivo hosts y el certificado de confianza de DevEz.</value>
     </data>
     <data name="About_UninstallFlock" xml:space="preserve">
-        <value>Desinstalar Flock</value>
+        <value>Desinstalar DevEz</value>
     </data>
     <data name="About_UninstallFlockEllipsis" xml:space="preserve">
-        <value>Desinstalar Flock…</value>
+        <value>Desinstalar DevEz…</value>
     </data>
     <data name="About_UninstallKeeps" xml:space="preserve">
         <value>Los ajustes de tus sitios y tus bases de datos de PostgreSQL y Redis se conservan en {0}, así que al reinstalar continúas donde lo dejaste, salvo que también los elimines:</value>
     </data>
     <data name="About_UninstallQuestion" xml:space="preserve">
-        <value>¿Desinstalar Flock?</value>
+        <value>¿Desinstalar DevEz?</value>
     </data>
     <data name="Ai_AddToSettings" xml:space="preserve">
         <value>Añade esto a la configuración MCP del cliente.</value>
     </data>
     <data name="Ai_AddedOnce" xml:space="preserve">
-        <value>Una vez añadido, Flock funciona en todos los proyectos. Después de añadir Flock, reinicia el cliente o vuelve a cargar sus servidores MCP.</value>
+        <value>Una vez añadido, DevEz funciona en todos los proyectos. Después de añadir DevEz, reinicia el cliente o vuelve a cargar sus servidores MCP.</value>
     </data>
     <data name="Ai_Clients" xml:space="preserve">
         <value>Clientes de IA</value>
     </data>
     <data name="Ai_FlockAdded" xml:space="preserve">
-        <value>Flock está añadido</value>
+        <value>DevEz está añadido</value>
     </data>
     <data name="Ai_OtherClients" xml:space="preserve">
         <value>Otros clientes</value>
     </data>
     <data name="Ai_Subtitle" xml:space="preserve">
-        <value>Deja que agentes de IA como Claude Code y Cursor trabajen con Flock: las URL y versiones de PHP de tus sitios, registros, dumps y correo, y la instalación de versiones y servicios.</value>
+        <value>Deja que agentes de IA como Claude Code y Cursor trabajen con DevEz: las URL y versiones de PHP de tus sitios, registros, dumps y correo, y la instalación de versiones y servicios.</value>
     </data>
     <data name="App_CannotShowMessage" xml:space="preserve">
         <value>No se puede mostrar este mensaje.</value>
@@ -155,7 +155,7 @@
         <value>usa {0}</value>
     </data>
     <data name="App_CouldNotBeStopped" xml:space="preserve">
-        <value>No se pudo detener Flock</value>
+        <value>No se pudo detener DevEz</value>
     </data>
     <data name="App_CouldNotOpen" xml:space="preserve">
         <value>No se pudo abrir este elemento.</value>
@@ -167,10 +167,10 @@
         <value>No se pudo abrir este enlace.</value>
     </data>
     <data name="App_CouldNotRelaunch" xml:space="preserve">
-        <value>No se pudo volver a abrir Flock: {0}</value>
+        <value>No se pudo volver a abrir DevEz: {0}</value>
     </data>
     <data name="App_CouldNotRestart" xml:space="preserve">
-        <value>No se pudo reiniciar Flock ({0}).</value>
+        <value>No se pudo reiniciar DevEz ({0}).</value>
     </data>
     <data name="App_CouldNotReveal" xml:space="preserve">
         <value>No se pudo mostrar este elemento en el Explorador.</value>
@@ -179,15 +179,15 @@
         <value>No se pudo ejecutar {0}: {1}</value>
     </data>
     <data name="App_CouldNotStart" xml:space="preserve">
-        <value>No se pudo iniciar Flock</value>
+        <value>No se pudo iniciar DevEz</value>
     </data>
     <data name="App_CouldNotStartDetails" xml:space="preserve">
         <value>{0}
 
-Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
+Encontrarás los detalles en %LocalAppData%\DevEz\tray.log.</value>
     </data>
     <data name="App_CouldNotStop" xml:space="preserve">
-        <value>No se pudo detener Flock ({0}).</value>
+        <value>No se pudo detener DevEz ({0}).</value>
     </data>
     <data name="App_DidNotStart" xml:space="preserve">
         <value>El proceso no se inició.</value>
@@ -196,13 +196,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>respuesta vacía de {0}</value>
     </data>
     <data name="App_HttpStatus" xml:space="preserve">
-        <value>Flock respondió con HTTP {0}</value>
+        <value>DevEz respondió con HTTP {0}</value>
     </data>
     <data name="App_NoWebView" xml:space="preserve">
         <value>No se puede mostrar HTML. Falta Microsoft Edge WebView2 Runtime o no se pudo iniciar.</value>
     </data>
     <data name="App_NotRunning" xml:space="preserve">
-        <value>Flock no está en ejecución</value>
+        <value>DevEz no está en ejecución</value>
     </data>
     <data name="App_OutcomeUnknown" xml:space="preserve">
         <value>La conexión falló. Es posible que el cambio se haya completado; actualiza su estado antes de volver a intentarlo.</value>
@@ -210,13 +210,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
     <data name="App_QuitAnywayQuestion" xml:space="preserve">
         <value>{0}
 
-¿Salir de la aplicación de todos modos? Flock seguirá en ejecución.</value>
+¿Salir de la aplicación de todos modos? DevEz seguirá en ejecución.</value>
     </data>
     <data name="App_Stopped" xml:space="preserve">
-        <value>Flock está detenido</value>
+        <value>DevEz está detenido</value>
     </data>
     <data name="App_Timeout" xml:space="preserve">
-        <value>Flock no respondió a {0} {1} a tiempo</value>
+        <value>DevEz no respondió a {0} {1} a tiempo</value>
     </data>
     <data name="App_UnexpectedAnswer" xml:space="preserve">
         <value>Respuesta inesperada de {0}: {1}</value>
@@ -249,7 +249,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>(vacío)</value>
     </data>
     <data name="Common_FlockNotRunning" xml:space="preserve">
-        <value>Flock no está en ejecución</value>
+        <value>DevEz no está en ejecución</value>
     </data>
     <data name="Common_Hide" xml:space="preserve">
         <value>Ocultar</value>
@@ -345,7 +345,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Volver a intentarlo</value>
     </data>
     <data name="Common_TurnFlockOnOrOff" xml:space="preserve">
-        <value>Activar o desactivar Flock</value>
+        <value>Activar o desactivar DevEz</value>
     </data>
     <data name="Common_Uninstall" xml:space="preserve">
         <value>Desinstalar</value>
@@ -504,7 +504,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Empezar a capturar</value>
     </data>
     <data name="Dumps_Subtitle" xml:space="preserve">
-        <value>Envía la salida de dump() y dd() a Flock en lugar de a la página o la terminal, sin cambios en tus proyectos.</value>
+        <value>Envía la salida de dump() y dd() a DevEz en lugar de a la página o la terminal, sin cambios en tus proyectos.</value>
     </data>
     <data name="Dumps_Timeline_Job" xml:space="preserve">
         <value>Trabajo</value>
@@ -525,13 +525,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Idioma de la app</value>
     </data>
     <data name="General_AppLanguageDescription" xml:space="preserve">
-        <value>El idioma de las ventanas, los menús y las notificaciones de Flock.</value>
+        <value>El idioma de las ventanas, los menús y las notificaciones de DevEz.</value>
     </data>
     <data name="General_Beta" xml:space="preserve">
         <value>Versiones beta</value>
     </data>
     <data name="General_BetaDescription" xml:space="preserve">
-        <value>Recibe antes las nuevas versiones de Flock, PHP y los servicios, incluidas las preliminares. Puede que aún no funcionen.</value>
+        <value>Recibe antes las nuevas versiones de DevEz, PHP y los servicios, incluidas las preliminares. Puede que aún no funcionen.</value>
     </data>
     <data name="General_CheckForUpdates" xml:space="preserve">
         <value>Buscar actualizaciones</value>
@@ -555,7 +555,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Solo se resuelven los dominios de los sitios y los dominios añadidos a ellos (el archivo hosts): {0}.</value>
     </data>
     <data name="General_DomainWildcard" xml:space="preserve">
-        <value>El servidor DNS de Flock resuelve todos los nombres, incluido cualquier subdominio. Los dominios de los sitios también están en el archivo hosts.</value>
+        <value>El servidor DNS de DevEz resuelve todos los nombres, incluido cualquier subdominio. Los dominios de los sitios también están en el archivo hosts.</value>
     </data>
     <data name="General_Experimental" xml:space="preserve">
         <value>Canal experimental: se ofrecen paquetes que aún no se han publicado. `flock channel stable` vuelve al canal estable.</value>
@@ -567,7 +567,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Idioma</value>
     </data>
     <data name="General_LanguageRestartNote" xml:space="preserve">
-        <value>Flock usará el nuevo idioma cuando se reinicie.</value>
+        <value>DevEz usará el nuevo idioma cuando se reinicie.</value>
     </data>
     <data name="General_LanguageSystem" xml:space="preserve">
         <value>Predeterminado del sistema</value>
@@ -579,10 +579,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>No hay carpetas de proyectos</value>
     </data>
     <data name="General_OpenAtSignIn" xml:space="preserve">
-        <value>Abrir Flock al iniciar sesión</value>
+        <value>Abrir DevEz al iniciar sesión</value>
     </data>
     <data name="General_OpenAtSignInDescription" xml:space="preserve">
-        <value>Muestra el icono de Flock en el área de notificación al iniciar sesión. El demonio siempre se inicia al iniciar sesión.</value>
+        <value>Muestra el icono de DevEz en el área de notificación al iniciar sesión. El demonio siempre se inicia al iniciar sesión.</value>
     </data>
     <data name="General_Pid" xml:space="preserve">
         <value>PID {0}</value>
@@ -600,7 +600,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Cada carpeta dentro de una carpeta de proyectos se sirve como &lt;carpeta&gt;.{0}, igual que con `flock park`.</value>
     </data>
     <data name="General_RelaunchFlock" xml:space="preserve">
-        <value>Volver a abrir Flock</value>
+        <value>Volver a abrir DevEz</value>
     </data>
     <data name="General_ReleaseNotes" xml:space="preserve">
         <value>Notas de la versión</value>
@@ -630,7 +630,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Estado</value>
     </data>
     <data name="General_Subtitle" xml:space="preserve">
-        <value>El demonio de Flock ejecuta tus sitios, PHP y servicios en segundo plano.</value>
+        <value>El demonio de DevEz ejecuta tus sitios, PHP y servicios en segundo plano.</value>
     </data>
     <data name="General_Title" xml:space="preserve">
         <value>General</value>
@@ -660,7 +660,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>{0} ya está instalado</value>
     </data>
     <data name="Links_Install_InstallMessage" xml:space="preserve">
-        <value>Un enlace pidió a Flock instalar {0} {1}. {2}</value>
+        <value>Un enlace pidió a DevEz instalar {0} {1}. {2}</value>
     </data>
     <data name="Links_Install_InstallTitle" xml:space="preserve">
         <value>¿Instalar {0} {1}?</value>
@@ -672,10 +672,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>{0} ya se está instalando</value>
     </data>
     <data name="Links_Install_NewerFlock" xml:space="preserve">
-        <value>Puede que el enlace sea para una versión más reciente de Flock. Actualiza Flock y vuelve a intentarlo.</value>
+        <value>Puede que el enlace sea para una versión más reciente de DevEz. Actualiza DevEz y vuelve a intentarlo.</value>
     </data>
     <data name="Links_Install_NoBuild" xml:space="preserve">
-        <value>No hay ninguna compilación para este equipo, o el enlace es para una versión más reciente de Flock.</value>
+        <value>No hay ninguna compilación para este equipo, o el enlace es para una versión más reciente de DevEz.</value>
     </data>
     <data name="Links_Install_PurposeNode" xml:space="preserve">
         <value>Los proyectos que lo usan obtienen node, npm y npx en cuanto se instale.</value>
@@ -687,13 +687,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Se ejecuta en 127.0.0.1 para tus sitios.</value>
     </data>
     <data name="Links_Install_UnavailableMessage" xml:space="preserve">
-        <value>Flock no puede ejecutarlo en esta plataforma.</value>
+        <value>DevEz no puede ejecutarlo en esta plataforma.</value>
     </data>
     <data name="Links_Install_UnavailableTitle" xml:space="preserve">
         <value>{0} no está disponible en este equipo</value>
     </data>
     <data name="Links_Install_UnknownTitle" xml:space="preserve">
-        <value>Flock no ofrece {0}</value>
+        <value>DevEz no ofrece {0}</value>
     </data>
     <data name="Links_Secure_AlreadySecuredMessage" xml:space="preserve">
         <value>Se sirve en https://{0}.</value>
@@ -702,7 +702,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>{0} ya está protegido</value>
     </data>
     <data name="Links_Secure_SecureMessage" xml:space="preserve">
-        <value>Un enlace pidió a Flock proteger {0}. Recibirá un certificado en el que este equipo ya confía.</value>
+        <value>Un enlace pidió a DevEz proteger {0}. Recibirá un certificado en el que este equipo ya confía.</value>
     </data>
     <data name="Links_Secure_SecureTitle" xml:space="preserve">
         <value>¿Servir {0} por HTTPS?</value>
@@ -711,7 +711,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Primero añade el sitio en Configuración → Sitios.</value>
     </data>
     <data name="Links_Secure_UnknownTitle" xml:space="preserve">
-        <value>Flock no tiene ningún sitio llamado {0}</value>
+        <value>DevEz no tiene ningún sitio llamado {0}</value>
     </data>
     <data name="Logs_AutoRefresh" xml:space="preserve">
         <value>Actualizar automáticamente</value>
@@ -852,7 +852,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Servidor SMTP</value>
     </data>
     <data name="Mail_Subtitle" xml:space="preserve">
-        <value>Flock captura todos los correos que envían tus aplicaciones: nada sale de tu equipo.</value>
+        <value>DevEz captura todos los correos que envían tus aplicaciones: nada sale de tu equipo.</value>
     </data>
     <data name="Mail_UsernameInbox" xml:space="preserve">
         <value>MAIL_USERNAME elige la bandeja de entrada, así que cada proyecto tiene la suya.</value>
@@ -867,7 +867,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Dumps</value>
     </data>
     <data name="Menu_Failure" xml:space="preserve">
-        <value>El icono de Flock en el área de notificación no pudo completar {0}.</value>
+        <value>El icono de DevEz en el área de notificación no pudo completar {0}.</value>
     </data>
     <data name="Menu_HideWorktrees" xml:space="preserve">
         <value>Ocultar worktrees</value>
@@ -882,25 +882,25 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Aún no hay sitios: ejecuta `flock link` o `flock park`, o añade un sitio en Configuración.</value>
     </data>
     <data name="Menu_NotSetUp" xml:space="preserve">
-        <value>Flock aún no está configurado para este usuario.</value>
+        <value>DevEz aún no está configurado para este usuario.</value>
     </data>
     <data name="Menu_OpenFlock" xml:space="preserve">
-        <value>Abrir Flock</value>
+        <value>Abrir DevEz</value>
     </data>
     <data name="Menu_QuitFlock" xml:space="preserve">
-        <value>Salir de Flock</value>
+        <value>Salir de DevEz</value>
     </data>
     <data name="Menu_Restart" xml:space="preserve">
         <value>Reiniciar</value>
     </data>
     <data name="Menu_RestartFlock" xml:space="preserve">
-        <value>Reiniciar Flock</value>
+        <value>Reiniciar DevEz</value>
     </data>
     <data name="Menu_Restarted" xml:space="preserve">
         <value>(reiniciado {0}×)</value>
     </data>
     <data name="Menu_SetUpFlock" xml:space="preserve">
-        <value>Configurar Flock…</value>
+        <value>Configurar DevEz…</value>
     </data>
     <data name="Menu_Settings" xml:space="preserve">
         <value>Configuración…</value>
@@ -918,7 +918,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>solo dominios de sitios</value>
     </data>
     <data name="Menu_StartFlock" xml:space="preserve">
-        <value>Iniciar Flock</value>
+        <value>Iniciar DevEz</value>
     </data>
     <data name="Menu_Status_NeedsAttention" xml:space="preserve">
         <value>Requiere atención</value>
@@ -939,7 +939,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Actualizando…</value>
     </data>
     <data name="Menu_StopFlock" xml:space="preserve">
-        <value>Detener Flock</value>
+        <value>Detener DevEz</value>
     </data>
     <data name="Menu_Stopped" xml:space="preserve">
         <value>detenido</value>
@@ -948,13 +948,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>activo</value>
     </data>
     <data name="Menu_UpdateAvailable" xml:space="preserve">
-        <value>Flock {0} está disponible</value>
+        <value>DevEz {0} está disponible</value>
     </data>
     <data name="Menu_UpdateTo" xml:space="preserve">
         <value>Actualizar a {0}…</value>
     </data>
     <data name="Menu_Updating" xml:space="preserve">
-        <value>Actualizando Flock…</value>
+        <value>Actualizando DevEz…</value>
     </data>
     <data name="Menu_VersionOnPort" xml:space="preserve">
         <value>{0} en 127.0.0.1:{1}</value>
@@ -1017,7 +1017,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Eliminar también sus datos</value>
     </data>
     <data name="Services_CannotRunOnWindows" xml:space="preserve">
-        <value>Flock no puede ejecutar {0} en Windows.</value>
+        <value>DevEz no puede ejecutar {0} en Windows.</value>
     </data>
     <data name="Services_Catalog_NoLongerInstalled" xml:space="preserve">
         <value>{0} ya no está instalado.</value>
@@ -1059,7 +1059,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Conexión</value>
     </data>
     <data name="Services_DaemonDoesNotOffer" xml:space="preserve">
-        <value>Este demonio de Flock no ofrece {0}. Actualiza Flock y vuelve a intentarlo.</value>
+        <value>Este demonio de DevEz no ofrece {0}. Actualiza DevEz y vuelve a intentarlo.</value>
     </data>
     <data name="Services_DataComesBack" xml:space="preserve">
         <value>Sus datos siguen aquí y vuelven.</value>
@@ -1086,13 +1086,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Descarga la versión más reciente.</value>
     </data>
     <data name="Services_FilterTooltip" xml:space="preserve">
-        <value>Mostrar solo los servicios instalados o todos los que ofrece Flock</value>
+        <value>Mostrar solo los servicios instalados o todos los que ofrece DevEz</value>
     </data>
     <data name="Services_HostsInstalled" xml:space="preserve">
-        <value>El asistente de hosts de Flock escribe en el archivo hosts el dominio de cada sitio y los dominios añadidos.</value>
+        <value>El asistente de hosts de DevEz escribe en el archivo hosts el dominio de cada sitio y los dominios añadidos.</value>
     </data>
     <data name="Services_HostsMissing" xml:space="preserve">
-        <value>El asistente de hosts no está instalado, así que los dominios de los sitios usan en su lugar la regla DNS de Flock.</value>
+        <value>El asistente de hosts no está instalado, así que los dominios de los sitios usan en su lugar la regla DNS de DevEz.</value>
     </data>
     <data name="Services_InstallEllipsis" xml:space="preserve">
         <value>Instalar…</value>
@@ -1131,13 +1131,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>No contiene datos.</value>
     </data>
     <data name="Services_NoDetails" xml:space="preserve">
-        <value>Flock no dio detalles; el registro puede indicar más.</value>
+        <value>DevEz no dio detalles; el registro puede indicar más.</value>
     </data>
     <data name="Services_NoServices" xml:space="preserve">
         <value>No hay servicios</value>
     </data>
     <data name="Services_NoVersions" xml:space="preserve">
-        <value>Flock no ofrece versiones de {0} para este equipo.</value>
+        <value>DevEz no ofrece versiones de {0} para este equipo.</value>
     </data>
     <data name="Services_NotOnThisComputer" xml:space="preserve">
         <value>{0} no está disponible en este equipo.</value>
@@ -1155,7 +1155,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Puerto {0}</value>
     </data>
     <data name="Services_PortTaken" xml:space="preserve">
-        <value>El puerto {0} está ocupado, así que Flock sugiere {1}.</value>
+        <value>El puerto {0} está ocupado, así que DevEz sugiere {1}.</value>
     </data>
     <data name="Services_PortTitle" xml:space="preserve">
         <value>Puerto de {0}</value>
@@ -1167,7 +1167,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Eliminar también sus bases de datos ({0})</value>
     </data>
     <data name="Services_Postgres_ClientTools" xml:space="preserve">
-        <value>psql, pg_dump y las demás herramientas de línea de comandos vienen con PostgreSQL. En una terminal, Flock usa las de la versión instalada más reciente, que funcionan con todas las versiones de arriba y con servidores remotos.</value>
+        <value>psql, pg_dump y las demás herramientas de línea de comandos vienen con PostgreSQL. En una terminal, DevEz usa las de la versión instalada más reciente, que funcionan con todas las versiones de arriba y con servidores remotos.</value>
     </data>
     <data name="Services_Postgres_CreatingCluster" xml:space="preserve">
         <value>Descargando y creando el clúster de bases de datos…</value>
@@ -1236,7 +1236,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Esta compilación se ha retirado: {0}</value>
     </data>
     <data name="Services_Postgres_WithdrawnTooltip" xml:space="preserve">
-        <value>Flock la sustituye en cuanto se publique una compilación corregida.</value>
+        <value>DevEz la sustituye en cuanto se publique una compilación corregida.</value>
     </data>
     <data name="Services_Reinstall" xml:space="preserve">
         <value>Reinstalar {0}</value>
@@ -1359,13 +1359,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Los sitios no se abren mientras el servidor web está caído. Su registro puede indicar por qué; `flock restart` lo vuelve a iniciar.</value>
     </data>
     <data name="Services_WebRunning" xml:space="preserve">
-        <value>Caddy sirve cada sitio por HTTPS (https://app.{0}) con certificados de la autoridad de certificación local de Flock, en la que `flock install` hace confiar al sistema.</value>
+        <value>Caddy sirve cada sitio por HTTPS (https://app.{0}) con certificados de la autoridad de certificación local de DevEz, en la que `flock install` hace confiar al sistema.</value>
     </data>
     <data name="Services_Withdrawn" xml:space="preserve">
         <value>Retirada: {0}</value>
     </data>
     <data name="Services_WithdrawnTooltip" xml:space="preserve">
-        <value>Esta compilación se ha retirado. Flock la sustituye en cuanto se publique una compilación corregida.</value>
+        <value>Esta compilación se ha retirado. DevEz la sustituye en cuanto se publique una compilación corregida.</value>
     </data>
     <data name="Services_WithdrawnUpdate" xml:space="preserve">
         <value>Retirada: {0}. Actualiza para sustituirla</value>
@@ -1407,10 +1407,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Se canceló el guardado de las preferencias.</value>
     </data>
     <data name="Settings_StartDaemonToChange" xml:space="preserve">
-        <value>Inicia Flock para cambiar su configuración.</value>
+        <value>Inicia DevEz para cambiar su configuración.</value>
     </data>
     <data name="Settings_WindowTitle" xml:space="preserve">
-        <value>Configuración de Flock</value>
+        <value>Configuración de DevEz</value>
     </data>
     <data name="Setup_AdminPrompt" xml:space="preserve">
         <value>Windows pedirá permiso de administrador en un momento.</value>
@@ -1419,7 +1419,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Se ejecuta en segundo plano</value>
     </data>
     <data name="Setup_BackgroundDescription" xml:space="preserve">
-        <value>El demonio de Flock sirve tus sitios y servicios, y se inicia cada vez que inicias sesión.</value>
+        <value>El demonio de DevEz sirve tus sitios y servicios, y se inicia cada vez que inicias sesión.</value>
     </data>
     <data name="Setup_BothInstalled" xml:space="preserve">
         <value>{0} y {1} están instalados</value>
@@ -1428,7 +1428,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Volver a comprobar</value>
     </data>
     <data name="Setup_CheckingPorts" xml:space="preserve">
-        <value>Comprobando los puertos de Flock…</value>
+        <value>Comprobando los puertos de DevEz…</value>
     </data>
     <data name="Setup_CouldNotChangeStartup" xml:space="preserve">
         <value>No se pudo cambiar el ajuste de inicio: {0}. También está en Configuración → General.</value>
@@ -1440,7 +1440,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>No se pudo instalar {0}: {1}. Vuelve a intentarlo en Configuración → {2}.</value>
     </data>
     <data name="Setup_Declined" xml:space="preserve">
-        <value>Se rechazó la solicitud de permiso de Windows. Flock funciona, pero los sitios *.test no se resolverán y HTTPS no será de confianza hasta que lo permitas.</value>
+        <value>Se rechazó la solicitud de permiso de Windows. DevEz funciona, pero los sitios *.test no se resolverán y HTTPS no será de confianza hasta que lo permitas.</value>
     </data>
     <data name="Setup_DidNotFinish" xml:space="preserve">
         <value>La configuración no terminó</value>
@@ -1449,16 +1449,16 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Algo salió mal. La salida de abajo indica qué; puedes volver a intentarlo.</value>
     </data>
     <data name="Setup_InstalledWhenDownloadable" xml:space="preserve">
-        <value>{0} se instalará en cuanto Flock pueda descargarlo.</value>
+        <value>{0} se instalará en cuanto DevEz pueda descargarlo.</value>
     </data>
     <data name="Setup_InstalledWhenDownloadableBoth" xml:space="preserve">
-        <value>{0} se instalarán en cuanto Flock pueda descargarlos.</value>
+        <value>{0} se instalarán en cuanto DevEz pueda descargarlos.</value>
     </data>
     <data name="Setup_Installing" xml:space="preserve">
         <value>Instalando {0}…</value>
     </data>
     <data name="Setup_Intro" xml:space="preserve">
-        <value>Flock ejecuta tus sitios de Laravel, PHP, correo y bases de datos en este equipo. Configurarlo solo lleva un momento:</value>
+        <value>DevEz ejecuta tus sitios de Laravel, PHP, correo y bases de datos en este equipo. Configurarlo solo lleva un momento:</value>
     </data>
     <data name="Setup_LinkProject" xml:space="preserve">
         <value>Vincula un proyecto</value>
@@ -1476,13 +1476,13 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Próximos pasos</value>
     </data>
     <data name="Setup_NoBundledCli" xml:space="preserve">
-        <value>Esta compilación de Flock no incluye la CLI: ejecuta `flock install` en una terminal.</value>
+        <value>Esta compilación de DevEz no incluye la CLI: ejecuta `flock install` en una terminal.</value>
     </data>
     <data name="Setup_NotNow" xml:space="preserve">
         <value>Ahora no</value>
     </data>
     <data name="Setup_OpenAtSignIn" xml:space="preserve">
-        <value>Abrir Flock al iniciar sesión</value>
+        <value>Abrir DevEz al iniciar sesión</value>
     </data>
     <data name="Setup_OpenSettings" xml:space="preserve">
         <value>Abrir Configuración</value>
@@ -1491,31 +1491,31 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>PHP y Node.js</value>
     </data>
     <data name="Setup_PhpAndNodeDescription" xml:space="preserve">
-        <value>Flock instala como predeterminados el PHP y el Node.js LTS más recientes. En Configuración → PHP y Node puedes instalar otras versiones.</value>
+        <value>DevEz instala como predeterminados el PHP y el Node.js LTS más recientes. En Configuración → PHP y Node puedes instalar otras versiones.</value>
     </data>
     <data name="Setup_QuitOthers" xml:space="preserve">
         <value>Primero cierra los otros entornos locales</value>
     </data>
     <data name="Setup_QuitOthersDescription" xml:space="preserve">
-        <value>Flock necesita estos puertos, pero otros programas los usan. Si se ejecutan ambos, ninguno funcionará.</value>
+        <value>DevEz necesita estos puertos, pero otros programas los usan. Si se ejecutan ambos, ninguno funcionará.</value>
     </data>
     <data name="Setup_Ready" xml:space="preserve">
-        <value>Flock está listo</value>
+        <value>DevEz está listo</value>
     </data>
     <data name="Setup_SetUpFlock" xml:space="preserve">
-        <value>Configurar Flock</value>
+        <value>Configurar DevEz</value>
     </data>
     <data name="Setup_SettingUp" xml:space="preserve">
-        <value>Configurando Flock…</value>
+        <value>Configurando DevEz…</value>
     </data>
     <data name="Setup_Star" xml:space="preserve">
-        <value>Flock es gratuito y de código abierto. Si te gusta, [una estrella en GitHub](https://github.com/flock-php/flock) ayuda a que otros lo encuentren.</value>
+        <value>DevEz es gratuito y de código abierto. Si te gusta, [una estrella en GitHub](https://github.com/rabbi696/DevEz) ayuda a que otros lo encuentren.</value>
     </data>
     <data name="Setup_Terminal" xml:space="preserve">
         <value>Terminal</value>
     </data>
     <data name="Setup_TerminalDescription" xml:space="preserve">
-        <value>Las versiones de Flock van primero en tu PATH. Abre una terminal nueva después de la configuración.</value>
+        <value>Las versiones de DevEz van primero en tu PATH. Abre una terminal nueva después de la configuración.</value>
     </data>
     <data name="Setup_TerminalTitle" xml:space="preserve">
         <value>php, composer y node en tu terminal</value>
@@ -1524,7 +1524,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>HTTPS de confianza</value>
     </data>
     <data name="Setup_TrustedHttpsDescription" xml:space="preserve">
-        <value>Windows pide una vez permiso de administrador: para el pequeño servicio que añade tus sitios al archivo hosts y para confiar en el certificado de Flock.</value>
+        <value>Windows pide una vez permiso de administrador: para el pequeño servicio que añade tus sitios al archivo hosts y para confiar en el certificado de DevEz.</value>
     </data>
     <data name="Setup_TrustedHttpsTitle" xml:space="preserve">
         <value>Sitios *.test con HTTPS de confianza</value>
@@ -1545,7 +1545,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Advertencia</value>
     </data>
     <data name="Setup_Welcome" xml:space="preserve">
-        <value>Te damos la bienvenida a Flock</value>
+        <value>Te damos la bienvenida a DevEz</value>
     </data>
     <data name="Sites_AddDomain" xml:space="preserve">
         <value>Añadir dominio…</value>
@@ -1584,10 +1584,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Dominio</value>
     </data>
     <data name="Sites_AddSiteHelp" xml:space="preserve">
-        <value>Flock lo sirve como {0}, o como un dominio de tu elección, por ejemplo {1}.</value>
+        <value>DevEz lo sirve como {0}, o como un dominio de tu elección, por ejemplo {1}.</value>
     </data>
     <data name="Sites_AddSiteServedAs" xml:space="preserve">
-        <value>Flock lo sirve como {0}.</value>
+        <value>DevEz lo sirve como {0}.</value>
     </data>
     <data name="Sites_AddSiteTitle" xml:space="preserve">
         <value>Añadir {0}</value>
@@ -1599,25 +1599,25 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>{0} (alias)</value>
     </data>
     <data name="Sites_BoostAdd" xml:space="preserve">
-        <value>Añadir Flock a sus directrices…</value>
+        <value>Añadir DevEz a sus directrices…</value>
     </data>
     <data name="Sites_BoostAddQuestion" xml:space="preserve">
-        <value>¿Añadir Flock a las directrices de Boost de {0}?</value>
+        <value>¿Añadir DevEz a las directrices de Boost de {0}?</value>
     </data>
     <data name="Sites_BoostDetails" xml:space="preserve">
-        <value>Escribe .ai\guidelines\flock.md en {0} y ejecuta php artisan boost:update, para que los agentes de IA sepan que Flock sirve la app y elige su versión de PHP. Haz commit junto con el resto de .ai\guidelines. Esto cambia archivos de tu proyecto.</value>
+        <value>Escribe .ai\guidelines\flock.md en {0} y ejecuta php artisan boost:update, para que los agentes de IA sepan que DevEz sirve la app y elige su versión de PHP. Haz commit junto con el resto de .ai\guidelines. Esto cambia archivos de tu proyecto.</value>
     </data>
     <data name="Sites_BoostMissing" xml:space="preserve">
-        <value>El proyecto usa Laravel Boost. Añadir Flock a sus directrices indica a los agentes de IA que Flock sirve la app y elige su versión de PHP.</value>
+        <value>El proyecto usa Laravel Boost. Añadir DevEz a sus directrices indica a los agentes de IA que DevEz sirve la app y elige su versión de PHP.</value>
     </data>
     <data name="Sites_BoostOutdated" xml:space="preserve">
-        <value>La directriz de Flock en las directrices de Boost del proyecto está desactualizada.</value>
+        <value>La directriz de DevEz en las directrices de Boost del proyecto está desactualizada.</value>
     </data>
     <data name="Sites_BoostUpdate" xml:space="preserve">
         <value>Actualizarla…</value>
     </data>
     <data name="Sites_BoostUpdateQuestion" xml:space="preserve">
-        <value>¿Actualizar la directriz de Flock en {0}?</value>
+        <value>¿Actualizar la directriz de DevEz en {0}?</value>
     </data>
     <data name="Sites_Change" xml:space="preserve">
         <value>Cambiar…</value>
@@ -1665,10 +1665,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Servidor de desarrollo</value>
     </data>
     <data name="Sites_DevServerFirstVisit" xml:space="preserve">
-        <value>Flock inicia el servidor de desarrollo con la primera visita al sitio.</value>
+        <value>DevEz inicia el servidor de desarrollo con la primera visita al sitio.</value>
     </data>
     <data name="Sites_DevServerFootnote" xml:space="preserve">
-        <value>Flock ejecuta el script dev del proyecto con su versión de Node.js cuando se visita el sitio y lo detiene tras 30 minutos sin visitas.</value>
+        <value>DevEz ejecuta el script dev del proyecto con su versión de Node.js cuando se visita el sitio y lo detiene tras 30 minutos sin visitas.</value>
     </data>
     <data name="Sites_DocumentRoot" xml:space="preserve">
         <value>Raíz de documentos</value>
@@ -1686,7 +1686,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Se canceló la solicitud de la extensión.</value>
     </data>
     <data name="Sites_ExtensionMissing" xml:space="preserve">
-        <value>el PHP {0} de Flock no la incluye</value>
+        <value>el PHP {0} de DevEz no la incluye</value>
     </data>
     <data name="Sites_ExtensionRequiredBy" xml:space="preserve">
         <value>Requerida por {0}</value>
@@ -1758,7 +1758,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Fijar las versiones y la raíz de documentos en el proyecto</value>
     </data>
     <data name="Sites_PinNodeDetails" xml:space="preserve">
-        <value>Escribe {0} en {1} en {2}. Haz commit y Flock, nvm y otras herramientas de Node usarán Node {0} en este proyecto.</value>
+        <value>Escribe {0} en {1} en {2}. Haz commit y DevEz, nvm y otras herramientas de Node usarán Node {0} en este proyecto.</value>
     </data>
     <data name="Sites_PinNodeItem" xml:space="preserve">
         <value>Fijar Node {0} en el proyecto…</value>
@@ -1767,7 +1767,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>¿Fijar Node {0} en {1}?</value>
     </data>
     <data name="Sites_PinPhpDetails" xml:space="preserve">
-        <value>Escribe php={0} en .flockrc en {1}. Haz commit y todos los que usen Flock en este proyecto tendrán PHP {0}.</value>
+        <value>Escribe php={0} en .flockrc en {1}. Haz commit y todos los que usen DevEz en este proyecto tendrán PHP {0}.</value>
     </data>
     <data name="Sites_PinPhpItem" xml:space="preserve">
         <value>Fijar PHP {0} en el proyecto…</value>
@@ -1776,7 +1776,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>¿Fijar PHP {0} en {1}?</value>
     </data>
     <data name="Sites_PinRootDetails" xml:space="preserve">
-        <value>Escribe root={0} en .flockrc en {1}. Haz commit y todos los que usen Flock en este proyecto lo servirán desde {2}.</value>
+        <value>Escribe root={0} en .flockrc en {1}. Haz commit y todos los que usen DevEz en este proyecto lo servirán desde {2}.</value>
     </data>
     <data name="Sites_PinRootItem" xml:space="preserve">
         <value>Fijar la raíz de documentos ({0}) en el proyecto…</value>
@@ -1797,7 +1797,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). Hasta que responda, {0} muestra una página que lo indica.</value>
     </data>
     <data name="Sites_ProxyFootnoteNoCommands" xml:space="preserve">
-        <value>Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). Flock no inicia el servidor, así que inícialo como siempre o dale comandos abajo. Hasta que responda, {0} muestra una página que lo indica.</value>
+        <value>Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). DevEz no inicia el servidor, así que inícialo como siempre o dale comandos abajo. Hasta que responda, {0} muestra una página que lo indica.</value>
     </data>
     <data name="Sites_ProxyName" xml:space="preserve">
         <value>Nombre</value>
@@ -1809,7 +1809,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Añadir comandos a {0}</value>
     </data>
     <data name="Sites_Proxy_CommandHelp" xml:space="preserve">
-        <value>Flock ejecuta el comando de inicio cuando haces clic en Iniciar y muestra su salida. Para un comando que inicia el servidor en segundo plano, como docker compose up -d, añade el comando que lo detiene.</value>
+        <value>DevEz ejecuta el comando de inicio cuando haces clic en Iniciar y muestra su salida. Para un comando que inicia el servidor en segundo plano, como docker compose up -d, añade el comando que lo detiene.</value>
     </data>
     <data name="Sites_Proxy_Commands" xml:space="preserve">
         <value>Comandos</value>
@@ -1845,7 +1845,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Quitar proxy</value>
     </data>
     <data name="Sites_RemoveProxyDetails" xml:space="preserve">
-        <value>Flock deja de servir {0}. El servidor en {1} sigue en ejecución.</value>
+        <value>DevEz deja de servir {0}. El servidor en {1} sigue en ejecución.</value>
     </data>
     <data name="Sites_RemoveSite" xml:space="preserve">
         <value>Quitar sitio</value>
@@ -1869,10 +1869,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>El .env de la app necesita:</value>
     </data>
     <data name="Sites_Reverb_Explanation" xml:space="preserve">
-        <value>Flock ejecuta php artisan reverb:start para el sitio. Los navegadores lo alcanzan en {0}, sin puerto ni certificado propios.</value>
+        <value>DevEz ejecuta php artisan reverb:start para el sitio. Los navegadores lo alcanzan en {0}, sin puerto ni certificado propios.</value>
     </data>
     <data name="Sites_Reverb_Footnote" xml:space="preserve">
-        <value>Las conexiones WebSocket bajo /app y las difusiones de Laravel bajo /apps van a Reverb; el resto de solicitudes siguen yendo a la app. Flock no cambia el .env del proyecto. Vuelve a compilar el front-end después de cambiarlo.</value>
+        <value>Las conexiones WebSocket bajo /app y las difusiones de Laravel bajo /apps van a Reverb; el resto de solicitudes siguen yendo a la app. DevEz no cambia el .env del proyecto. Vuelve a compilar el front-end después de cambiarlo.</value>
     </data>
     <data name="Sites_Reverb_Install" xml:space="preserve">
         <value>Instala Laravel Reverb en el proyecto (php artisan install:broadcasting --reverb) para ejecutarlo.</value>
@@ -1899,10 +1899,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Automática (no se encontró ninguna)</value>
     </data>
     <data name="Sites_RootDefault" xml:space="preserve">
-        <value>Flock sirve la primera de public\, www\, web\ y webroot\ que tenga un index.php o, si no, la carpeta del proyecto.</value>
+        <value>DevEz sirve la primera de public\, www\, web\ y webroot\ que tenga un index.php o, si no, la carpeta del proyecto.</value>
     </data>
     <data name="Sites_RootFootnote" xml:space="preserve">
-        <value>La carpeta desde la que Flock sirve el sitio. La que elijas aquí solo se aplica en este equipo; fíjala (…) para escribirla en .flockrc para todos.</value>
+        <value>La carpeta desde la que DevEz sirve el sitio. La que elijas aquí solo se aplica en este equipo; fíjala (…) para escribirla en .flockrc para todos.</value>
     </data>
     <data name="Sites_RootIsolated" xml:space="preserve">
         <value>{0} está definido para este sitio en este equipo.</value>
@@ -1911,10 +1911,10 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Elige la carpeta con el index.php de la app o crea {0}.</value>
     </data>
     <data name="Sites_RootNoIndex" xml:space="preserve">
-        <value>{0} no tiene index.php ni index.html, así que Flock muestra una página en lugar del sitio hasta que los tenga.</value>
+        <value>{0} no tiene index.php ni index.html, así que DevEz muestra una página en lugar del sitio hasta que los tenga.</value>
     </data>
     <data name="Sites_RootNotFound" xml:space="preserve">
-        <value>No se encontró ninguna carpeta public\, www\, web\ ni webroot\ con un index.php, así que Flock muestra una página en lugar del sitio. Elige la carpeta con el index.php de la app.</value>
+        <value>No se encontró ninguna carpeta public\, www\, web\ ni webroot\ con un index.php, así que DevEz muestra una página en lugar del sitio. Elige la carpeta con el index.php de la app.</value>
     </data>
     <data name="Sites_RootPinned" xml:space="preserve">
         <value>El proyecto define {0} en .flockrc.</value>
@@ -2067,7 +2067,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Dejar de fijar</value>
     </data>
     <data name="Sites_UnpinNodeDetails" xml:space="preserve">
-        <value>Quita la versión de Node.js de .flockrc y elimina .nvmrc / .node-version en {0}. Después, el sitio usa el Node.js predeterminado de Flock.</value>
+        <value>Quita la versión de Node.js de .flockrc y elimina .nvmrc / .node-version en {0}. Después, el sitio usa el Node.js predeterminado de DevEz.</value>
     </data>
     <data name="Sites_UnpinNodeItem" xml:space="preserve">
         <value>Dejar de fijar Node ({0})…</value>
@@ -2076,7 +2076,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>¿Dejar de fijar Node en {0}?</value>
     </data>
     <data name="Sites_UnpinPhpDetails" xml:space="preserve">
-        <value>Quita la versión de PHP de {0}. Después, el sitio usa el PHP predeterminado de Flock.</value>
+        <value>Quita la versión de PHP de {0}. Después, el sitio usa el PHP predeterminado de DevEz.</value>
     </data>
     <data name="Sites_UnpinPhpItem" xml:space="preserve">
         <value>Dejar de fijar PHP ({0})…</value>
@@ -2085,7 +2085,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>¿Dejar de fijar PHP en {0}?</value>
     </data>
     <data name="Sites_UnpinRootDetails" xml:space="preserve">
-        <value>Quita root= de .flockrc en {0}. Después, Flock encuentra la raíz de documentos por sí mismo.</value>
+        <value>Quita root= de .flockrc en {0}. Después, DevEz encuentra la raíz de documentos por sí mismo.</value>
     </data>
     <data name="Sites_UnpinRootItem" xml:space="preserve">
         <value>Dejar de fijar la raíz de documentos (.flockrc)…</value>
@@ -2115,7 +2115,7 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>Usar {0} ({1})</value>
     </data>
     <data name="Sites_VersionDefault" xml:space="preserve">
-        <value>El sitio sigue la versión predeterminada de {0} de Flock.</value>
+        <value>El sitio sigue la versión predeterminada de {0} de DevEz.</value>
     </data>
     <data name="Sites_VersionIsolated" xml:space="preserve">
         <value>{0} está definido para este sitio en este equipo (aislado).</value>
@@ -2136,18 +2136,18 @@ Encontrarás los detalles en %LocalAppData%\Flock\tray.log.</value>
         <value>La descarga no coincide con su suma de comprobación.</value>
     </data>
     <data name="Updates_CouldNotUpdate" xml:space="preserve">
-        <value>No se pudo actualizar Flock</value>
+        <value>No se pudo actualizar DevEz</value>
     </data>
     <data name="Updates_CouldNotUpdateDetails" xml:space="preserve">
         <value>{0}
 
-Puedes ejecutar `flock install` en una terminal o reinstalar Flock.</value>
+Puedes ejecutar `flock install` en una terminal o reinstalar DevEz.</value>
     </data>
     <data name="Updates_Downloading" xml:space="preserve">
         <value>Descargando… {0}</value>
     </data>
     <data name="Updates_FileAccess" xml:space="preserve">
-        <value>Flock no pudo acceder al archivo de actualización.</value>
+        <value>DevEz no pudo acceder al archivo de actualización.</value>
     </data>
     <data name="Updates_InstallerNotStarted" xml:space="preserve">
         <value>No se pudo iniciar el instalador verificado.</value>
@@ -2288,13 +2288,13 @@ Puedes ejecutar `flock install` en una terminal o reinstalar Flock.</value>
         <value>Cada worktree de git del proyecto se sirve en &lt;rama&gt;.{0}, con sus propias dependencias y .env.</value>
     </data>
     <data name="Worktrees_GiveCopyDetails" xml:space="preserve">
-        <value>Flock copia la base de datos del sitio y ejecuta en ella las nuevas migraciones de la rama.</value>
+        <value>DevEz copia la base de datos del sitio y ejecuta en ella las nuevas migraciones de la rama.</value>
     </data>
     <data name="Worktrees_GiveCopyQuestion" xml:space="preserve">
         <value>¿Dar a {0} una copia de la base de datos de {1}?</value>
     </data>
     <data name="Worktrees_GiveFreshDetails" xml:space="preserve">
-        <value>Flock crea una base de datos vacía y ejecuta las migraciones.</value>
+        <value>DevEz crea una base de datos vacía y ejecuta las migraciones.</value>
     </data>
     <data name="Worktrees_GiveFreshQuestion" xml:space="preserve">
         <value>¿Dar a {0} una base de datos vacía?</value>
@@ -2320,7 +2320,7 @@ Puedes ejecutar `flock install` en una terminal o reinstalar Flock.</value>
         <value>Aún no hay registro.</value>
     </data>
     <data name="Worktrees_Job_NoPath" xml:space="preserve">
-        <value>Flock no indicó dónde está el worktree.</value>
+        <value>DevEz no indicó dónde está el worktree.</value>
     </data>
     <data name="Worktrees_Job_Ready" xml:space="preserve">
         <value>Listo</value>
@@ -2365,13 +2365,13 @@ Puedes ejecutar `flock install` en una terminal o reinstalar Flock.</value>
         <value>{0} (predeterminada)</value>
     </data>
     <data name="Worktrees_New_ExplainExisting" xml:space="preserve">
-        <value>{0} ya existe, así que el worktree la usa. Flock lo crea junto a {1}, lo prepara y lo sirve en {2}.</value>
+        <value>{0} ya existe, así que el worktree la usa. DevEz lo crea junto a {1}, lo prepara y lo sirve en {2}.</value>
     </data>
     <data name="Worktrees_New_ExplainNew" xml:space="preserve">
-        <value>Flock crea el worktree junto a {0} en la rama nueva {1}, lo prepara y lo sirve en {2}.</value>
+        <value>DevEz crea el worktree junto a {0} en la rama nueva {1}, lo prepara y lo sirve en {2}.</value>
     </data>
     <data name="Worktrees_New_ExplainUnnamed" xml:space="preserve">
-        <value>Flock crea el worktree junto a {0} en una rama nueva con nombre propio, lo prepara y lo sirve en su propia dirección.</value>
+        <value>DevEz crea el worktree junto a {0} en una rama nueva con nombre propio, lo prepara y lo sirve en su propia dirección.</value>
     </data>
     <data name="Worktrees_New_StartFrom" xml:space="preserve">
         <value>Partir de</value>
@@ -2380,7 +2380,7 @@ Puedes ejecutar `flock install` en una terminal o reinstalar Flock.</value>
         <value>Ninguno</value>
     </data>
     <data name="Worktrees_NotSetUp" xml:space="preserve">
-        <value>Flock sirve este worktree, pero no lo ha preparado: sus dependencias, .env y base de datos están como estaban.</value>
+        <value>DevEz sirve este worktree, pero no lo ha preparado: sus dependencias, .env y base de datos están como estaban.</value>
     </data>
     <data name="Worktrees_Off" xml:space="preserve">
         <value>Desactivado</value>
@@ -2404,10 +2404,10 @@ Puedes ejecutar `flock install` en una terminal o reinstalar Flock.</value>
         <value>Quitar de todos modos</value>
     </data>
     <data name="Worktrees_RemoveDetails" xml:space="preserve">
-        <value>Flock ejecuta su hook before_delete y elimina {0}.</value>
+        <value>DevEz ejecuta su hook before_delete y elimina {0}.</value>
     </data>
     <data name="Worktrees_RemoveDetailsDatabase" xml:space="preserve">
-        <value>Flock ejecuta su hook before_delete y elimina {0} y su base de datos {1}.</value>
+        <value>DevEz ejecuta su hook before_delete y elimina {0} y su base de datos {1}.</value>
     </data>
     <data name="Worktrees_RunAgain" xml:space="preserve">
         <value>Volver a preparar</value>

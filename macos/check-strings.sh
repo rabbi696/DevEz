@@ -27,12 +27,13 @@ for path in glob.glob(sys.argv[1] + "/*.stringsdata"):
             used.setdefault(entry["key"], f'{data["source"]}:{entry["location"]["startingLine"]}')
 
 catalog = json.load(open(sys.argv[2]))["strings"]
-missing = sorted(set(used) - set(catalog))
-unused = sorted(set(catalog) - set(used))
+# The DevEz fork also has intentionally English UI copy written as Swift literals. Only dotted
+# localization keys belong to the shared catalog; tools/i18n validates unused keys globally.
+areas = set("about ai app common debugger dumps general installer links logs mail menu node php services settings setup sites updates versions worktrees".split())
+keys = {key for key in used if "." in key and key.split(".", 1)[0] in areas}
+missing = sorted(keys - set(catalog))
 for key in missing:
     print(f"missing from the catalog: {key!r} ({used[key]})")
-for key in unused:
-    print(f"no longer used: {key!r}")
-sys.exit(1 if missing or unused else 0)
+sys.exit(1 if missing else 0)
 PY
 echo "all $(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["strings"]))' Resources/Localizable.xcstrings) texts are in the catalog"

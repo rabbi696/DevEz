@@ -56,7 +56,7 @@
         <value>Ask questions, share feedback and see what's coming.</value>
     </data>
     <data name="About_Documentation" xml:space="preserve">
-        <value>Flock documentation</value>
+        <value>DevEz documentation</value>
     </data>
     <data name="About_FoundBug" xml:space="preserve">
         <value>Found a bug?</value>
@@ -74,7 +74,7 @@
         <value>Copyright © Guava s.r.o. Licensed under the AGPL-3.0.</value>
     </data>
     <data name="About_NotInstalledWithSetup" xml:space="preserve">
-        <value>This build of Flock wasn't installed with Flock-Setup.exe. Run `flock uninstall` in a terminal and delete the app's folder.</value>
+        <value>This build of DevEz wasn't installed with DevEz-Setup.exe. Run `flock uninstall` in a terminal and delete the app's folder.</value>
     </data>
     <data name="About_ReportIssue" xml:space="preserve">
         <value>Report an issue</value>
@@ -86,10 +86,10 @@
         <value>Star on GitHub</value>
     </data>
     <data name="About_Support" xml:space="preserve">
-        <value>Support Flock</value>
+        <value>Support DevEz</value>
     </data>
     <data name="About_SupportDescription" xml:space="preserve">
-        <value>Flock is free and open source, forever. Sponsoring helps keep it maintained.</value>
+        <value>DevEz is free and open source, forever. Sponsoring helps keep it maintained.</value>
     </data>
     <data name="About_Tagline" xml:space="preserve">
         <value>A native local development environment for Laravel.</value>
@@ -98,41 +98,41 @@
         <value>Uninstall</value>
     </data>
     <data name="About_UninstallDescription" xml:space="preserve">
-        <value>Stops Flock and removes it from this PC. Your sites, databases and settings are kept.</value>
+        <value>Stops DevEz and removes it from this PC. Your sites, databases and settings are kept.</value>
     </data>
     <data name="About_UninstallDetails" xml:space="preserve">
-        <value>Flock stops and is removed from your PATH, together with its PHP and Node.js versions, certificates, logs and caches. Windows asks for permission to remove the hosts helper and Flock's trusted certificate.</value>
+        <value>DevEz stops and is removed from your PATH, together with its PHP and Node.js versions, certificates, logs and caches. Windows asks for permission to remove the hosts helper and DevEz's trusted certificate.</value>
     </data>
     <data name="About_UninstallFlock" xml:space="preserve">
-        <value>Uninstall Flock</value>
+        <value>Uninstall DevEz</value>
     </data>
     <data name="About_UninstallFlockEllipsis" xml:space="preserve">
-        <value>Uninstall Flock…</value>
+        <value>Uninstall DevEz…</value>
     </data>
     <data name="About_UninstallKeeps" xml:space="preserve">
         <value>Your sites' settings and your PostgreSQL and Redis databases stay in {0}, so reinstalling picks up where you left off — unless you also delete them:</value>
         <comment>{0}: the data folder</comment>
     </data>
     <data name="About_UninstallQuestion" xml:space="preserve">
-        <value>Uninstall Flock?</value>
+        <value>Uninstall DevEz?</value>
     </data>
     <data name="Ai_AddToSettings" xml:space="preserve">
         <value>Add this to the client's MCP settings.</value>
     </data>
     <data name="Ai_AddedOnce" xml:space="preserve">
-        <value>Added once, Flock works in every project. Restart the client, or reload its MCP servers, after adding Flock.</value>
+        <value>Added once, DevEz works in every project. Restart the client, or reload its MCP servers, after adding DevEz.</value>
     </data>
     <data name="Ai_Clients" xml:space="preserve">
         <value>AI clients</value>
     </data>
     <data name="Ai_FlockAdded" xml:space="preserve">
-        <value>Flock is added</value>
+        <value>DevEz is added</value>
     </data>
     <data name="Ai_OtherClients" xml:space="preserve">
         <value>Other clients</value>
     </data>
     <data name="Ai_Subtitle" xml:space="preserve">
-        <value>Let AI agents like Claude Code and Cursor work with Flock: your sites' URLs and PHP versions, logs, dumps and mail, and installing versions and services.</value>
+        <value>Let AI agents like Claude Code and Cursor work with DevEz: your sites' URLs and PHP versions, logs, dumps and mail, and installing versions and services.</value>
     </data>
     <data name="App_CannotShowMessage" xml:space="preserve">
         <value>Can't show this message.</value>
@@ -151,7 +151,7 @@
     </data>
     <data name="App_Conflict_Port" xml:space="preserve">
         <value>port {0} ({1})</value>
-        <comment>{0}: the port, {1}: what Flock needs it for ("HTTP")</comment>
+        <comment>{0}: the port, {1}: what DevEz needs it for ("HTTP")</comment>
     </data>
     <data name="App_Conflict_Quit" xml:space="preserve">
         <value>Quit {0}</value>
@@ -162,8 +162,8 @@
         <comment>{0}: the ports ("port 80 (HTTP) and port 443 (HTTPS)")</comment>
     </data>
     <data name="App_CouldNotBeStopped" xml:space="preserve">
-        <value>Flock could not be stopped</value>
-        <comment>Title of the question asked when quitting Flock couldn't stop it</comment>
+        <value>DevEz could not be stopped</value>
+        <comment>Title of the question asked when quitting DevEz couldn't stop it</comment>
     </data>
     <data name="App_CouldNotOpen" xml:space="preserve">
         <value>Could not open this item.</value>
@@ -175,11 +175,11 @@
         <value>Could not open this link.</value>
     </data>
     <data name="App_CouldNotRelaunch" xml:space="preserve">
-        <value>Could not relaunch Flock: {0}</value>
+        <value>Could not relaunch DevEz: {0}</value>
         <comment>{0}: why</comment>
     </data>
     <data name="App_CouldNotRestart" xml:space="preserve">
-        <value>Could not restart Flock ({0}).</value>
+        <value>Could not restart DevEz ({0}).</value>
         <comment>{0}: the flock executable</comment>
     </data>
     <data name="App_CouldNotReveal" xml:space="preserve">
@@ -190,16 +190,16 @@
         <comment>{0}: the program, {1}: the error</comment>
     </data>
     <data name="App_CouldNotStart" xml:space="preserve">
-        <value>Flock could not start</value>
+        <value>DevEz could not start</value>
     </data>
     <data name="App_CouldNotStartDetails" xml:space="preserve">
         <value>{0}
 
-Details are in %LocalAppData%\Flock\tray.log.</value>
+Details are in %LocalAppData%\DevEz\tray.log.</value>
         <comment>{0}: the error</comment>
     </data>
     <data name="App_CouldNotStop" xml:space="preserve">
-        <value>Could not stop Flock ({0}).</value>
+        <value>Could not stop DevEz ({0}).</value>
         <comment>{0}: the flock executable</comment>
     </data>
     <data name="App_DidNotStart" xml:space="preserve">
@@ -210,14 +210,14 @@ Details are in %LocalAppData%\Flock\tray.log.</value>
         <comment>{0}: the API path</comment>
     </data>
     <data name="App_HttpStatus" xml:space="preserve">
-        <value>Flock answered with HTTP {0}</value>
+        <value>DevEz answered with HTTP {0}</value>
         <comment>{0}: the HTTP status code</comment>
     </data>
     <data name="App_NoWebView" xml:space="preserve">
         <value>Can't show HTML. The Microsoft Edge WebView2 Runtime is missing or failed to start.</value>
     </data>
     <data name="App_NotRunning" xml:space="preserve">
-        <value>Flock is not running</value>
+        <value>DevEz is not running</value>
     </data>
     <data name="App_OutcomeUnknown" xml:space="preserve">
         <value>The connection failed. The change may have completed; refresh its state before retrying.</value>
@@ -225,15 +225,15 @@ Details are in %LocalAppData%\Flock\tray.log.</value>
     <data name="App_QuitAnywayQuestion" xml:space="preserve">
         <value>{0}
 
-Quit the app anyway? Flock keeps running.</value>
-        <comment>{0}: why Flock could not be stopped</comment>
+Quit the app anyway? DevEz keeps running.</value>
+        <comment>{0}: why DevEz could not be stopped</comment>
     </data>
     <data name="App_Stopped" xml:space="preserve">
-        <value>Flock is stopped</value>
-        <comment>Title where a window can't show its content because the user turned Flock off</comment>
+        <value>DevEz is stopped</value>
+        <comment>Title where a window can't show its content because the user turned DevEz off</comment>
     </data>
     <data name="App_Timeout" xml:space="preserve">
-        <value>Flock did not answer {0} {1} in time</value>
+        <value>DevEz did not answer {0} {1} in time</value>
         <comment>{0}: the HTTP method, {1}: the API path</comment>
     </data>
     <data name="App_UnexpectedAnswer" xml:space="preserve">
@@ -269,7 +269,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>(empty)</value>
     </data>
     <data name="Common_FlockNotRunning" xml:space="preserve">
-        <value>Flock is not running</value>
+        <value>DevEz is not running</value>
     </data>
     <data name="Common_Frankenphp" xml:space="preserve">
         <value>FrankenPHP</value>
@@ -391,7 +391,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Try again</value>
     </data>
     <data name="Common_TurnFlockOnOrOff" xml:space="preserve">
-        <value>Turn Flock on or off</value>
+        <value>Turn DevEz on or off</value>
         <comment>Tooltip of the switch that stops or starts the daemon and its services</comment>
     </data>
     <data name="Common_Uninstall" xml:space="preserve">
@@ -552,7 +552,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Start Capturing</value>
     </data>
     <data name="Dumps_Subtitle" xml:space="preserve">
-        <value>Send dump() and dd() output to Flock instead of the page or terminal — no changes to your projects.</value>
+        <value>Send dump() and dd() output to DevEz instead of the page or terminal — no changes to your projects.</value>
     </data>
     <data name="Dumps_Timeline_Job" xml:space="preserve">
         <value>Job</value>
@@ -577,13 +577,13 @@ Quit the app anyway? Flock keeps running.</value>
         <value>App language</value>
     </data>
     <data name="General_AppLanguageDescription" xml:space="preserve">
-        <value>The language of Flock's windows, menus and notifications.</value>
+        <value>The language of DevEz's windows, menus and notifications.</value>
     </data>
     <data name="General_Beta" xml:space="preserve">
         <value>Beta versions</value>
     </data>
     <data name="General_BetaDescription" xml:space="preserve">
-        <value>Get new versions of Flock, PHP and services earlier, including pre-releases. They may not work yet.</value>
+        <value>Get new versions of DevEz, PHP and services earlier, including pre-releases. They may not work yet.</value>
     </data>
     <data name="General_CheckForUpdates" xml:space="preserve">
         <value>Check for Updates</value>
@@ -609,7 +609,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: why the DNS server doesn't get the lookups (from the daemon)</comment>
     </data>
     <data name="General_DomainWildcard" xml:space="preserve">
-        <value>Every name, any subdomain included, is resolved by Flock's DNS server. Site domains are also in the hosts file.</value>
+        <value>Every name, any subdomain included, is resolved by DevEz's DNS server. Site domains are also in the hosts file.</value>
     </data>
     <data name="General_Experimental" xml:space="preserve">
         <value>Experimental channel: packages that aren't released yet are offered. `flock channel stable` switches back.</value>
@@ -621,7 +621,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Language</value>
     </data>
     <data name="General_LanguageRestartNote" xml:space="preserve">
-        <value>Flock uses the new language after it restarts.</value>
+        <value>DevEz uses the new language after it restarts.</value>
     </data>
     <data name="General_LanguageSystem" xml:space="preserve">
         <value>System default</value>
@@ -633,10 +633,10 @@ Quit the app anyway? Flock keeps running.</value>
         <value>No project folders</value>
     </data>
     <data name="General_OpenAtSignIn" xml:space="preserve">
-        <value>Open Flock at sign-in</value>
+        <value>Open DevEz at sign-in</value>
     </data>
     <data name="General_OpenAtSignInDescription" xml:space="preserve">
-        <value>Shows the Flock icon in the notification area when you sign in. The daemon itself always starts at sign-in.</value>
+        <value>Shows the DevEz icon in the notification area when you sign in. The daemon itself always starts at sign-in.</value>
     </data>
     <data name="General_Pid" xml:space="preserve">
         <value>pid {0}</value>
@@ -657,7 +657,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the TLD ("test")</comment>
     </data>
     <data name="General_RelaunchFlock" xml:space="preserve">
-        <value>Relaunch Flock</value>
+        <value>Relaunch DevEz</value>
         <comment>Restarts only the app, the daemon keeps running</comment>
     </data>
     <data name="General_ReleaseNotes" xml:space="preserve">
@@ -689,7 +689,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Status</value>
     </data>
     <data name="General_Subtitle" xml:space="preserve">
-        <value>The Flock daemon runs your sites, PHP and services in the background.</value>
+        <value>The DevEz daemon runs your sites, PHP and services in the background.</value>
     </data>
     <data name="General_Title" xml:space="preserve">
         <value>General</value>
@@ -723,7 +723,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the name and version ("PHP 8.4")</comment>
     </data>
     <data name="Links_Install_InstallMessage" xml:space="preserve">
-        <value>A link asked Flock to install {0} {1}. {2}</value>
+        <value>A link asked DevEz to install {0} {1}. {2}</value>
         <comment>{0}: the name, {1}: the version, {2}: what it is for</comment>
     </data>
     <data name="Links_Install_InstallTitle" xml:space="preserve">
@@ -739,10 +739,10 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the name and version ("PHP 8.4")</comment>
     </data>
     <data name="Links_Install_NewerFlock" xml:space="preserve">
-        <value>The link may be meant for a newer Flock. Update Flock, then try again.</value>
+        <value>The link may be meant for a newer DevEz. Update DevEz, then try again.</value>
     </data>
     <data name="Links_Install_NoBuild" xml:space="preserve">
-        <value>There's no build of it for this computer, or the link is meant for a newer Flock.</value>
+        <value>There's no build of it for this computer, or the link is meant for a newer DevEz.</value>
     </data>
     <data name="Links_Install_PurposeNode" xml:space="preserve">
         <value>Projects that use it get node, npm and npx as soon as it's installed.</value>
@@ -754,14 +754,14 @@ Quit the app anyway? Flock keeps running.</value>
         <value>It runs on 127.0.0.1 for your sites.</value>
     </data>
     <data name="Links_Install_UnavailableMessage" xml:space="preserve">
-        <value>Flock can't run it on this platform.</value>
+        <value>DevEz can't run it on this platform.</value>
     </data>
     <data name="Links_Install_UnavailableTitle" xml:space="preserve">
         <value>{0} isn't available on this computer</value>
         <comment>{0}: the service</comment>
     </data>
     <data name="Links_Install_UnknownTitle" xml:space="preserve">
-        <value>Flock doesn't offer {0}</value>
+        <value>DevEz doesn't offer {0}</value>
         <comment>{0}: the service, with the version when the link names one</comment>
     </data>
     <data name="Links_Secure_AlreadySecuredMessage" xml:space="preserve">
@@ -773,7 +773,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Links_Secure_SecureMessage" xml:space="preserve">
-        <value>A link asked Flock to secure {0}. It gets a certificate this computer already trusts.</value>
+        <value>A link asked DevEz to secure {0}. It gets a certificate this computer already trusts.</value>
         <comment>{0}: the site's domain</comment>
     </data>
     <data name="Links_Secure_SecureTitle" xml:space="preserve">
@@ -784,7 +784,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Add the site in Settings → Sites first.</value>
     </data>
     <data name="Links_Secure_UnknownTitle" xml:space="preserve">
-        <value>Flock has no site called {0}</value>
+        <value>DevEz has no site called {0}</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Logs_AutoRefresh" xml:space="preserve">
@@ -930,7 +930,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>SMTP server</value>
     </data>
     <data name="Mail_Subtitle" xml:space="preserve">
-        <value>Flock catches every email your apps send — nothing leaves your PC.</value>
+        <value>DevEz catches every email your apps send — nothing leaves your PC.</value>
     </data>
     <data name="Mail_UsernameInbox" xml:space="preserve">
         <value>MAIL_USERNAME picks the inbox, so every project gets its own.</value>
@@ -945,7 +945,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Dumps</value>
     </data>
     <data name="Menu_Failure" xml:space="preserve">
-        <value>The Flock notification icon could not complete {0}.</value>
+        <value>The DevEz notification icon could not complete {0}.</value>
         <comment>{0}: the operation that failed, an identifier ("tray menu")</comment>
     </data>
     <data name="Menu_HideWorktrees" xml:space="preserve">
@@ -962,19 +962,19 @@ Quit the app anyway? Flock keeps running.</value>
         <value>No sites yet — run `flock link` or `flock park`, or add a site in Settings.</value>
     </data>
     <data name="Menu_NotSetUp" xml:space="preserve">
-        <value>Flock isn't set up for this user yet.</value>
+        <value>DevEz isn't set up for this user yet.</value>
     </data>
     <data name="Menu_OpenFlock" xml:space="preserve">
-        <value>Open Flock</value>
+        <value>Open DevEz</value>
     </data>
     <data name="Menu_QuitFlock" xml:space="preserve">
-        <value>Quit Flock</value>
+        <value>Quit DevEz</value>
     </data>
     <data name="Menu_Restart" xml:space="preserve">
         <value>Restart</value>
     </data>
     <data name="Menu_RestartFlock" xml:space="preserve">
-        <value>Restart Flock</value>
+        <value>Restart DevEz</value>
         <comment>Restarts the daemon and its services</comment>
     </data>
     <data name="Menu_Restarted" xml:space="preserve">
@@ -982,7 +982,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: how often</comment>
     </data>
     <data name="Menu_SetUpFlock" xml:space="preserve">
-        <value>Set Up Flock…</value>
+        <value>Set Up DevEz…</value>
     </data>
     <data name="Menu_Settings" xml:space="preserve">
         <value>Settings…</value>
@@ -1001,7 +1001,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>site domains only</value>
     </data>
     <data name="Menu_StartFlock" xml:space="preserve">
-        <value>Start Flock</value>
+        <value>Start DevEz</value>
     </data>
     <data name="Menu_Status_NeedsAttention" xml:space="preserve">
         <value>Needs attention</value>
@@ -1017,14 +1017,14 @@ Quit the app anyway? Flock keeps running.</value>
     </data>
     <data name="Menu_Status_Stopped" xml:space="preserve">
         <value>Stopped</value>
-        <comment>Flock's state after the user turned it off (the switch, Quit or `flock stop`)</comment>
+        <comment>DevEz's state after the user turned it off (the switch, Quit or `flock stop`)</comment>
     </data>
     <data name="Menu_Status_Updating" xml:space="preserve">
         <value>Updating…</value>
     </data>
     <data name="Menu_StopFlock" xml:space="preserve">
-        <value>Stop Flock</value>
-        <comment>Stops the daemon and its services until Flock is started again</comment>
+        <value>Stop DevEz</value>
+        <comment>Stops the daemon and its services until DevEz is started again</comment>
     </data>
     <data name="Menu_Stopped" xml:space="preserve">
         <value>stopped</value>
@@ -1033,7 +1033,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>up</value>
     </data>
     <data name="Menu_UpdateAvailable" xml:space="preserve">
-        <value>Flock {0} is available</value>
+        <value>DevEz {0} is available</value>
         <comment>{0}: the version</comment>
     </data>
     <data name="Menu_UpdateTo" xml:space="preserve">
@@ -1041,7 +1041,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the version</comment>
     </data>
     <data name="Menu_Updating" xml:space="preserve">
-        <value>Updating Flock…</value>
+        <value>Updating DevEz…</value>
     </data>
     <data name="Menu_VersionOnPort" xml:space="preserve">
         <value>{0} on 127.0.0.1:{1}</value>
@@ -1110,7 +1110,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Also delete its data</value>
     </data>
     <data name="Services_CannotRunOnWindows" xml:space="preserve">
-        <value>Flock can't run {0} on Windows.</value>
+        <value>DevEz can't run {0} on Windows.</value>
         <comment>{0}: the service</comment>
     </data>
     <data name="Services_Catalog_NoLongerInstalled" xml:space="preserve">
@@ -1165,7 +1165,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Connection</value>
     </data>
     <data name="Services_DaemonDoesNotOffer" xml:space="preserve">
-        <value>This Flock daemon doesn't offer {0}. Update Flock, then try again.</value>
+        <value>This DevEz daemon doesn't offer {0}. Update DevEz, then try again.</value>
         <comment>{0}: the service</comment>
     </data>
     <data name="Services_DataComesBack" xml:space="preserve">
@@ -1197,13 +1197,13 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Downloads the newest release.</value>
     </data>
     <data name="Services_FilterTooltip" xml:space="preserve">
-        <value>Show only installed services, or every service Flock offers</value>
+        <value>Show only installed services, or every service DevEz offers</value>
     </data>
     <data name="Services_HostsInstalled" xml:space="preserve">
-        <value>The Flock hosts helper writes every site's domain and added domains into the hosts file.</value>
+        <value>The DevEz hosts helper writes every site's domain and added domains into the hosts file.</value>
     </data>
     <data name="Services_HostsMissing" xml:space="preserve">
-        <value>The hosts helper is not installed, so site domains use Flock's DNS rule instead.</value>
+        <value>The hosts helper is not installed, so site domains use DevEz's DNS rule instead.</value>
     </data>
     <data name="Services_InstallEllipsis" xml:space="preserve">
         <value>Install…</value>
@@ -1250,13 +1250,13 @@ Quit the app anyway? Flock keeps running.</value>
         <value>It holds no data.</value>
     </data>
     <data name="Services_NoDetails" xml:space="preserve">
-        <value>Flock reported no details; the log may tell more.</value>
+        <value>DevEz reported no details; the log may tell more.</value>
     </data>
     <data name="Services_NoServices" xml:space="preserve">
         <value>No services</value>
     </data>
     <data name="Services_NoVersions" xml:space="preserve">
-        <value>Flock offers no {0} versions for this computer.</value>
+        <value>DevEz offers no {0} versions for this computer.</value>
         <comment>{0}: the service</comment>
     </data>
     <data name="Services_NotOnThisComputer" xml:space="preserve">
@@ -1277,7 +1277,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the port</comment>
     </data>
     <data name="Services_PortTaken" xml:space="preserve">
-        <value>Port {0} is taken, so Flock suggests {1}.</value>
+        <value>Port {0} is taken, so DevEz suggests {1}.</value>
         <comment>{0}: the usual port, {1}: the suggested port</comment>
     </data>
     <data name="Services_PortTitle" xml:space="preserve">
@@ -1292,7 +1292,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: their size</comment>
     </data>
     <data name="Services_Postgres_ClientTools" xml:space="preserve">
-        <value>psql, pg_dump and the other command-line tools come with PostgreSQL. In a terminal, Flock uses those of the newest installed version, which work with every version above and with remote servers.</value>
+        <value>psql, pg_dump and the other command-line tools come with PostgreSQL. In a terminal, DevEz uses those of the newest installed version, which work with every version above and with remote servers.</value>
     </data>
     <data name="Services_Postgres_CreatingCluster" xml:space="preserve">
         <value>Downloading and creating the database cluster…</value>
@@ -1372,7 +1372,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: why (from the manifest)</comment>
     </data>
     <data name="Services_Postgres_WithdrawnTooltip" xml:space="preserve">
-        <value>Flock replaces it as soon as a fixed build is published.</value>
+        <value>DevEz replaces it as soon as a fixed build is published.</value>
     </data>
     <data name="Services_Reinstall" xml:space="preserve">
         <value>Reinstall {0}</value>
@@ -1514,7 +1514,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Sites don't open while the web server is down. Its log may tell why; `flock restart` starts it again.</value>
     </data>
     <data name="Services_WebRunning" xml:space="preserve">
-        <value>Caddy serves every site over HTTPS (https://app.{0}) with certificates from Flock's local certificate authority, which `flock install` trusts.</value>
+        <value>Caddy serves every site over HTTPS (https://app.{0}) with certificates from DevEz's local certificate authority, which `flock install` trusts.</value>
         <comment>{0}: the TLD</comment>
     </data>
     <data name="Services_Withdrawn" xml:space="preserve">
@@ -1522,7 +1522,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: why (from the manifest)</comment>
     </data>
     <data name="Services_WithdrawnTooltip" xml:space="preserve">
-        <value>This build was withdrawn. Flock replaces it as soon as a fixed build is published.</value>
+        <value>This build was withdrawn. DevEz replaces it as soon as a fixed build is published.</value>
     </data>
     <data name="Services_WithdrawnUpdate" xml:space="preserve">
         <value>Withdrawn: {0} — update to replace it</value>
@@ -1568,10 +1568,10 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Preference save canceled.</value>
     </data>
     <data name="Settings_StartDaemonToChange" xml:space="preserve">
-        <value>Start Flock to change its settings.</value>
+        <value>Start DevEz to change its settings.</value>
     </data>
     <data name="Settings_WindowTitle" xml:space="preserve">
-        <value>Flock Settings</value>
+        <value>DevEz Settings</value>
     </data>
     <data name="Setup_AdminPrompt" xml:space="preserve">
         <value>Windows asks for administrator permission in a moment.</value>
@@ -1580,7 +1580,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Runs in the background</value>
     </data>
     <data name="Setup_BackgroundDescription" xml:space="preserve">
-        <value>The Flock daemon serves your sites and services, and starts whenever you sign in.</value>
+        <value>The DevEz daemon serves your sites and services, and starts whenever you sign in.</value>
     </data>
     <data name="Setup_BothInstalled" xml:space="preserve">
         <value>{0} and {1} are installed</value>
@@ -1590,7 +1590,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Check again</value>
     </data>
     <data name="Setup_CheckingPorts" xml:space="preserve">
-        <value>Checking Flock's ports…</value>
+        <value>Checking DevEz's ports…</value>
     </data>
     <data name="Setup_CouldNotChangeStartup" xml:space="preserve">
         <value>Could not change the startup setting: {0}. Settings → General has it too.</value>
@@ -1605,7 +1605,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: PHP or Node.js with its version, {1}: why, {2}: the Settings pane</comment>
     </data>
     <data name="Setup_Declined" xml:space="preserve">
-        <value>Windows' permission prompt was declined. Flock runs, but *.test sites won't resolve and HTTPS isn't trusted until you allow it.</value>
+        <value>Windows' permission prompt was declined. DevEz runs, but *.test sites won't resolve and HTTPS isn't trusted until you allow it.</value>
     </data>
     <data name="Setup_DidNotFinish" xml:space="preserve">
         <value>Setup didn't finish</value>
@@ -1614,11 +1614,11 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Something went wrong. The output below says what; you can try again.</value>
     </data>
     <data name="Setup_InstalledWhenDownloadable" xml:space="preserve">
-        <value>{0} is installed as soon as Flock can download it.</value>
+        <value>{0} is installed as soon as DevEz can download it.</value>
         <comment>{0}: PHP or Node.js with its version</comment>
     </data>
     <data name="Setup_InstalledWhenDownloadableBoth" xml:space="preserve">
-        <value>{0} are installed as soon as Flock can download them.</value>
+        <value>{0} are installed as soon as DevEz can download them.</value>
         <comment>{0}: "PHP 8.5 and Node.js 24"</comment>
     </data>
     <data name="Setup_Installing" xml:space="preserve">
@@ -1626,7 +1626,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: what is installed</comment>
     </data>
     <data name="Setup_Intro" xml:space="preserve">
-        <value>Flock runs your Laravel sites, PHP, mail and databases on this PC. Setting it up takes a moment:</value>
+        <value>DevEz runs your Laravel sites, PHP, mail and databases on this PC. Setting it up takes a moment:</value>
     </data>
     <data name="Setup_LinkProject" xml:space="preserve">
         <value>Link a project</value>
@@ -1644,13 +1644,13 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Next steps</value>
     </data>
     <data name="Setup_NoBundledCli" xml:space="preserve">
-        <value>This build of Flock has no bundled CLI — run `flock install` in a terminal.</value>
+        <value>This build of DevEz has no bundled CLI — run `flock install` in a terminal.</value>
     </data>
     <data name="Setup_NotNow" xml:space="preserve">
         <value>Not now</value>
     </data>
     <data name="Setup_OpenAtSignIn" xml:space="preserve">
-        <value>Open Flock when I sign in</value>
+        <value>Open DevEz when I sign in</value>
     </data>
     <data name="Setup_OpenSettings" xml:space="preserve">
         <value>Open Settings</value>
@@ -1659,32 +1659,32 @@ Quit the app anyway? Flock keeps running.</value>
         <value>PHP and Node.js</value>
     </data>
     <data name="Setup_PhpAndNodeDescription" xml:space="preserve">
-        <value>Flock installs the newest PHP and Node.js LTS as the defaults. Settings → PHP and Node install other versions.</value>
+        <value>DevEz installs the newest PHP and Node.js LTS as the defaults. Settings → PHP and Node install other versions.</value>
     </data>
     <data name="Setup_QuitOthers" xml:space="preserve">
         <value>Quit other local environments first</value>
     </data>
     <data name="Setup_QuitOthersDescription" xml:space="preserve">
-        <value>Flock needs these ports for itself, but other programs use them. Running both would leave neither working.</value>
+        <value>DevEz needs these ports for itself, but other programs use them. Running both would leave neither working.</value>
     </data>
     <data name="Setup_Ready" xml:space="preserve">
-        <value>Flock is ready</value>
+        <value>DevEz is ready</value>
     </data>
     <data name="Setup_SetUpFlock" xml:space="preserve">
-        <value>Set up Flock</value>
+        <value>Set up DevEz</value>
     </data>
     <data name="Setup_SettingUp" xml:space="preserve">
-        <value>Setting up Flock…</value>
+        <value>Setting up DevEz…</value>
     </data>
     <data name="Setup_Star" xml:space="preserve">
-        <value>Flock is free and open source. If you like it, [a star on GitHub](https://github.com/flock-php/flock) helps others find it.</value>
+        <value>DevEz is free and open source. If you like it, [a star on GitHub](https://github.com/rabbi696/DevEz) helps others find it.</value>
         <comment>Keep the Markdown link: [label](url)</comment>
     </data>
     <data name="Setup_Terminal" xml:space="preserve">
         <value>Terminal</value>
     </data>
     <data name="Setup_TerminalDescription" xml:space="preserve">
-        <value>Flock's versions come first on your PATH. Open a new terminal after setup.</value>
+        <value>DevEz's versions come first on your PATH. Open a new terminal after setup.</value>
     </data>
     <data name="Setup_TerminalTitle" xml:space="preserve">
         <value>php, composer and node in your terminal</value>
@@ -1693,7 +1693,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Trusted HTTPS</value>
     </data>
     <data name="Setup_TrustedHttpsDescription" xml:space="preserve">
-        <value>Windows asks once for administrator permission: for the small service that adds your sites to the hosts file, and to trust Flock's certificate.</value>
+        <value>Windows asks once for administrator permission: for the small service that adds your sites to the hosts file, and to trust DevEz's certificate.</value>
     </data>
     <data name="Setup_TrustedHttpsTitle" xml:space="preserve">
         <value>*.test sites with trusted HTTPS</value>
@@ -1715,7 +1715,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Warning</value>
     </data>
     <data name="Setup_Welcome" xml:space="preserve">
-        <value>Welcome to Flock</value>
+        <value>Welcome to DevEz</value>
     </data>
     <data name="Sites_AddDomain" xml:space="preserve">
         <value>Add Domain…</value>
@@ -1760,11 +1760,11 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Domain</value>
     </data>
     <data name="Sites_AddSiteHelp" xml:space="preserve">
-        <value>Flock serves it as {0}, or as a domain of your choosing, like {1}.</value>
+        <value>DevEz serves it as {0}, or as a domain of your choosing, like {1}.</value>
         <comment>{0}: the domain the folder gets by default, {1}: an example of another domain</comment>
     </data>
     <data name="Sites_AddSiteServedAs" xml:space="preserve">
-        <value>Flock serves it as {0}.</value>
+        <value>DevEz serves it as {0}.</value>
         <comment>{0}: the domain typed</comment>
     </data>
     <data name="Sites_AddSiteTitle" xml:space="preserve">
@@ -1779,27 +1779,27 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the domain</comment>
     </data>
     <data name="Sites_BoostAdd" xml:space="preserve">
-        <value>Add Flock to its guidelines…</value>
+        <value>Add DevEz to its guidelines…</value>
     </data>
     <data name="Sites_BoostAddQuestion" xml:space="preserve">
-        <value>Add Flock to {0}'s Boost guidelines?</value>
+        <value>Add DevEz to {0}'s Boost guidelines?</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Sites_BoostDetails" xml:space="preserve">
-        <value>Writes .ai\guidelines\flock.md in {0} and runs php artisan boost:update, so AI agents know Flock serves the app and picks its PHP version. Commit it with the rest of .ai\guidelines. This changes files in your project.</value>
+        <value>Writes .ai\guidelines\flock.md in {0} and runs php artisan boost:update, so AI agents know DevEz serves the app and picks its PHP version. Commit it with the rest of .ai\guidelines. This changes files in your project.</value>
         <comment>{0}: the project folder</comment>
     </data>
     <data name="Sites_BoostMissing" xml:space="preserve">
-        <value>The project uses Laravel Boost. Adding Flock to its guidelines tells AI agents that Flock serves the app and picks its PHP version.</value>
+        <value>The project uses Laravel Boost. Adding DevEz to its guidelines tells AI agents that DevEz serves the app and picks its PHP version.</value>
     </data>
     <data name="Sites_BoostOutdated" xml:space="preserve">
-        <value>Flock's guideline in the project's Boost guidelines is outdated.</value>
+        <value>DevEz's guideline in the project's Boost guidelines is outdated.</value>
     </data>
     <data name="Sites_BoostUpdate" xml:space="preserve">
         <value>Update it…</value>
     </data>
     <data name="Sites_BoostUpdateQuestion" xml:space="preserve">
-        <value>Update Flock's guideline in {0}?</value>
+        <value>Update DevEz's guideline in {0}?</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Sites_Change" xml:space="preserve">
@@ -1853,10 +1853,10 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>Heading: a Node.js site's dev server</comment>
     </data>
     <data name="Sites_DevServerFirstVisit" xml:space="preserve">
-        <value>Flock starts the dev server on the site's first visit.</value>
+        <value>DevEz starts the dev server on the site's first visit.</value>
     </data>
     <data name="Sites_DevServerFootnote" xml:space="preserve">
-        <value>Flock runs the project's dev script with its Node.js version when the site is visited, and stops it after 30 minutes without visits.</value>
+        <value>DevEz runs the project's dev script with its Node.js version when the site is visited, and stops it after 30 minutes without visits.</value>
     </data>
     <data name="Sites_DocumentRoot" xml:space="preserve">
         <value>Document root</value>
@@ -1875,7 +1875,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Extension request canceled.</value>
     </data>
     <data name="Sites_ExtensionMissing" xml:space="preserve">
-        <value>Flock's PHP {0} doesn't include it</value>
+        <value>DevEz's PHP {0} doesn't include it</value>
         <comment>{0}: PHP version</comment>
     </data>
     <data name="Sites_ExtensionRequiredBy" xml:space="preserve">
@@ -1957,7 +1957,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Pin versions and the document root to the project</value>
     </data>
     <data name="Sites_PinNodeDetails" xml:space="preserve">
-        <value>Writes {0} to {1} in {2}. Commit it, and Flock, nvm and other Node tools use Node {0} for this project.</value>
+        <value>Writes {0} to {1} in {2}. Commit it, and DevEz, nvm and other Node tools use Node {0} for this project.</value>
         <comment>{0}: major version, {1}: the file, {2}: the project folder</comment>
     </data>
     <data name="Sites_PinNodeItem" xml:space="preserve">
@@ -1969,7 +1969,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: version, {1}: the site</comment>
     </data>
     <data name="Sites_PinPhpDetails" xml:space="preserve">
-        <value>Writes php={0} to .flockrc in {1}. Commit it, and everyone using Flock on this project gets PHP {0}.</value>
+        <value>Writes php={0} to .flockrc in {1}. Commit it, and everyone using DevEz on this project gets PHP {0}.</value>
         <comment>{0}: version, {1}: the project folder</comment>
     </data>
     <data name="Sites_PinPhpItem" xml:space="preserve">
@@ -1981,7 +1981,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: version, {1}: the site</comment>
     </data>
     <data name="Sites_PinRootDetails" xml:space="preserve">
-        <value>Writes root={0} to .flockrc in {1}. Commit it, and everyone using Flock on this project serves it from {2}.</value>
+        <value>Writes root={0} to .flockrc in {1}. Commit it, and everyone using DevEz on this project serves it from {2}.</value>
         <comment>{0}: the folder as written, {1}: the project folder, {2}: the folder as shown</comment>
     </data>
     <data name="Sites_PinRootItem" xml:space="preserve">
@@ -2006,7 +2006,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the domain</comment>
     </data>
     <data name="Sites_ProxyFootnoteNoCommands" xml:space="preserve">
-        <value>Every request passes to the upstream with its Host header, WebSocket upgrades (hot reload) included. Flock doesn't start the server, so start it as usual, or give it commands below. Until it answers, {0} shows a page saying so.</value>
+        <value>Every request passes to the upstream with its Host header, WebSocket upgrades (hot reload) included. DevEz doesn't start the server, so start it as usual, or give it commands below. Until it answers, {0} shows a page saying so.</value>
         <comment>{0}: the domain</comment>
     </data>
     <data name="Sites_ProxyName" xml:space="preserve">
@@ -2020,7 +2020,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the proxy</comment>
     </data>
     <data name="Sites_Proxy_CommandHelp" xml:space="preserve">
-        <value>Flock runs the start command when you click Start and shows its output. For a command that starts the server in the background, like docker compose up -d, add the command that stops it.</value>
+        <value>DevEz runs the start command when you click Start and shows its output. For a command that starts the server in the background, like docker compose up -d, add the command that stops it.</value>
     </data>
     <data name="Sites_Proxy_Commands" xml:space="preserve">
         <value>Commands</value>
@@ -2063,7 +2063,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Remove proxy</value>
     </data>
     <data name="Sites_RemoveProxyDetails" xml:space="preserve">
-        <value>Flock stops serving {0}. The server at {1} keeps running.</value>
+        <value>DevEz stops serving {0}. The server at {1} keeps running.</value>
         <comment>{0}: the domain, {1}: the upstream</comment>
     </data>
     <data name="Sites_RemoveSite" xml:space="preserve">
@@ -2091,11 +2091,11 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>Above the lines to add to the project's .env file</comment>
     </data>
     <data name="Sites_Reverb_Explanation" xml:space="preserve">
-        <value>Flock runs php artisan reverb:start for the site. Browsers reach it at {0}, with no port or certificate of its own.</value>
+        <value>DevEz runs php artisan reverb:start for the site. Browsers reach it at {0}, with no port or certificate of its own.</value>
         <comment>{0}: the WebSocket address, e.g. wss://app.test/app</comment>
     </data>
     <data name="Sites_Reverb_Footnote" xml:space="preserve">
-        <value>WebSocket connections under /app and Laravel's broadcasts under /apps go to Reverb; every other request stays the app's. Flock doesn't change the project's .env. Rebuild the front end after changing it.</value>
+        <value>WebSocket connections under /app and Laravel's broadcasts under /apps go to Reverb; every other request stays the app's. DevEz doesn't change the project's .env. Rebuild the front end after changing it.</value>
         <comment>/app and /apps are paths of the site's address</comment>
     </data>
     <data name="Sites_Reverb_Install" xml:space="preserve">
@@ -2106,7 +2106,7 @@ Quit the app anyway? Flock keeps running.</value>
     </data>
     <data name="Sites_Reverb_Run" xml:space="preserve">
         <value>Run Reverb</value>
-        <comment>A switch: Flock runs the site's Laravel Reverb server</comment>
+        <comment>A switch: DevEz runs the site's Laravel Reverb server</comment>
     </data>
     <data name="Sites_Reverb_RunningAt" xml:space="preserve">
         <value>Running at {0}</value>
@@ -2130,10 +2130,10 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Automatic (none found)</value>
     </data>
     <data name="Sites_RootDefault" xml:space="preserve">
-        <value>Flock serves the first of public\, www\, web\ and webroot\ with an index.php, else the project folder.</value>
+        <value>DevEz serves the first of public\, www\, web\ and webroot\ with an index.php, else the project folder.</value>
     </data>
     <data name="Sites_RootFootnote" xml:space="preserve">
-        <value>The folder Flock serves the site from. One picked here applies on this machine only; pin it (…) to write it into .flockrc for everyone.</value>
+        <value>The folder DevEz serves the site from. One picked here applies on this machine only; pin it (…) to write it into .flockrc for everyone.</value>
     </data>
     <data name="Sites_RootIsolated" xml:space="preserve">
         <value>{0} is set for this site on this machine.</value>
@@ -2144,11 +2144,11 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the configured folder</comment>
     </data>
     <data name="Sites_RootNoIndex" xml:space="preserve">
-        <value>{0} has no index.php or index.html, so Flock shows a page instead of the site until it does.</value>
+        <value>{0} has no index.php or index.html, so DevEz shows a page instead of the site until it does.</value>
         <comment>{0}: the folder</comment>
     </data>
     <data name="Sites_RootNotFound" xml:space="preserve">
-        <value>No public\, www\, web\ or webroot\ with an index.php was found, so Flock shows a page instead of the site. Choose the folder with the app's index.php.</value>
+        <value>No public\, www\, web\ or webroot\ with an index.php was found, so DevEz shows a page instead of the site. Choose the folder with the app's index.php.</value>
     </data>
     <data name="Sites_RootPinned" xml:space="preserve">
         <value>The project sets {0} in .flockrc.</value>
@@ -2316,7 +2316,7 @@ Quit the app anyway? Flock keeps running.</value>
         <value>Unpin</value>
     </data>
     <data name="Sites_UnpinNodeDetails" xml:space="preserve">
-        <value>Removes the Node.js version from .flockrc and deletes .nvmrc / .node-version in {0}. The site then uses Flock's default Node.js.</value>
+        <value>Removes the Node.js version from .flockrc and deletes .nvmrc / .node-version in {0}. The site then uses DevEz's default Node.js.</value>
         <comment>{0}: the project folder</comment>
     </data>
     <data name="Sites_UnpinNodeItem" xml:space="preserve">
@@ -2328,7 +2328,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Sites_UnpinPhpDetails" xml:space="preserve">
-        <value>Removes the PHP version from {0}. The site then uses Flock's default PHP.</value>
+        <value>Removes the PHP version from {0}. The site then uses DevEz's default PHP.</value>
         <comment>{0}: the file</comment>
     </data>
     <data name="Sites_UnpinPhpItem" xml:space="preserve">
@@ -2340,7 +2340,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Sites_UnpinRootDetails" xml:space="preserve">
-        <value>Removes root= from .flockrc in {0}. Flock then finds the document root itself.</value>
+        <value>Removes root= from .flockrc in {0}. DevEz then finds the document root itself.</value>
         <comment>{0}: the project folder</comment>
     </data>
     <data name="Sites_UnpinRootItem" xml:space="preserve">
@@ -2376,7 +2376,7 @@ Quit the app anyway? Flock keeps running.</value>
         <comment>{0}: a file (.flockrc), {1}: what it sets ("PHP 8.4")</comment>
     </data>
     <data name="Sites_VersionDefault" xml:space="preserve">
-        <value>The site follows Flock's default {0} version.</value>
+        <value>The site follows DevEz's default {0} version.</value>
         <comment>{0}: PHP or Node</comment>
     </data>
     <data name="Sites_VersionIsolated" xml:space="preserve">
@@ -2401,12 +2401,12 @@ Quit the app anyway? Flock keeps running.</value>
         <value>The download doesn't match its checksum.</value>
     </data>
     <data name="Updates_CouldNotUpdate" xml:space="preserve">
-        <value>Flock could not update</value>
+        <value>DevEz could not update</value>
     </data>
     <data name="Updates_CouldNotUpdateDetails" xml:space="preserve">
         <value>{0}
 
-You can run `flock install` in a terminal, or reinstall Flock.</value>
+You can run `flock install` in a terminal, or reinstall DevEz.</value>
         <comment>{0}: the output of flock install</comment>
     </data>
     <data name="Updates_Downloading" xml:space="preserve">
@@ -2414,7 +2414,7 @@ You can run `flock install` in a terminal, or reinstall Flock.</value>
         <comment>{0}: progress</comment>
     </data>
     <data name="Updates_FileAccess" xml:space="preserve">
-        <value>Flock could not access the update file.</value>
+        <value>DevEz could not access the update file.</value>
     </data>
     <data name="Updates_InstallerNotStarted" xml:space="preserve">
         <value>The verified installer could not be started.</value>
@@ -2574,14 +2574,14 @@ You can run `flock install` in a terminal, or reinstall Flock.</value>
         <comment>{0}: the site's domain</comment>
     </data>
     <data name="Worktrees_GiveCopyDetails" xml:space="preserve">
-        <value>Flock copies the site's database and runs the branch's new migrations on it.</value>
+        <value>DevEz copies the site's database and runs the branch's new migrations on it.</value>
     </data>
     <data name="Worktrees_GiveCopyQuestion" xml:space="preserve">
         <value>Give {0} a copy of {1}'s database?</value>
         <comment>{0}: the worktree, {1}: the site</comment>
     </data>
     <data name="Worktrees_GiveFreshDetails" xml:space="preserve">
-        <value>Flock creates an empty database and runs the migrations.</value>
+        <value>DevEz creates an empty database and runs the migrations.</value>
     </data>
     <data name="Worktrees_GiveFreshQuestion" xml:space="preserve">
         <value>Give {0} an empty database?</value>
@@ -2610,7 +2610,7 @@ You can run `flock install` in a terminal, or reinstall Flock.</value>
         <value>No log yet.</value>
     </data>
     <data name="Worktrees_Job_NoPath" xml:space="preserve">
-        <value>Flock didn't say where the worktree is.</value>
+        <value>DevEz didn't say where the worktree is.</value>
     </data>
     <data name="Worktrees_Job_Ready" xml:space="preserve">
         <value>Ready</value>
@@ -2660,15 +2660,15 @@ You can run `flock install` in a terminal, or reinstall Flock.</value>
         <comment>{0}: the branch</comment>
     </data>
     <data name="Worktrees_New_ExplainExisting" xml:space="preserve">
-        <value>{0} exists, so the worktree checks it out. Flock creates it next to {1}, sets it up and serves it at {2}.</value>
+        <value>{0} exists, so the worktree checks it out. DevEz creates it next to {1}, sets it up and serves it at {2}.</value>
         <comment>{0}: the branch, {1}: the site, {2}: the address</comment>
     </data>
     <data name="Worktrees_New_ExplainNew" xml:space="preserve">
-        <value>Flock creates the worktree next to {0} on the new branch {1}, sets it up and serves it at {2}.</value>
+        <value>DevEz creates the worktree next to {0} on the new branch {1}, sets it up and serves it at {2}.</value>
         <comment>{1}: the branch, {0}: the site, {2}: the address</comment>
     </data>
     <data name="Worktrees_New_ExplainUnnamed" xml:space="preserve">
-        <value>Flock creates the worktree next to {0} on a new branch with a name of its own, sets it up and serves it at its own address.</value>
+        <value>DevEz creates the worktree next to {0} on a new branch with a name of its own, sets it up and serves it at its own address.</value>
         <comment>{0}: the site</comment>
     </data>
     <data name="Worktrees_New_StartFrom" xml:space="preserve">
@@ -2678,7 +2678,7 @@ You can run `flock install` in a terminal, or reinstall Flock.</value>
         <value>None</value>
     </data>
     <data name="Worktrees_NotSetUp" xml:space="preserve">
-        <value>Flock serves this worktree, but hasn't set it up: its dependencies, .env and database are as they were.</value>
+        <value>DevEz serves this worktree, but hasn't set it up: its dependencies, .env and database are as they were.</value>
     </data>
     <data name="Worktrees_Off" xml:space="preserve">
         <value>Off</value>
@@ -2703,11 +2703,11 @@ You can run `flock install` in a terminal, or reinstall Flock.</value>
         <value>Remove Anyway</value>
     </data>
     <data name="Worktrees_RemoveDetails" xml:space="preserve">
-        <value>Flock runs its before_delete hook and deletes {0}.</value>
+        <value>DevEz runs its before_delete hook and deletes {0}.</value>
         <comment>{0}: the folder</comment>
     </data>
     <data name="Worktrees_RemoveDetailsDatabase" xml:space="preserve">
-        <value>Flock runs its before_delete hook and deletes {0} and its database {1}.</value>
+        <value>DevEz runs its before_delete hook and deletes {0} and its database {1}.</value>
         <comment>{0}: the folder, {1}: the database</comment>
     </data>
     <data name="Worktrees_RunAgain" xml:space="preserve">

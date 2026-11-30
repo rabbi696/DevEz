@@ -26,7 +26,7 @@ msgid "about.data_folder_title_case"
 msgstr "Carpeta de datos"
 
 msgid "about.flock_docs"
-msgstr "Documentación de Flock"
+msgstr "Documentación de DevEz"
 
 msgid "about.found_a_bug_report_an"
 msgstr "¿Encontraste un error? Infórmalo"
@@ -47,43 +47,43 @@ msgid "about.star_on_github"
 msgstr "Dar una estrella en GitHub"
 
 msgid "about.stops_flock_and_removes_it_from"
-msgstr "Detiene Flock y lo quita de este equipo. Tus sitios, bases de datos y ajustes se conservan."
+msgstr "Detiene DevEz y lo quita de este equipo. Tus sitios, bases de datos y ajustes se conservan."
 
 msgid "about.support_description"
-msgstr "Flock es gratuito y de código abierto, para siempre. Patrocinarlo ayuda a mantenerlo."
+msgstr "DevEz es gratuito y de código abierto, para siempre. Patrocinarlo ayuda a mantenerlo."
 
 msgid "about.tagline"
 msgstr "Un entorno de desarrollo local nativo para Laravel."
 
 msgid "about.uninstall_flock"
-msgstr "Desinstalar Flock"
+msgstr "Desinstalar DevEz"
 
 msgid "about.uninstall_flock_ellipsis"
-msgstr "Desinstalar Flock…"
+msgstr "Desinstalar DevEz…"
 
 msgid "about.uninstall_question"
-msgstr "¿Desinstalar Flock?"
+msgstr "¿Desinstalar DevEz?"
 
 msgid "about.uninstalling_flock"
-msgstr "Desinstalando Flock…"
+msgstr "Desinstalando DevEz…"
 
 msgid "ai.add_to_settings"
 msgstr "Añade esto a la configuración MCP del cliente."
 
 msgid "ai.added_once"
-msgstr "Una vez añadido, Flock funciona en todos los proyectos. Después de añadir Flock, reinicia el cliente o vuelve a cargar sus servidores MCP."
+msgstr "Una vez añadido, DevEz funciona en todos los proyectos. Después de añadir DevEz, reinicia el cliente o vuelve a cargar sus servidores MCP."
 
 msgid "ai.clients"
 msgstr "Clientes de IA"
 
 msgid "ai.flock_added"
-msgstr "Flock está añadido"
+msgstr "DevEz está añadido"
 
 msgid "ai.other_clients"
 msgstr "Otros clientes"
 
 msgid "ai.subtitle"
-msgstr "Deja que agentes de IA como Claude Code y Cursor trabajen con Flock: las URL y versiones de PHP de tus sitios, registros, dumps y correo, y la instalación de versiones y servicios."
+msgstr "Deja que agentes de IA como Claude Code y Cursor trabajen con DevEz: las URL y versiones de PHP de tus sitios, registros, dumps y correo, y la instalación de versiones y servicios."
 
 msgid "app.conflict.port"
 msgstr "el puerto {port} ({service})"
@@ -95,22 +95,16 @@ msgid "app.copy_database"
 msgstr "copia"
 
 msgid "app.could_not_be_stopped"
-msgstr "No se pudo detener Flock"
+msgstr "No se pudo detener DevEz"
 
 msgid "app.could_not_relaunch"
-msgstr "No se pudo volver a abrir Flock: {error}"
-
-msgid "app.flock_is_not_installed_for_this"
-msgstr "Flock no está instalado para este usuario (falta {path}): ejecuta `flk install` una vez."
-
-msgid "app.flock_isnt_installed_install_the"
-msgstr "Flock no está instalado: primero instala el paquete flockphp."
+msgstr "No se pudo volver a abrir DevEz: {error}"
 
 msgid "app.fresh_database"
 msgstr "nueva"
 
 msgid "app.http_status"
-msgstr "Flock respondió con HTTP {status}"
+msgstr "DevEz respondió con HTTP {status}"
 
 msgid "app.n_events"
 msgid_plural "app.n_events"
@@ -121,7 +115,7 @@ msgid "app.needs_attention_version"
 msgstr "Requiere atención · {version}"
 
 msgid "app.not_running"
-msgstr "Flock no está en ejecución"
+msgstr "DevEz no está en ejecución"
 
 msgid "app.program_uses_ports"
 msgstr "{program} usa {ports}."
@@ -136,10 +130,10 @@ msgid "app.shared_database"
 msgstr "compartida"
 
 msgid "app.stopped"
-msgstr "Flock está detenido"
+msgstr "DevEz está detenido"
 
 msgid "app.unexpected_answer_from_flock_error"
-msgstr "respuesta inesperada de Flock: {error}"
+msgstr "respuesta inesperada de DevEz: {error}"
 
 msgid "common.add"
 msgstr "Añadir"
@@ -233,7 +227,7 @@ msgid "common.time.just_now"
 msgstr "ahora mismo"
 
 msgid "common.turn_flock_on_or_off"
-msgstr "Activar o desactivar Flock"
+msgstr "Activar o desactivar DevEz"
 
 msgid "common.uninstall"
 msgstr "Desinstalar"
@@ -379,7 +373,7 @@ msgid "dumps.search_dumps_queries_logs"
 msgstr "Buscar en dumps, consultas y registros"
 
 msgid "dumps.send_dump_and_dd_output"
-msgstr "Envía la salida de dump() y dd(), las consultas, los registros, las vistas y los trabajos a Flock en lugar de a la página o la terminal, sin cambiar tus proyectos."
+msgstr "Envía la salida de dump() y dd(), las consultas, los registros, las vistas y los trabajos a DevEz en lugar de a la página o la terminal, sin cambiar tus proyectos."
 
 msgid "dumps.show_dump_in_the_page"
 msgstr "Mostrar dump() también en la página"
@@ -406,7 +400,7 @@ msgid "general.beta"
 msgstr "Versiones beta"
 
 msgid "general.beta_description"
-msgstr "Recibe antes las nuevas versiones de Flock, PHP y los servicios, incluidas las preliminares. Puede que aún no funcionen."
+msgstr "Recibe antes las nuevas versiones de DevEz, PHP y los servicios, incluidas las preliminares. Puede que aún no funcionen."
 
 msgid "general.check_for_updates_linux"
 msgstr "Buscar actualizaciones…"
@@ -427,13 +421,13 @@ msgid "general.domain"
 msgstr "Dominio"
 
 msgid "general.every_name_any_subdomain_included_is"
-msgstr "Cada nombre, incluido cualquier subdominio, lo resuelve el servidor DNS de Flock a través de systemd-resolved."
+msgstr "Cada nombre, incluido cualquier subdominio, lo resuelve el servidor DNS de DevEz a través de systemd-resolved."
 
 msgid "general.experimental_channel_packages_that_arent"
 msgstr "Canal experimental: se ofrecen paquetes que aún no se han publicado. `flock channel stable` vuelve al canal estable."
 
 msgid "general.flocks_dns_server_isnt_running"
-msgstr "El servidor DNS de Flock no está en ejecución"
+msgstr "El servidor DNS de DevEz no está en ejecución"
 
 msgid "general.folder"
 msgstr "Carpeta"
@@ -442,7 +436,7 @@ msgid "general.language"
 msgstr "Idioma"
 
 msgid "general.language_restart_note"
-msgstr "Flock usará el nuevo idioma cuando se reinicie."
+msgstr "DevEz usará el nuevo idioma cuando se reinicie."
 
 msgid "general.language_system"
 msgstr "Predeterminado del sistema"
@@ -478,7 +472,7 @@ msgid "general.project_folders_description"
 msgstr "Cada carpeta dentro de una carpeta de proyectos se sirve como <carpeta>.{tld}, igual que con `flock park`."
 
 msgid "general.relaunch_flock"
-msgstr "Volver a abrir Flock"
+msgstr "Volver a abrir DevEz"
 
 msgid "general.remove_project_folder_question"
 msgstr "¿Quitar {name} de las carpetas de proyectos?"
@@ -490,7 +484,7 @@ msgid "general.restarting"
 msgstr "Reiniciando…"
 
 msgid "general.shows_the_flock_icon_in"
-msgstr "Muestra el icono de Flock en la bandeja al iniciar sesión. El demonio siempre se inicia con el equipo."
+msgstr "Muestra el icono de DevEz en la bandeja al iniciar sesión. El demonio siempre se inicia con el equipo."
 
 msgid "general.sites_in_path_are_no"
 msgstr "Los sitios de {path} dejan de servirse. La carpeta y sus proyectos no se tocan."
@@ -505,7 +499,7 @@ msgid "general.status"
 msgstr "Estado"
 
 msgid "general.subtitle"
-msgstr "El demonio de Flock ejecuta tus sitios, PHP y servicios en segundo plano."
+msgstr "El demonio de DevEz ejecuta tus sitios, PHP y servicios en segundo plano."
 
 msgid "general.title"
 msgstr "General"
@@ -529,10 +523,10 @@ msgid "links.install.already_installed_title"
 msgstr "{name} ya está instalado"
 
 msgid "links.install.flock_doesnt_offer_name_version"
-msgstr "Flock no ofrece {name} {version}"
+msgstr "DevEz no ofrece {name} {version}"
 
 msgid "links.install.install_message"
-msgstr "Un enlace pidió a Flock instalar {name} {version}. {purpose}"
+msgstr "Un enlace pidió a DevEz instalar {name} {version}. {purpose}"
 
 msgid "links.install.install_title"
 msgstr "¿Instalar {name} {version}?"
@@ -544,10 +538,10 @@ msgid "links.install.installing_title"
 msgstr "{name} ya se está instalando"
 
 msgid "links.install.newer_flock"
-msgstr "Puede que el enlace sea para una versión más reciente de Flock. Actualiza Flock y vuelve a intentarlo."
+msgstr "Puede que el enlace sea para una versión más reciente de DevEz. Actualiza DevEz y vuelve a intentarlo."
 
 msgid "links.install.no_build"
-msgstr "No hay ninguna compilación para este equipo, o el enlace es para una versión más reciente de Flock."
+msgstr "No hay ninguna compilación para este equipo, o el enlace es para una versión más reciente de DevEz."
 
 msgid "links.install.purpose_node"
 msgstr "Los proyectos que lo usan obtienen node, npm y npx en cuanto se instale."
@@ -559,13 +553,13 @@ msgid "links.install.purpose_service"
 msgstr "Se ejecuta en 127.0.0.1 para tus sitios."
 
 msgid "links.install.unavailable_message"
-msgstr "Flock no puede ejecutarlo en esta plataforma."
+msgstr "DevEz no puede ejecutarlo en esta plataforma."
 
 msgid "links.install.unavailable_title"
 msgstr "{name} no está disponible en este equipo"
 
 msgid "links.install.unknown_title"
-msgstr "Flock no ofrece {name}"
+msgstr "DevEz no ofrece {name}"
 
 msgid "links.secure.already_secured_message"
 msgstr "Se sirve en https://{domain}."
@@ -574,7 +568,7 @@ msgid "links.secure.already_secured_title"
 msgstr "{site} ya está protegido"
 
 msgid "links.secure.secure_message"
-msgstr "Un enlace pidió a Flock proteger {domain}. Recibirá un certificado en el que este equipo ya confía."
+msgstr "Un enlace pidió a DevEz proteger {domain}. Recibirá un certificado en el que este equipo ya confía."
 
 msgid "links.secure.secure_title"
 msgstr "¿Servir {site} por HTTPS?"
@@ -583,7 +577,7 @@ msgid "links.secure.unknown_message"
 msgstr "Primero añade el sitio en Configuración → Sitios."
 
 msgid "links.secure.unknown_title"
-msgstr "Flock no tiene ningún sitio llamado {site}"
+msgstr "DevEz no tiene ningún sitio llamado {site}"
 
 msgid "logs.all_levels"
 msgstr "Todos los niveles"
@@ -691,7 +685,7 @@ msgid "mail.environment_variables_title_case"
 msgstr "Variables de entorno"
 
 msgid "mail.flock_catches_every_email_your_apps"
-msgstr "Flock captura cada correo que envían tus apps: nada sale de tu equipo."
+msgstr "DevEz captura cada correo que envían tus apps: nada sale de tu equipo."
 
 msgid "mail.host"
 msgstr "Host"
@@ -745,25 +739,25 @@ msgid "menu.no_sites_yet"
 msgstr "Aún no hay sitios"
 
 msgid "menu.open_flock"
-msgstr "Abrir Flock"
+msgstr "Abrir DevEz"
 
 msgid "menu.quit_flock"
-msgstr "Salir de Flock"
+msgstr "Salir de DevEz"
 
 msgid "menu.restart"
 msgstr "Reiniciar"
 
 msgid "menu.restart_flock"
-msgstr "Reiniciar Flock"
+msgstr "Reiniciar DevEz"
 
 msgid "menu.set_up_flock"
-msgstr "Configurar Flock…"
+msgstr "Configurar DevEz…"
 
 msgid "menu.settings"
 msgstr "Configuración…"
 
 msgid "menu.start_flock"
-msgstr "Iniciar Flock"
+msgstr "Iniciar DevEz"
 
 msgid "menu.status.needs_attention"
 msgstr "Requiere atención"
@@ -775,7 +769,7 @@ msgid "menu.status.stopped"
 msgstr "Detenido"
 
 msgid "menu.stop_flock"
-msgstr "Detener Flock"
+msgstr "Detener DevEz"
 
 msgid "node.downloads_node_js_new_then"
 msgstr "Descarga Node.js {new} y después quita {old}. Los paquetes globales se conservan."
@@ -919,13 +913,13 @@ msgid "services.dns_server_isnt_running"
 msgstr "el servidor DNS no está en ejecución"
 
 msgid "services.every_service_flock_offers_mysql"
-msgstr "Todos los servicios que ofrece Flock: MySQL, Redis, Meilisearch y más"
+msgstr "Todos los servicios que ofrece DevEz: MySQL, Redis, Meilisearch y más"
 
 msgid "services.extensions_folder"
 msgstr "Carpeta de extensiones"
 
 msgid "services.flock_cant_run_this_service"
-msgstr "Flock no puede ejecutar este servicio aquí."
+msgstr "DevEz no puede ejecutar este servicio aquí."
 
 msgid "services.install_failed"
 msgstr "La instalación falló"
@@ -1027,7 +1021,7 @@ msgid "services.postgres.postgresql_version_starts_with_a"
 msgstr "PostgreSQL {version} empieza con un conjunto nuevo y vacío de bases de datos."
 
 msgid "services.postgres.postgresql_version_stops_and_flock"
-msgstr "PostgreSQL {version} se detiene y Flock cambia a PostgreSQL {next} con sus propias bases de datos."
+msgstr "PostgreSQL {version} se detiene y DevEz cambia a PostgreSQL {next} con sus propias bases de datos."
 
 msgid "services.postgres.postgresql_version_stops_and_your"
 msgstr "PostgreSQL {version} se detiene y tus sitios no podrán usar PostgreSQL hasta que vuelvas a instalar una versión."
@@ -1072,7 +1066,7 @@ msgid "services.postgresql_version_stops_its_databases"
 msgstr "PostgreSQL {version} se detiene; sus bases de datos se conservan, pero no están disponibles hasta que vuelvas a cambiar. {then}"
 
 msgid "services.put_a_library_in_lib"
-msgstr "Pon la biblioteca en lib/ y sus archivos .control y .sql en extension/. Flock los conserva en las actualizaciones de PostgreSQL {version}."
+msgstr "Pon la biblioteca en lib/ y sus archivos .control y .sql en extension/. DevEz los conserva en las actualizaciones de PostgreSQL {version}."
 
 msgid "services.reinstall"
 msgstr "Reinstalar {version}"
@@ -1102,7 +1096,7 @@ msgid "services.systemd_resolved_sends_every_name"
 msgstr "systemd-resolved envía aquí cada nombre bajo .{tld} (configurado por `flock install`), así que cualquier subdominio de un sitio funciona (tenant1.app.{tld}, a.b.app.{tld}) sin añadirlo."
 
 msgid "services.this_flock_daemon_doesnt_know"
-msgstr "Este demonio de Flock no conoce este servicio. Actualiza Flock y vuelve a intentarlo."
+msgstr "Este demonio de DevEz no conoce este servicio. Actualiza DevEz y vuelve a intentarlo."
 
 msgid "services.uninstall_and_delete_databases_size"
 msgstr "Desinstalar y eliminar las bases de datos ({size})"
@@ -1120,7 +1114,7 @@ msgid "services.web_down"
 msgstr "Los sitios no se abren mientras el servidor web está caído. Su registro puede indicar por qué; `flock restart` lo vuelve a iniciar."
 
 msgid "services.web_running"
-msgstr "Caddy sirve cada sitio por HTTPS (https://app.{tld}) con certificados de la autoridad de certificación local de Flock, en la que `flock install` hace confiar al sistema."
+msgstr "Caddy sirve cada sitio por HTTPS (https://app.{tld}) con certificados de la autoridad de certificación local de DevEz, en la que `flock install` hace confiar al sistema."
 
 msgid "services.withdrawn"
 msgstr "Retirada: {reason}"
@@ -1138,7 +1132,7 @@ msgid "settings.editor.none"
 msgstr "No enlazar"
 
 msgid "settings.flock_is_not_running"
-msgstr "Flock no está en ejecución"
+msgstr "DevEz no está en ejecución"
 
 msgid "settings.pane.about"
 msgstr "Acerca de"
@@ -1156,12 +1150,12 @@ msgid "settings.pane.sites"
 msgstr "Sitios"
 
 msgid "settings.start_daemon_to_change"
-msgstr "Inicia Flock para cambiar su configuración."
+msgstr "Inicia DevEz para cambiar su configuración."
 
 msgid "setup.as_soon_as_flock_can"
 msgid_plural "setup.as_soon_as_flock_can"
-msgstr[0] "En cuanto Flock pueda descargarlo."
-msgstr[1] "En cuanto Flock pueda descargarlos."
+msgstr[0] "En cuanto DevEz pueda descargarlo."
+msgstr[1] "En cuanto DevEz pueda descargarlos."
 
 msgid "setup.back"
 msgstr "Atrás"
@@ -1173,7 +1167,7 @@ msgid "setup.check_again_title_case"
 msgstr "Volver a comprobar"
 
 msgid "setup.checking_ports"
-msgstr "Comprobando los puertos de Flock…"
+msgstr "Comprobando los puertos de DevEz…"
 
 msgid "setup.could_not_change_the_startup"
 msgstr "No se pudo cambiar el ajuste de inicio: {error}."
@@ -1188,27 +1182,27 @@ msgid "setup.failed"
 msgstr "Algo salió mal. La salida de abajo indica qué; puedes volver a intentarlo."
 
 msgid "setup.flock_daemon_serves_your_sites_and"
-msgstr "El demonio de Flock sirve tus sitios y servicios, y se inicia con el equipo."
+msgstr "El demonio de DevEz sirve tus sitios y servicios, y se inicia con el equipo."
 
 msgid "setup.flock_makes_them_the_default"
 msgid_plural "setup.flock_makes_them_the_default"
-msgstr[0] "Flock lo convierte en el predeterminado de tus sitios y tu terminal."
-msgstr[1] "Flock los convierte en los predeterminados de tus sitios y tu terminal."
+msgstr[0] "DevEz lo convierte en el predeterminado de tus sitios y tu terminal."
+msgstr[1] "DevEz los convierte en los predeterminados de tus sitios y tu terminal."
 
 msgid "setup.flock_needs_these_ports_and"
-msgstr "Flock necesita estos puertos y *.{tld} para sí, pero otros programas los usan. Si se ejecutaran ambos, ninguno funcionaría."
+msgstr "DevEz necesita estos puertos y *.{tld} para sí, pero otros programas los usan. Si se ejecutaran ambos, ninguno funcionaría."
 
 msgid "setup.flock_runs_your_laravel_sites_php"
-msgstr "Flock ejecuta tus sitios Laravel, PHP, el correo y las bases de datos en este equipo. Configurarlo lleva un momento:"
+msgstr "DevEz ejecuta tus sitios Laravel, PHP, el correo y las bases de datos en este equipo. Configurarlo lleva un momento:"
 
 msgid "setup.flock_stops_and_is_removed"
-msgstr "Flock se detiene y se quita de tu PATH, junto con sus versiones de PHP y Node.js, certificados, registros y cachés. Linux te pide la contraseña para quitar la configuración DNS de *.test y el certificado de confianza de Flock.\n\nLos ajustes y las bases de datos de tus sitios se quedan en {folder}, así que al reinstalar seguirás donde lo dejaste, a menos que también los elimines."
+msgstr "DevEz se detiene y se quita de tu PATH, junto con sus versiones de PHP y Node.js, certificados, registros y cachés. Linux te pide la contraseña para quitar la configuración DNS de *.test y el certificado de confianza de DevEz.\n\nLos ajustes y las bases de datos de tus sitios se quedan en {folder}, así que al reinstalar seguirás donde lo dejaste, a menos que también los elimines."
 
 msgid "setup.flock_was_uninstalled_remove_the"
-msgstr "Flock se desinstaló. Quita la app con tu gestor de paquetes (sudo apt remove flockphp o sudo dnf remove flockphp). Abre una terminal nueva: Flock ya no está en su PATH."
+msgstr "DevEz se desinstaló. Quita la app con tu gestor de paquetes (sudo apt remove flockphp o sudo dnf remove flockphp). Abre una terminal nueva: DevEz ya no está en su PATH."
 
 msgid "setup.flock_wont_open_at_login"
-msgstr "Flock no se abrirá al iniciar sesión"
+msgstr "DevEz no se abrirá al iniciar sesión"
 
 msgid "setup.installing"
 msgstr "Instalando {names}…"
@@ -1223,7 +1217,7 @@ msgid "setup.linux_asks_for_your_password"
 msgstr "Linux te pedirá la contraseña en un momento."
 
 msgid "setup.linux_asks_for_your_password_once"
-msgstr "Linux te pide la contraseña una vez: para iniciar el servicio en segundo plano, resolver *.test a través de Flock y confiar en el certificado de Flock en el sistema y en tus navegadores."
+msgstr "Linux te pide la contraseña una vez: para iniciar el servicio en segundo plano, resolver *.test a través de DevEz y confiar en el certificado de DevEz en el sistema y en tus navegadores."
 
 msgid "setup.name_couldnt_be_installed"
 msgstr "No se pudo instalar {name}"
@@ -1241,34 +1235,34 @@ msgid "setup.next_steps"
 msgstr "Próximos pasos"
 
 msgid "setup.open_flock_at_login"
-msgstr "Abrir Flock al iniciar sesión"
+msgstr "Abrir DevEz al iniciar sesión"
 
 msgid "setup.open_flock_when_i_log"
-msgstr "Abrir Flock al iniciar sesión"
+msgstr "Abrir DevEz al iniciar sesión"
 
 msgid "setup.open_settings"
 msgstr "Abrir Configuración"
 
 msgid "setup.password_prompt_was_cancelled_flock"
-msgstr "Se canceló la solicitud de contraseña. Flock se ejecuta, pero los sitios *.test no se resolverán y HTTPS no será de confianza hasta que lo permitas."
+msgstr "Se canceló la solicitud de contraseña. DevEz se ejecuta, pero los sitios *.test no se resolverán y HTTPS no será de confianza hasta que lo permitas."
 
 msgid "setup.problem_settings_to_general_has"
 msgstr "{problem} También está en Configuración → General."
 
 msgid "setup.ready"
-msgstr "Flock está listo"
+msgstr "DevEz está listo"
 
 msgid "setup.setting_up"
-msgstr "Configurando Flock…"
+msgstr "Configurando DevEz…"
 
 msgid "setup.star"
-msgstr "Flock es gratuito y de código abierto. Si te gusta, [una estrella en GitHub](https://github.com/flock-php/flock) ayuda a que otros lo encuentren."
+msgstr "DevEz es gratuito y de código abierto. Si te gusta, [una estrella en GitHub](https://github.com/rabbi696/DevEz) ayuda a que otros lo encuentren."
 
 msgid "setup.stop_other_web_servers_first"
 msgstr "Detén primero otros servidores web"
 
 msgid "setup.terminal_description"
-msgstr "Las versiones de Flock van primero en tu PATH. Abre una terminal nueva después de la configuración."
+msgstr "Las versiones de DevEz van primero en tu PATH. Abre una terminal nueva después de la configuración."
 
 msgid "setup.terminal_title"
 msgstr "php, composer y node en tu terminal"
@@ -1289,10 +1283,10 @@ msgid "setup.waiting_to_install_names"
 msgstr "Esperando para instalar {names}"
 
 msgid "setup.welcome"
-msgstr "Te damos la bienvenida a Flock"
+msgstr "Te damos la bienvenida a DevEz"
 
 msgid "setup.window_title"
-msgstr "Configurar Flock"
+msgstr "Configurar DevEz"
 
 msgid "sites.add_domain"
 msgstr "Añadir dominio…"
@@ -1310,7 +1304,7 @@ msgid "sites.add_site"
 msgstr "Añadir sitio…"
 
 msgid "sites.add_site_help"
-msgstr "Flock lo sirve como {domain}, o como un dominio de tu elección, por ejemplo {example}."
+msgstr "DevEz lo sirve como {domain}, o como un dominio de tu elección, por ejemplo {example}."
 
 msgid "sites.add_site_linux"
 msgstr "Añadir sitio"
@@ -1328,22 +1322,22 @@ msgid "sites.alias"
 msgstr "{domain} (alias)"
 
 msgid "sites.boost_add"
-msgstr "Añadir Flock a sus directrices…"
+msgstr "Añadir DevEz a sus directrices…"
 
 msgid "sites.boost_add_question"
-msgstr "¿Añadir Flock a las directrices de Boost de {site}?"
+msgstr "¿Añadir DevEz a las directrices de Boost de {site}?"
 
 msgid "sites.boost_missing"
-msgstr "El proyecto usa Laravel Boost. Añadir Flock a sus directrices indica a los agentes de IA que Flock sirve la app y elige su versión de PHP."
+msgstr "El proyecto usa Laravel Boost. Añadir DevEz a sus directrices indica a los agentes de IA que DevEz sirve la app y elige su versión de PHP."
 
 msgid "sites.boost_outdated"
-msgstr "La directriz de Flock en las directrices de Boost del proyecto está desactualizada."
+msgstr "La directriz de DevEz en las directrices de Boost del proyecto está desactualizada."
 
 msgid "sites.boost_update"
 msgstr "Actualizarla…"
 
 msgid "sites.boost_update_question"
-msgstr "¿Actualizar la directriz de Flock en {site}?"
+msgstr "¿Actualizar la directriz de DevEz en {site}?"
 
 msgid "sites.branch_pins_it_in_file"
 msgstr "La rama lo fija en {file}"
@@ -1400,7 +1394,7 @@ msgid "sites.document_root"
 msgstr "Raíz de documentos"
 
 msgid "sites.document_root_is_the_folder"
-msgstr "La raíz de documentos es la carpeta desde la que Flock sirve el sitio. La que elijas aquí solo se aplica en este equipo; fíjala para escribirla en .flockrc para todos."
+msgstr "La raíz de documentos es la carpeta desde la que DevEz sirve el sitio. La que elijas aquí solo se aplica en este equipo; fíjala para escribirla en .flockrc para todos."
 
 msgid "sites.domain_is_no_longer_served"
 msgstr "{site} deja de servir {domain}."
@@ -1444,19 +1438,19 @@ msgid "sites.extra_domains_subdomains_and_aliases"
 msgstr "Dominios adicionales: subdominios y alias"
 
 msgid "sites.flock_copies_site_s_database"
-msgstr "Flock copia la base de datos de {site} y ejecuta en ella las migraciones de la rama."
+msgstr "DevEz copia la base de datos de {site} y ejecuta en ella las migraciones de la rama."
 
 msgid "sites.flock_hasnt_set_this_worktree"
-msgstr "Flock no ha preparado este worktree"
+msgstr "DevEz no ha preparado este worktree"
 
 msgid "sites.flock_runs_the_projects_dev"
-msgstr "Flock ejecuta el script dev del proyecto cuando se visita el sitio y lo detiene tras 30 minutos sin visitas."
+msgstr "DevEz ejecuta el script dev del proyecto cuando se visita el sitio y lo detiene tras 30 minutos sin visitas."
 
 msgid "sites.flock_stops_serving_domain_the"
-msgstr "Flock deja de servir {domain}. El proyecto en {path} no se toca."
+msgstr "DevEz deja de servir {domain}. El proyecto en {path} no se toca."
 
 msgid "sites.flocks_php_version_doesnt_include"
-msgstr " — el PHP {version} de Flock no la incluye"
+msgstr " — el PHP {version} de DevEz no la incluye"
 
 msgid "sites.frankenphp_needs_php_8_2"
 msgstr "FrankenPHP necesita PHP 8.2 o posterior. Las solicitudes que piden Xdebug siguen yendo a PHP-FPM."
@@ -1468,7 +1462,7 @@ msgid "sites.frankenphp_running"
 msgstr "Ejecutando FrankenPHP {version} con PHP {php}"
 
 msgid "sites.give_flock_the_commands_that"
-msgstr "Dale a Flock los comandos que inician y detienen el servidor para poder iniciarlo aquí."
+msgstr "Dale a DevEz los comandos que inician y detienen el servidor para poder iniciarlo aquí."
 
 msgid "sites.give_worktree_a_copy_of"
 msgstr "¿Dar a {worktree} una copia de la base de datos?"
@@ -1485,7 +1479,7 @@ msgstr[0] "{n} worktree"
 msgstr[1] "{n} worktrees"
 
 msgid "sites.no_public_www_web_or"
-msgstr "No se encontró public/, www/, web/ ni webroot/ con un index.php, así que Flock muestra una página en lugar del sitio. Elige la carpeta con el index.php de la app."
+msgstr "No se encontró public/, www/, web/ ni webroot/ con un index.php, así que DevEz muestra una página en lugar del sitio. Elige la carpeta con el index.php de la app."
 
 msgid "sites.no_sites"
 msgstr "No hay sitios"
@@ -1596,7 +1590,7 @@ msgid "sites.proxy.stop_command_hint"
 msgstr "Solo para un servidor que se ejecuta en segundo plano, como docker compose up -d."
 
 msgid "sites.proxy_footnote_no_commands"
-msgstr "Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). Flock no inicia el servidor, así que inícialo como siempre o dale comandos abajo. Hasta que responda, {domain} muestra una página que lo indica."
+msgstr "Cada solicitud pasa al destino con su encabezado Host, incluidas las conexiones WebSocket (recarga en caliente). DevEz no inicia el servidor, así que inícialo como siempre o dale comandos abajo. Hasta que responda, {domain} muestra una página que lo indica."
 
 msgid "sites.proxy_name"
 msgstr "Nombre"
@@ -1611,19 +1605,19 @@ msgid "sites.remove_proxy"
 msgstr "Quitar proxy"
 
 msgid "sites.remove_proxy_details"
-msgstr "Flock deja de servir {domain}. El servidor en {upstream} sigue en ejecución."
+msgstr "DevEz deja de servir {domain}. El servidor en {upstream} sigue en ejecución."
 
 msgid "sites.remove_site"
 msgstr "Quitar sitio"
 
 msgid "sites.removes_root_from_flockrc_in"
-msgstr "Quita root= de .flockrc en {path}. Flock buscará entonces la raíz de documentos por sí mismo. Esto cambia archivos de tu proyecto."
+msgstr "Quita root= de .flockrc en {path}. DevEz buscará entonces la raíz de documentos por sí mismo. Esto cambia archivos de tu proyecto."
 
 msgid "sites.removes_the_node_js_version"
-msgstr "Quita la versión de Node.js de .flockrc y elimina .nvmrc / .node-version en {path}. Después, el sitio usa el Node.js predeterminado de Flock. Esto cambia archivos de tu proyecto."
+msgstr "Quita la versión de Node.js de .flockrc y elimina .nvmrc / .node-version en {path}. Después, el sitio usa el Node.js predeterminado de DevEz. Esto cambia archivos de tu proyecto."
 
 msgid "sites.removes_the_php_version_from"
-msgstr "Quita la versión de PHP de {file}. Después, el sitio usa el PHP predeterminado de Flock. Esto cambia archivos de tu proyecto."
+msgstr "Quita la versión de PHP de {file}. Después, el sitio usa el PHP predeterminado de DevEz. Esto cambia archivos de tu proyecto."
 
 msgid "sites.require"
 msgstr "Requerir"
@@ -1641,10 +1635,10 @@ msgid "sites.reverb.env_needs"
 msgstr "El .env de la app necesita:"
 
 msgid "sites.reverb.explanation"
-msgstr "Flock ejecuta php artisan reverb:start para el sitio. Los navegadores lo alcanzan en {address}, sin puerto ni certificado propios."
+msgstr "DevEz ejecuta php artisan reverb:start para el sitio. Los navegadores lo alcanzan en {address}, sin puerto ni certificado propios."
 
 msgid "sites.reverb.footnote"
-msgstr "Las conexiones WebSocket bajo /app y las difusiones de Laravel bajo /apps van a Reverb; el resto de solicitudes siguen yendo a la app. Flock no cambia el .env del proyecto. Vuelve a compilar el front-end después de cambiarlo."
+msgstr "Las conexiones WebSocket bajo /app y las difusiones de Laravel bajo /apps van a Reverb; el resto de solicitudes siguen yendo a la app. DevEz no cambia el .env del proyecto. Vuelve a compilar el front-end después de cambiarlo."
 
 msgid "sites.reverb.install"
 msgstr "Instala Laravel Reverb en el proyecto (php artisan install:broadcasting --reverb) para ejecutarlo."
@@ -1674,7 +1668,7 @@ msgid "sites.root_missing"
 msgstr "Elige la carpeta con el index.php de la app o crea {root}."
 
 msgid "sites.root_no_index"
-msgstr "{root} no tiene index.php ni index.html, así que Flock muestra una página en lugar del sitio hasta que los tenga."
+msgstr "{root} no tiene index.php ni index.html, así que DevEz muestra una página en lugar del sitio hasta que los tenga."
 
 msgid "sites.root_shadowed"
 msgstr "{root} está definido aquí; el proyecto define {pinned} en .flockrc."
@@ -1845,7 +1839,7 @@ msgid "sites.uses_site_s_settings"
 msgstr "Usa la configuración de {site}"
 
 msgid "sites.version_default"
-msgstr "El sitio sigue la versión predeterminada de {tool} de Flock."
+msgstr "El sitio sigue la versión predeterminada de {tool} de DevEz."
 
 msgid "sites.version_picked_here_applies_on_this_machine"
 msgstr "La versión que elijas aquí solo se aplica en este equipo. Para definirla para todos los que trabajan en el proyecto, fíjala: PHP va a .flockrc y Node.js a .nvmrc."
@@ -1860,16 +1854,16 @@ msgid "sites.worktree_then_uses_site_s"
 msgstr "{worktree} usará entonces la base de datos de {site}."
 
 msgid "sites.writes_ai_guidelines_flock_md"
-msgstr "Escribe .ai/guidelines/flock.md en {path} y ejecuta php artisan boost:update para que los agentes de IA sepan que Flock sirve la app y elige su versión de PHP. Haz commit junto con el resto de .ai/guidelines. Esto cambia archivos de tu proyecto."
+msgstr "Escribe .ai/guidelines/flock.md en {path} y ejecuta php artisan boost:update para que los agentes de IA sepan que DevEz sirve la app y elige su versión de PHP. Haz commit junto con el resto de .ai/guidelines. Esto cambia archivos de tu proyecto."
 
 msgid "sites.writes_php_version_to_flockrc"
-msgstr "Escribe php={version} en .flockrc en {path}. Haz commit y todos los que usen Flock en este proyecto tendrán PHP {version}. Esto cambia un archivo de tu proyecto."
+msgstr "Escribe php={version} en .flockrc en {path}. Haz commit y todos los que usen DevEz en este proyecto tendrán PHP {version}. Esto cambia un archivo de tu proyecto."
 
 msgid "sites.writes_root_value_to_flockrc"
-msgstr "Escribe root={value} en .flockrc en {path}. Haz commit y todos los que usen Flock en este proyecto lo servirán desde {root}. Esto cambia un archivo de tu proyecto."
+msgstr "Escribe root={value} en .flockrc en {path}. Haz commit y todos los que usen DevEz en este proyecto lo servirán desde {root}. Esto cambia un archivo de tu proyecto."
 
 msgid "sites.writes_version_to_file_in"
-msgstr "Escribe {version} en {file} en {path}. Haz commit y Flock, nvm y otras herramientas de Node usarán Node {version} para este proyecto. Esto cambia un archivo de tu proyecto."
+msgstr "Escribe {version} en {file} en {path}. Haz commit y DevEz, nvm y otras herramientas de Node usarán Node {version} para este proyecto. Esto cambia un archivo de tu proyecto."
 
 msgid "versions.check_now"
 msgstr "Comprobar ahora"
@@ -1953,7 +1947,7 @@ msgid "worktrees.drop_question"
 msgstr "¿Eliminar {database}?"
 
 msgid "worktrees.give_fresh_details"
-msgstr "Flock crea una base de datos vacía y ejecuta las migraciones."
+msgstr "DevEz crea una base de datos vacía y ejecuta las migraciones."
 
 msgid "worktrees.its_database_database_is_dropped"
 msgstr "Se elimina su base de datos {database}."
@@ -1995,13 +1989,13 @@ msgid "worktrees.new.default_branch"
 msgstr "{name} (predeterminada)"
 
 msgid "worktrees.new.explain_existing"
-msgstr "{branch} ya existe, así que el worktree la usa. Flock lo crea junto a {site}, lo prepara y lo sirve en {address}."
+msgstr "{branch} ya existe, así que el worktree la usa. DevEz lo crea junto a {site}, lo prepara y lo sirve en {address}."
 
 msgid "worktrees.new.explain_new"
-msgstr "Flock crea el worktree junto a {site} en la rama nueva {branch}, lo prepara y lo sirve en {address}."
+msgstr "DevEz crea el worktree junto a {site} en la rama nueva {branch}, lo prepara y lo sirve en {address}."
 
 msgid "worktrees.new.explain_unnamed"
-msgstr "Flock crea el worktree junto a {site} en una rama nueva con nombre propio, lo prepara y lo sirve en su propia dirección."
+msgstr "DevEz crea el worktree junto a {site} en una rama nueva con nombre propio, lo prepara y lo sirve en su propia dirección."
 
 msgid "worktrees.new.start_from"
 msgstr "Partir de"
@@ -2025,10 +2019,10 @@ msgid "worktrees.remove_anyway"
 msgstr "Quitar de todos modos"
 
 msgid "worktrees.remove_details"
-msgstr "Flock ejecuta su hook before_delete y elimina {path}."
+msgstr "DevEz ejecuta su hook before_delete y elimina {path}."
 
 msgid "worktrees.remove_details_database"
-msgstr "Flock ejecuta su hook before_delete y elimina {path} y su base de datos {database}."
+msgstr "DevEz ejecuta su hook before_delete y elimina {path} y su base de datos {database}."
 
 msgid "worktrees.run_again"
 msgstr "Volver a preparar"
@@ -2058,7 +2052,7 @@ msgid "worktrees.setup_failed_title"
 msgstr "No se pudo preparar {worktree}"
 
 msgid "worktrees.setup_goes_on_flock_tells"
-msgstr "La preparación continúa; Flock te avisa si falla"
+msgstr "La preparación continúa; DevEz te avisa si falla"
 
 msgid "worktrees.switch"
 msgstr "Cambiar"
