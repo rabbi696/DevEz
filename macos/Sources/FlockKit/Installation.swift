@@ -118,6 +118,15 @@ public struct Installation: Sendable {
         return recorded?.isEmpty ?? true || recorded == installed
     }
 
+    /// An older installed DevEz CLI may predate the app's start/stop commands. That CLI must be
+    /// upgraded even if it was installed by hand, or the app could open without starting its sites
+    /// and could not stop its services on Quit.
+    public func needsLifecycleUpgrade() async -> Bool {
+        guard bundledFlock != nil, isSetUp else { return false }
+        let result = await Self.run(installedFlock, ["start", "--help"])
+        return !result.ok && result.output.contains("unknown command")
+    }
+
     /// SHA-256 of a file, hex; empty when it can't be read.
     public static func hash(_ url: URL) -> String {
         guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return "" }

@@ -123,6 +123,19 @@ import Testing
         #expect(!Installation(bundledFlock: nil, installedFlock: installed, launchAgent: agent).needsUpdate(recorded: nil))
     }
 
+    @Test func upgradesAnOldCLIThatCannotStartOrStopTheDaemon() async throws {
+        let bundled = try file("bundled", "new CLI")
+        let installed = try file("installed", "#!/bin/sh\necho 'Error: unknown command \"start\" for \"devez\"' >&2\nexit 1\n")
+        let agent = try file("agent.plist", "")
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: installed.path)
+        let installation = Installation(bundledFlock: bundled, installedFlock: installed, launchAgent: agent)
+        #expect(!installation.needsUpdate(recorded: "custom CLI"))
+        #expect(await installation.needsLifecycleUpgrade())
+
+        try Data("#!/bin/sh\nexit 0\n".utf8).write(to: installed)
+        #expect(!(await installation.needsLifecycleUpgrade()))
+    }
+
     @Test func runStreamsOutputAndReportsFailures() async throws {
         let script = try file("flock", "#!/bin/sh\necho \"✓ first $1\"\necho second >&2\nprintf 'no newline'\nexit 3\n")
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)

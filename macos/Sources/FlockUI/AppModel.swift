@@ -106,7 +106,8 @@ final class AppModel {
         let relaunched = AppDelegate.takeRelaunch()
         let update = !needsSetup && installation.needsUpdate(recorded: UserDefaults.standard.string(forKey: Self.installedFlockKey))
         Task {
-            if update { await updateInstallation() }
+            let lifecycleUpgrade = update ? false : await installation.needsLifecycleUpgrade()
+            if update || lifecycleUpgrade { await updateInstallation() }
             if !needsSetup, installation.isSetUp, !isQuitting, !relaunched { await start() }
         }
         updater.start()
@@ -355,7 +356,7 @@ final class AppModel {
         isRestarting = true
         defer { isRestarting = false }
 
-        let binary = FlockPaths.flockBinary
+        let binary = installation.bundledFlock ?? FlockPaths.flockBinary
         guard FileManager.default.fileExists(atPath: binary.path) else {
             actionError = needsSetup
                 ? "DevEz is not set up for this user yet — click Set Up DevEz… first."
